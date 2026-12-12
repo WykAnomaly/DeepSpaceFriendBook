@@ -1764,7 +1764,7 @@ internal static class Arrival
 			{
 				Profile profile2 = pool[RNG.GetRandomInt(0, pool.Count - 1)];
 				pool.Remove(profile2);
-				string templateId = (RNG.Roll(50) ? "spacerFood" : "spacerAmenityVariety");
+				string templateId = ShoppingPrototypes.RandomId();
 				StoreClient client = BuildTemplateVisit(profile2, templateId, "日用品补购");
 				if (client == null)
 				{

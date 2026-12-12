@@ -344,6 +344,502 @@
       "artisan_chemist",
       "artisan_inventor",
       "artisan_farmer"
+    ],
+    "lower_level_gunsmith": [
+      "artisan_gunsmith"
+    ],
+    "ll_gun_seller": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "merc_gun_seller": [
+      "mercenary"
+    ],
+    "ul_gun_seller": [
+      "rich",
+      "corporate_buyer",
+      "corporate_hospital",
+      "corporate_pharma",
+      "corporate_chef",
+      "corporate_stockpiler",
+      "corporate_security"
+    ],
+    "scavAppraisal": [
+      "scavenger"
+    ],
+    "scavAppraisalRandom": [
+      "scavenger"
+    ],
+    "addictGeneralBarter": [
+      "scavenger",
+      "poor"
+    ],
+    "storyFoodBarter": [
+      "scavenger",
+      "poor"
+    ],
+    "panicBuyer": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "farmerSeedBuyer": [
+      "artisan_farmer"
+    ],
+    "lynching_citizen": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "lowerLevelCitizenPowerBuying": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "lowerLevelCitizenMaintenanceBuying": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "shadyCustomerInformation": [
+      "thief",
+      "pickpocket"
+    ],
+    "stationEngineerMinor": [
+      "staff_foreman"
+    ],
+    "minerMinor": [
+      "miner"
+    ],
+    "nurseMinor": [
+      "corporate_pharma"
+    ],
+    "woundedMan": [
+      "thief",
+      "pickpocket"
+    ],
+    "minorMerc": [
+      "mercenary"
+    ],
+    "annoyedEngineer": [
+      "staff_foreman"
+    ],
+    "salvagePilot": [
+      "scavenger"
+    ],
+    "sickLowers": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "lowerLevelElder": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "OldScav1": [
+      "scavenger"
+    ],
+    "lover": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "lotteryWinnerMinor": [
+      "rich"
+    ],
+    "peatMinorClient": [
+      "scavenger"
+    ],
+    "brokenMachineIntro": [
+      "artisan_scrapper"
+    ],
+    "spacerFoodI": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "hungrySpacer": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "spacerChef": [
+      "artisan_food_stall"
+    ],
+    "spacerMedical": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "sickChildCaretaker": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "lowerRepairman": [
+      "worker"
+    ],
+    "scrap_byer": [
+      "artisan_scrapper"
+    ],
+    "maintenanceWorker": [
+      "worker"
+    ],
+    "stationEngineer": [
+      "staff_foreman"
+    ],
+    "spacerHouseholdItem": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "youngSpacerHousehold": [
+      "scavenger",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall"
+    ],
+    "familyMother": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "upperMaid": [
+      "corporate_stockpiler"
+    ],
+    "desperateAddict": [
+      "scavenger",
+      "poor"
+    ],
+    "scavenger": [
+      "scavenger"
+    ],
+    "selfDefenseEnthusiast": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "privateSecurityContractor": [
+      "corporate_security"
+    ],
+    "waterSellerScav": [
+      "scavenger"
+    ],
+    "food_shortage_client": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "material_shortage_client": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "medical_shortage_client": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "substance_shortage_client": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "weapon_armor_shortage_client": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition",
+      "mercenary",
+      "artisan_gunsmith",
+      "artisan_scrapper",
+      "artisan_food_stall",
+      "worker"
+    ],
+    "scavGenericFoodSeller": [
+      "scavenger"
+    ],
+    "scavGenericMaterialSeller": [
+      "scavenger"
+    ],
+    "scavGenericMedSeller": [
+      "scavenger"
+    ],
+    "thiefGenericFoodSeller": [
+      "thief"
+    ],
+    "thiefGenericHouseholdSeller": [
+      "thief"
+    ],
+    "thiefGenericMaterialSeller": [
+      "thief"
+    ],
+    "thiefGenericMedSeller": [
+      "thief"
     ]
   }
 }

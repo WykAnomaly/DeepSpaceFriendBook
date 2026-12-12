@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "_note": "日用品补购模板；等概率抽取。",
+  "prototypes": [
+    "spacerFood",
+    "spacerAmenityVariety",
+    "spacerFoodI",
+    "spacerHouseholdItem",
+    "familyMother"
+  ]
+}

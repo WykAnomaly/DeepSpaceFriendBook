@@ -148,12 +148,12 @@
     },
     {
       "id": "job.scavenger.name",
-      "zh": "拾荒者/废料客",
+      "zh": "拾荒客",
       "en": "Scavenger"
     },
     {
       "id": "job.poor.name",
-      "zh": "贫困潦倒",
+      "zh": "穷困潦倒",
       "en": "Destitute"
     },
     {
@@ -193,8 +193,8 @@
     },
     {
       "id": "job.staff_foreman.name",
-      "zh": "职员（工头）",
-      "en": "Staff (foreman)"
+      "zh": "职员（工程部）",
+      "en": "Staff (engineering)"
     },
     {
       "id": "job.staff_expedition.name",
@@ -293,8 +293,8 @@
     },
     {
       "id": "job.corporate_stockpiler.name",
-      "zh": "公司狗（囤水者）",
-      "en": "Corporate (water stockpiler)"
+      "zh": "公司狗（管家）",
+      "en": "Corporate (butler)"
     },
     {
       "id": "pron.female",
@@ -320,6 +320,31 @@
       "id": "job.mercenary.name",
       "zh": "雇佣兵",
       "en": "Mercenary"
+    },
+    {
+      "id": "job.artisan_gunsmith.name",
+      "zh": "工匠（枪匠）",
+      "en": "Artisan (gunsmith)"
+    },
+    {
+      "id": "job.artisan_scrapper.name",
+      "zh": "工匠（废料拆解工）",
+      "en": "Artisan (scrapper)"
+    },
+    {
+      "id": "job.artisan_food_stall.name",
+      "zh": "工匠（小吃摊主）",
+      "en": "Artisan (food stall)"
+    },
+    {
+      "id": "job.worker.name",
+      "zh": "工人",
+      "en": "Worker"
+    },
+    {
+      "id": "job.corporate_security.name",
+      "zh": "公司狗（安保）",
+      "en": "Corporate (security)"
     }
   ]
 }

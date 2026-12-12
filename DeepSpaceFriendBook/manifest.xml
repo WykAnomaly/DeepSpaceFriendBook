@@ -3,7 +3,7 @@
   <ID>deep_space_friend_book</ID>
   <Name>深空友人帐</Name>
   <Author>Anomaly</Author>
-  <ModVersion>0.6.67</ModVersion>
+  <ModVersion>0.6.68</ModVersion>
   <Description>顾客会记住你：按文化生成的姓名、好感度、性格、身份变迁与死亡，深空友人帐。</Description>
   <GameVersions>
     <Version>1.0.1.5</Version>

@@ -332,8 +332,7 @@ internal static class QuickTest
 			{
 				return;
 			}
-			string[] array = new string[3] { "spacerFood", "spacerAmenityVariety", "stationEngineer" };
-			string templateId = array[RNG.GetRandomInt(0, array.Length - 1)];
+			string templateId = ShoppingPrototypes.RandomId();
 			StoreClient storeClient = Arrival.BuildTemplateVisit(profile, templateId, "测试杂物");
 			if (storeClient != null)
 			{

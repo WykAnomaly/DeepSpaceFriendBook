@@ -19,7 +19,26 @@
         "spacerFoodVariety",
         "foodBuyer",
         "spacerFood",
-        "citizenHousehold"
+        "citizenHousehold",
+        "ll_gun_seller",
+        "panicBuyer",
+        "lynching_citizen",
+        "lowerLevelCitizenPowerBuying",
+        "lowerLevelCitizenMaintenanceBuying",
+        "sickLowers",
+        "lowerLevelElder",
+        "spacerFoodI",
+        "hungrySpacer",
+        "spacerMedical",
+        "sickChildCaretaker",
+        "spacerHouseholdItem",
+        "familyMother",
+        "selfDefenseEnthusiast",
+        "food_shortage_client",
+        "material_shortage_client",
+        "medical_shortage_client",
+        "substance_shortage_client",
+        "weapon_armor_shortage_client"
       ]
     },
     {
@@ -29,7 +48,8 @@
       "faction": "FACTION_UPPER_LEVEL",
       "prototypes": [],
       "replacementPrototypes": [
-        "upperLevelCitizenPowerBuying"
+        "upperLevelCitizenPowerBuying",
+        "ul_gun_seller"
       ]
     },
     {
@@ -39,11 +59,31 @@
       "faction": "FACTION_LOWER_LEVEL",
       "inherits": "unemployed",
       "prototypes": [],
-      "replacementPrototypes": []
+      "replacementPrototypes": [
+        "ll_gun_seller",
+        "panicBuyer",
+        "lynching_citizen",
+        "lowerLevelCitizenPowerBuying",
+        "lowerLevelCitizenMaintenanceBuying",
+        "sickLowers",
+        "lowerLevelElder",
+        "spacerFoodI",
+        "hungrySpacer",
+        "spacerMedical",
+        "sickChildCaretaker",
+        "spacerHouseholdItem",
+        "familyMother",
+        "selfDefenseEnthusiast",
+        "food_shortage_client",
+        "material_shortage_client",
+        "medical_shortage_client",
+        "substance_shortage_client",
+        "weapon_armor_shortage_client"
+      ]
     },
     {
       "id": "scavenger",
-      "nameZh": "拾荒者/废料客",
+      "nameZh": "拾荒客",
       "nameEn": "Scavenger",
       "faction": "FACTION_LOWER_LEVEL",
       "prototypes": [
@@ -52,22 +92,42 @@
         "scavInspectable",
         "scavengerHousehold",
         "junker",
-        "junker2"
+        "junker2",
+        "scavenger",
+        "waterSellerScav",
+        "scavGenericFoodSeller",
+        "scavGenericMaterialSeller",
+        "scavGenericMedSeller"
       ],
       "replacementPrototypes": [
-        "scavHaul"
+        "scavHaul",
+        "scavAppraisal",
+        "scavAppraisalRandom",
+        "addictGeneralBarter",
+        "peatMinorClient",
+        "scavenger",
+        "waterSellerScav",
+        "scavGenericFoodSeller",
+        "scavGenericMaterialSeller",
+        "scavGenericMedSeller"
       ],
       "inherits": "lower_common"
     },
     {
       "id": "poor",
-      "nameZh": "贫困潦倒",
+      "nameZh": "穷困潦倒",
       "nameEn": "Destitute",
       "faction": "FACTION_LOWER_LEVEL",
       "prototypes": [
-        "scavBlood"
+        "scavBlood",
+        "storyFoodBarter"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": [
+        "addictGeneralBarter",
+        "storyFoodBarter",
+        "desperateAddict"
+      ]
     },
     {
       "id": "miner",
@@ -111,11 +171,13 @@
       "nameEn": "Artisan (farmer)",
       "faction": "FACTION_LOWER_LEVEL",
       "prototypes": [
-        "farmer_standard"
+        "farmer_standard",
+        "farmerSeedBuyer"
       ],
       "replacementPrototypes": [
         "farmerMinor",
-        "panickedShopkeeperWeaponBuyer"
+        "panickedShopkeeperWeaponBuyer",
+        "farmerSeedBuyer"
       ],
       "inherits": "lower_common"
     },
@@ -152,13 +214,18 @@
     },
     {
       "id": "staff_foreman",
-      "nameZh": "职员（工头）",
-      "nameEn": "Staff (foreman)",
+      "nameZh": "职员（工程部）",
+      "nameEn": "Staff (engineering)",
       "faction": "FACTION_LOWER_LEVEL",
       "prototypes": [
         "foreman"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": [
+        "stationEngineerMinor",
+        "annoyedEngineer",
+        "stationEngineer"
+      ]
     },
     {
       "id": "staff_expedition",
@@ -229,7 +296,14 @@
       "prototypes": [
         "thief"
       ],
-      "replacementPrototypes": []
+      "replacementPrototypes": [
+        "shadyCustomerInformation",
+        "woundedMan",
+        "thiefGenericFoodSeller",
+        "thiefGenericHouseholdSeller",
+        "thiefGenericMaterialSeller",
+        "thiefGenericMedSeller"
+      ]
     },
     {
       "id": "pickpocket",
@@ -240,7 +314,14 @@
         "pettyThief",
         "foodThief"
       ],
-      "replacementPrototypes": []
+      "replacementPrototypes": [
+        "shadyCustomerInformation",
+        "woundedMan",
+        "thiefGenericFoodSeller",
+        "thiefGenericHouseholdSeller",
+        "thiefGenericMaterialSeller",
+        "thiefGenericMedSeller"
+      ]
     },
     {
       "id": "security",
@@ -366,13 +447,17 @@
     },
     {
       "id": "corporate_stockpiler",
-      "nameZh": "公司狗（囤水者）",
-      "nameEn": "Corporate (water stockpiler)",
+      "nameZh": "公司狗（管家）",
+      "nameEn": "Corporate (butler)",
       "faction": "FACTION_UPPER_LEVEL",
       "prototypes": [
-        "waterStockpiler"
+        "waterStockpiler",
+        "upperMaid"
       ],
-      "inherits": "upper_common"
+      "inherits": "upper_common",
+      "replacementPrototypes": [
+        "upperMaid"
+      ]
     },
     {
       "id": "mercenary",
@@ -380,9 +465,81 @@
       "nameEn": "Mercenary",
       "faction": "FACTION_LOWER_LEVEL",
       "prototypes": [
-        "mercenaryBuyer"
+        "mercenaryBuyer",
+        "merc_gun_seller"
+      ],
+      "inherits": "lower_common",
+      "replacementPrototypes": [
+        "merc_gun_seller",
+        "minorMerc"
+      ]
+    },
+    {
+      "id": "artisan_gunsmith",
+      "nameZh": "工匠（枪匠）",
+      "nameEn": "Artisan (gunsmith)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "lower_level_gunsmith"
+      ],
+      "replacementPrototypes": [
+        "lower_level_gunsmith"
       ],
       "inherits": "lower_common"
+    },
+    {
+      "id": "artisan_scrapper",
+      "nameZh": "工匠（废料拆解工）",
+      "nameEn": "Artisan (scrapper)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "brokenMachineIntro",
+        "scrap_byer"
+      ],
+      "replacementPrototypes": [
+        "brokenMachineIntro",
+        "scrap_byer"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "artisan_food_stall",
+      "nameZh": "工匠（小吃摊主）",
+      "nameEn": "Artisan (food stall)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "spacerChef"
+      ],
+      "replacementPrototypes": [
+        "spacerChef"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "worker",
+      "nameZh": "工人",
+      "nameEn": "Worker",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "lowerRepairman",
+        "maintenanceWorker"
+      ],
+      "replacementPrototypes": [
+        "lowerRepairman",
+        "maintenanceWorker"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "corporate_security",
+      "nameZh": "公司狗（安保）",
+      "nameEn": "Corporate (security)",
+      "faction": "FACTION_UPPER_LEVEL",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "privateSecurityContractor"
+      ],
+      "inherits": "upper_common"
     }
   ]
 }
