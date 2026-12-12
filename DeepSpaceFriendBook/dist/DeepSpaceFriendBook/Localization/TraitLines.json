@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "trait.side.mod_enthusiast#0",
+      "zh": "又见面啦。\n我正在改装家里的净水器，拆下来些用不上的模组，还要买几个新模组，你这里有什么有意思的模组吗？",
+      "en": "Good to see you again.\nI'm modding the water purifier at home and pulled out some modules I don't need. I still need a few new ones—got any interesting modules here?"
+    },
+    {
+      "id": "trait.side.mod_enthusiast#1",
+      "zh": "别来无恙啊。\n最近在自学电工，从旧电器上拆下来几个模组，收吗？\n你这里有没有用不上的模组，正好给我练练手。",
+      "en": "Long time no see.\nI've been teaching myself electrical work lately and pulled a few modules off old appliances. Want them?\nGot any spare modules here? They'd be perfect for practice."
+    },
+    {
+      "id": "trait.side.mod_enthusiast#2",
+      "zh": "我突然意识到，人类的一切恐惧都源于性能不足。\n所以，我打算给家里的电器做个全面升级。\n这里有些淘汰下来的模组。\n另外，把你这里最好、最强的模组拿出来，只要买得起，我就全都要。",
+      "en": "I just realized that all human fear comes from insufficient performance.\nSo I'm going to give every appliance at home a full upgrade.\nHere are some modules I've retired.\nAlso bring out your best and strongest modules. If I can afford them I'll take them all."
+    },
+    {
+      "id": "trait.side.luxury_trader#0",
+      "zh": "最近在兼职回收名烟名酒，信得过你，所以来跟你谈笔生意。\n我带来了一些烟酒，绝对保真。\n要是你这会儿缺钱，也收。\n友情提示，我鉴定的经验可是很丰富的哦。",
+      "en": "I've been buying up premium smokes and booze on the side lately. I trust you so I came to do business.\nI brought some smokes and booze—absolutely genuine.\nIf you're short on cash right now I'll buy them too.\nFriendly warning: I'm very experienced at spotting fakes."
+    },
+    {
+      "id": "trait.side.luxury_trader#1",
+      "zh": "买卖名烟名酒，又全又好，承诺保真。来一口？\n你要想卖，也行。\n不过如果真假标错了，我可是会帮你指出来的。",
+      "en": "Buying and selling premium smokes and booze—full selection and top quality with a guarantee of authenticity. Want a taste?\nIf you want to sell that works too.\nBut if a real one is marked fake I'll point it out for you."
+    },
+    {
+      "id": "trait.side.junk_collector#0",
+      "zh": "今天给我留了什么有意思的玩意吗？\n如果能补齐我的收藏，我愿意用好东西来换。",
+      "en": "Got anything interesting set aside for me today?\nIf it completes my collection I'm willing to trade something good for it."
+    },
+    {
+      "id": "trait.side.junk_collector#1",
+      "zh": "想不想变废为宝？我平时就喜欢搜罗点下层区特色的物件。\n多给我几种，我愿意拿下层区买不着的好货和你换，只给你哦。",
+      "en": "Want to turn trash into treasure? I like collecting odds and ends unique to the lower level.\nGive me a few different kinds and I'll trade you goods you can't buy down there—only for you."
+    },
+    {
+      "id": "trait.side.junk_collector#2",
+      "zh": "上层区的高档商品我都玩腻了。\n反倒羡慕起你店里的下层区破烂了。\n不如我们来交换吧？",
+      "en": "I'm bored of all the luxury goods from the upper level.\nActually I envy the lower-level junk in your shop.\nHow about we trade?"
+    },
+    {
+      "id": "trait.exp.sentinel#0",
+      "zh": "你这里的货总是这么全，所以我只能来找你了……\n我需要免疫宁注射器，不然我就会死。\n如果你这里都买不到，我还能去哪里找啊……",
+      "en": "Your stock is always so complete. That's why I had to come to you...\nI need an Immunivax injector or I'll die.\nIf I can't even buy one here where else can I go..."
+    },
+    {
+      "id": "trait.side.scrap_master#0",
+      "zh": "我回来了，这趟拾荒的时候找到一个没拆封的大箱子，里面是一整打没拆封的好货！\n怎么样，运气好吧？\n估摸着一趟就能填满你的库存，收不收？",
+      "en": "I'm back. On this scavenging run I found an unopened crate—a whole dozen unopened goods inside!\nPretty lucky huh?\nOne trip should fill your stock. Want them?"
+    },
+    {
+      "id": "trait.side.box_supplier#0",
+      "zh": "据说古代有一种娱乐叫“抽卡”。\n大概就是往箱子里装一两个稀有品，再填几百件废品进去，客人抽到头奖的概率连1%都不到。\n真不知道为什么古人对这种活动乐在其中。\n话说回来，今天带来了几个箱子，你想不想也试试抽卡？",
+      "en": "They say people in ancient times had a pastime called 'gacha.'\nYou put one or two rare items in a box and fill it with hundreds of pieces of junk. The chance of a customer hitting the grand prize is less than 1%.\nI really don't know why ancient people enjoyed it so much.\nAnyway I brought a few boxes today. Want to try your luck?"
+    },
+    {
+      "id": "trait.side.box_supplier#1",
+      "zh": "我听说古代有一种商品叫“盲盒”。\n除非你把它买下来，否则就无法知道里面装的是什么。\n绝大多数盒子里全是用不上的垃圾，但人们却总觉得下一个盒子里装的绝对是头奖。\n你想不想也试试？\n事先说好，买定离手不退不换哦。",
+      "en": "I heard ancient people had a product called a 'blind box.'\nUnless you buy it you can't know what's inside.\nMost boxes are full of useless junk but people always believe the next box holds the grand prize.\nWant to give it a try?\nJust so we're clear: once bought there are no refunds and no exchanges."
+    },
+    {
+      "id": "trait.side.master_thief#0",
+      "zh": "故事里的恶龙不仅能喷火，巢穴里还有好大一堆金银财宝。\n故事的结局总是屠龙勇者杀掉残暴的恶龙，把抢来的金银财宝全还给人们。\n可惜我不是勇者，最多能趁恶龙睡着从龙巢里偷几件财宝。\n只卖给有缘人哦。",
+      "en": "The dragons in stories breathe fire and hoard huge piles of gold and jewels in their lairs.\nThe ending is always the same: the dragon-slaying hero kills the cruel dragon and returns the stolen treasure to the people.\nUnfortunately I'm no hero. At best I can sneak a few treasures out of the lair while the dragon sleeps.\nI only sell to those with the right fate."
+    },
+    {
+      "id": "trait.side.master_thief#1",
+      "zh": "下层区买不到奢侈品，所以我只能大发慈悲做奢侈品的搬运工了。\n从上层区仓库里“搬运”来的热乎好货，想不想开开眼？\n至于我的藏宝地，秘密~",
+      "en": "You can't buy luxuries in the lower level so I generously became a luxury porter.\nFresh goods 'ported' from an upper-level warehouse—want to take a look?\nAs for where I keep my treasure that's a secret~"
+    },
+    {
+      "id": "trait.side.hospital_exec#0",
+      "zh": "上层区医院里有许多你们这里没有的药品。\n想着你会需要，就给你带了些。\n只在我这里能买到哦。",
+      "en": "Upper-level hospitals have plenty of medicines you can't get here.\nI thought you might need some so I brought a few.\nYou can only buy them from me."
+    },
+    {
+      "id": "trait.side.hydra_exec#0",
+      "zh": "上层区的顾客太没有礼貌了，一点不满意就退货。\n结果店里总堆着一大堆退回来的净水器和滤芯。\n如果你用得上就拿去，反正放着也是放着。",
+      "en": "Upper-level customers have no manners. They return things at the slightest dissatisfaction.\nAs a result my shop is always piled high with returned purifiers and filters.\nTake them if you can use them—they're just sitting here anyway."
+    },
+    {
+      "id": "trait.side.hydra_exec#1",
+      "zh": "我店里的退货件都快堆满了。\n用过的净水器，滤芯，甚至有仅拆封九九新的，不能重新上架，扔了又可惜。\n都是些二手货，便宜卖你。",
+      "en": "My shop is almost full of returns.\nUsed purifiers and filters—even some opened-but-like-new ones. I can't put them back on the shelf and it feels wasteful to throw them away.\nThey're all second-hand. I'll sell them to you cheap."
+    },
+    {
+      "id": "trait.exp.meat_eater#0",
+      "zh": "说实话，我是那种无肉不欢的类型。\n所以不管到了哪儿，一顿饭必须有肉。\n什么肉都行，有什么我就要什么。",
+      "en": "Honestly I'm the type who can't enjoy a meal without meat.\nSo no matter where I go every meal has to have meat.\nAny meat will do. Whatever you have I'll take it."
+    },
+    {
+      "id": "trait.exp.meat_eater#1",
+      "zh": "其实我是植物保护主义者。\n草食动物吃植物，所以它们是我的敌人。\n消灭敌人最好的方式，就是把它们的肉吃掉。\n所以，肉，卖我点呗？",
+      "en": "I'm actually a plant protectionist.\nHerbivores eat plants so they're my enemies.\nThe best way to eliminate an enemy is to eat its meat.\nSo... want to sell me some meat?"
+    },
+    {
+      "id": "trait.exp.party_animal#0",
+      "zh": "昨天上层区举办了一个超棒的派对，猜猜谁没收到邀请？\n不过剩下了几瓶好酒，分你几瓶，不用客气~\n等你搬到上层区，记得来找我玩哦。",
+      "en": "The upper level threw an amazing party yesterday. Guess who didn't get invited?\nStill a few bottles of good booze left over so I'm sharing some with you. No need to be polite~\nWhen you move up to the upper level remember to come find me."
+    },
+    {
+      "id": "trait.side.breeder#0",
+      "zh": "空间站上的植物，要口感没口感，要美感没美感。\n我想种些改良植物，所以我来买改良种子。\n想来想去或许也就你这儿能找到了，越稀有的种子越好，我愿意出高价。\n普通的种子也不是不行，不过我不会花大钱买这玩意。",
+      "en": "The plants on this station have no taste and no beauty.\nSo I want to grow improved plants and I've come to buy improved seeds.\nAfter thinking it over you're probably the only one who might have them. The rarer the seeds the better and I'll pay well.\nOrdinary seeds are fine too but I won't spend big money on them."
+    },
+    {
+      "id": "trait.exp.music_lover#0",
+      "zh": "我无意间搞来几盒全新的磁带。\n这玩意在下层区也算高级货了。\n好货不问来路，收不收给句准话。",
+      "en": "I got my hands on a few boxes of brand-new cassettes.\nThat stuff counts as high-end goods down here in the lower level.\nDon't ask where good goods come from. Just tell me if you're buying."
+    },
+    {
+      "id": "trait.exp.playboy#0",
+      "zh": "人生得意须尽欢，你说对吧？\n所以我这趟专门来下层区找点乐子。\n烟酒，彩票，还有吃了能飘飘欲仙的东西，有多少我收多少。",
+      "en": "When life is good you should enjoy it right?\nSo I came all the way down to the lower level looking for some fun.\nSmokes and booze and lottery tickets and anything that gets you high—I'll take as much as you have."
+    },
+    {
+      "id": "trait.exp.addict#0",
+      "zh": "有件事想要拜托你……\n最近我有点想要那种吃一颗就能爽上天的糖果……\n你这里有吗？\n我保证这是最后一次了，吃完这次我一定戒。",
+      "en": "There's something I need to ask you...\nLately I've been craving that candy that sends you straight to heaven after one pill...\nDo you have any?\nI promise this is the last time. After this I'll definitely quit."
+    },
+    {
+      "id": "trait.side.volunteer.gift#0",
+      "zh": "最近的事件闹得空间站人心惶惶的。\n三天断水两天停电，虽然上层区要好一些就是了。\n我那边还有些用不上的东西，顺路给你带来了。\n不想要的话，就当是帮我扔掉。",
+      "en": "Recent events have left the whole station on edge.\nThree days without water and two without power—though the upper level has it a bit easier.\nI had some things I don't need so I brought them along for you.\nIf you don't want them just treat it as helping me throw them away."
+    },
+    {
+      "id": "trait.side.volunteer.gift#1",
+      "zh": "听说最近下层区的生活质量变得更差了。\n我从家里收拾出来点物件，兴许你能用得上。\n我直接放柜台上了，就不打扰你了。\n祝你生意兴隆。",
+      "en": "I heard the quality of life in the lower level has gotten even worse.\nI cleared out some things from home. Maybe you can use them.\nI left them on the counter so I won't disturb you.\nHope business is good."
+    },
+    {
+      "id": "trait.side.volunteer.help#0",
+      "zh": "嗨，这次来是有件事想要拜托你。\n我们那边发起了一个救助活动，打算把上层区的盈余物资免费发放到下层区。\n我知道你可能会觉得这一套真虚伪，不过我觉得至少还是能帮到一些真正有需要的人的。",
+      "en": "Hi. I came because there's something I need to ask you.\nWe started a relief effort on our side to hand out surplus supplies from the upper level to the lower level for free.\nI know you might think it's hypocritical but I believe it can still help some people who really need it."
+    },
+    {
+      "id": "trait.side.volunteer.help#1",
+      "zh": "最近的事我听说了。\n所以我收集了几件你们这边兴许用得上的东西，一部分是我自己的，一部分是管朋友要的。\n我知道受人施舍的滋味并不好受，但能请你至少放进展示窗里，让有需要的人自己来拿吗？",
+      "en": "I heard about what happened recently.\nSo I collected a few things you might find useful here—some are mine and some I got from friends.\nI know it's not pleasant to accept charity but could you at least put them in the display window and let people who need them take them?"
+    },
+    {
+      "id": "trait.side.volunteer.fee#0",
+      "zh": "不会白让你干活的，我额外付你100辛苦费，可以吗？",
+      "en": "I won't make you work for nothing. I'll pay you an extra 100 for your trouble. Is that okay?"
+    },
+    {
+      "id": "trait.side.volunteer.accept#0",
+      "zh": "好，我帮你发。",
+      "en": "Alright. I'll hand them out for you."
+    },
+    {
+      "id": "trait.side.volunteer.accept_nofee#0",
+      "zh": "我帮你发，钱就不用了。",
+      "en": "I'll help. Keep the money."
+    },
+    {
+      "id": "trait.side.volunteer.decline#0",
+      "zh": "这忙我帮不了。",
+      "en": "I can't help with that."
+    },
+    {
+      "id": "trait.side.junk_collector.barter#0",
+      "zh": "需要 5 件互不相同的收藏品，每件至少带 JUNK / MATERIAL / MAKESHIFT 其中一个标签。",
+      "en": "Need five different collectibles"
+    },
+    {
+      "id": "trait.side.junk_collector.accepted#0",
+      "zh": "行，这 5 件我收下了。",
+      "en": "Fine"
+    },
+    {
+      "id": "trait.side.junk_collector.not_enough#0",
+      "zh": "不够，我要 5 件不一样的收藏品。",
+      "en": "Not enough. I need five different collectibles."
+    },
+    {
+      "id": "trait.side.junk_collector.repeat#0",
+      "zh": "凑齐 5 件再来。",
+      "en": "Come back with five."
+    },
+    {
+      "id": "trait.side.junk_collector.deal#0",
+      "zh": "成交，这些归我了。",
+      "en": "Deal. These are mine."
+    },
+    {
+      "id": "trait.side.junk_collector.done#0",
+      "zh": "下次有好东西再换。",
+      "en": "Next time you have something good."
+    }
+  ]
+}

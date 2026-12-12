@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "ui.44afd29c354e",
+      "zh": "背面印着一行小字：\"值得结交的人，比信用点值钱。\"",
+      "en": "A small line on the back: \"Worthwhile acquaintances are worth more than credits.\""
+    },
+    {
+      "id": "ui.e6a3e920aa21",
+      "zh": "每张名片成本 {0} 元。",
+      "en": "Each card costs {0} credits."
+    },
+    {
+      "id": "ui.1943d634af3b",
+      "zh": "你的名片。对柜台上的客人使用，交个朋友。",
+      "en": "Wilde's business card. Use it on a customer to make a new friend."
+    },
+    {
+      "id": "ui.3f04a2b91fe2",
+      "zh": "名片（店主）",
+      "en": "Business Card (You)"
+    },
+    {
+      "id": "ui.5b3910fc2efb",
+      "zh": "当前模式：{0}。",
+      "en": "Mode: {0}."
+    },
+    {
+      "id": "ui.95f1781ed6ac",
+      "zh": "正常",
+      "en": "normal"
+    },
+    {
+      "id": "ui.d490600c703b",
+      "zh": "免费",
+      "en": "free"
+    },
+    {
+      "id": "ui.3d5b90aeb809",
+      "zh": "双击选中或装备；右键后选择“切换”进行模式切换；点击目标物品打标。",
+      "en": "Double-click to select or equip; right-click, then choose \"Toggle\" to switch mode; click an item to apply."
+    },
+    {
+      "id": "ui.d4ee33025216",
+      "zh": "免费打标机",
+      "en": "Free labeler"
+    },
+    {
+      "id": "ui.f049ba0a3b6b",
+      "zh": "记录着所有回头客的联系方式。翻看以查阅档案。",
+      "en": "Contacts of all your regulars. Activate to browse."
+    },
+    {
+      "id": "ui.a8ef5a6a985d",
+      "zh": "顾客档案簿",
+      "en": "Client Archive"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "trait.side.mod_enthusiast.name",
+      "zh": "模组爱好者",
+      "en": "Module hobbyist"
+    },
+    {
+      "id": "trait.side.info_broker.name",
+      "zh": "情报掮客",
+      "en": "Information broker"
+    },
+    {
+      "id": "trait.side.breeder.name",
+      "zh": "育种爱好者",
+      "en": "Seed breeder"
+    },
+    {
+      "id": "trait.exp.addict.name",
+      "zh": "瘾君子",
+      "en": "Addict"
+    },
+    {
+      "id": "trait.exp.sentinel.name",
+      "zh": "哨兵崩溃综合症患者",
+      "en": "Sentinel collapse syndrome"
+    },
+    {
+      "id": "trait.exp.meat_eater.name",
+      "zh": "肉食主义者",
+      "en": "Meat eater"
+    },
+    {
+      "id": "trait.side.luxury_trader.name",
+      "zh": "高价回收名烟名酒",
+      "en": "Luxury goods trader"
+    },
+    {
+      "id": "trait.side.righteous_thief.name",
+      "zh": "义贼",
+      "en": "Righteous thief"
+    },
+    {
+      "id": "trait.side.scrap_master.name",
+      "zh": "拾荒大师",
+      "en": "Scrap master"
+    },
+    {
+      "id": "trait.exp.fallen_noble.name",
+      "zh": "落魄贵族",
+      "en": "Fallen noble"
+    },
+    {
+      "id": "trait.side.ration_worker.name",
+      "zh": "配给站员工",
+      "en": "Ration station worker"
+    },
+    {
+      "id": "trait.side.volunteer.name",
+      "zh": "上层区志愿者",
+      "en": "Upper Level volunteer"
+    },
+    {
+      "id": "trait.side.hospital_exec.name",
+      "zh": "上层区医生",
+      "en": "Upper-level doctor"
+    },
+    {
+      "id": "trait.side.hydra_exec.name",
+      "zh": "海德拉经销商",
+      "en": "Hydra dealer"
+    },
+    {
+      "id": "trait.side.celebrity.name",
+      "zh": "红人",
+      "en": "Celebrity"
+    },
+    {
+      "id": "trait.side.junk_collector.name",
+      "zh": "废品收藏家",
+      "en": "Junk collector"
+    },
+    {
+      "id": "trait.exp.playboy.name",
+      "zh": "纨绔子弟",
+      "en": "Trust fund brat"
+    },
+    {
+      "id": "trait.exp.party_animal.name",
+      "zh": "派对达人",
+      "en": "Party animal"
+    },
+    {
+      "id": "trait.side.whistleblower.name",
+      "zh": "吹哨人",
+      "en": "Whistleblower"
+    },
+    {
+      "id": "trait.side.investigator.name",
+      "zh": "调查员",
+      "en": "Investigator"
+    },
+    {
+      "id": "trait.side.master_thief.name",
+      "zh": "神偷",
+      "en": "Master thief"
+    },
+    {
+      "id": "trait.side.box_supplier.name",
+      "zh": "供箱者",
+      "en": "Supply runner"
+    },
+    {
+      "id": "trait.exp.music_lover.name",
+      "zh": "音乐爱好者",
+      "en": "Music lover"
+    },
+    {
+      "id": "trait.side.field_medic.name",
+      "zh": "战地医生",
+      "en": "Field medic"
+    },
+    {
+      "id": "trait.side.soldier.name",
+      "zh": "战士",
+      "en": "Soldier"
+    },
+    {
+      "id": "trait.default",
+      "zh": "又见面了。",
+      "en": "We meet again."
+    },
+    {
+      "id": "job.lower_common.name",
+      "zh": "下层区通用",
+      "en": "Lower-level common"
+    },
+    {
+      "id": "job.upper_common.name",
+      "zh": "上层区通用",
+      "en": "Upper-level common"
+    },
+    {
+      "id": "job.retired_common.name",
+      "zh": "退休通用",
+      "en": "Retired common"
+    },
+    {
+      "id": "job.scavenger.name",
+      "zh": "拾荒者/废料客",
+      "en": "Scavenger"
+    },
+    {
+      "id": "job.poor.name",
+      "zh": "贫困潦倒",
+      "en": "Destitute"
+    },
+    {
+      "id": "job.miner.name",
+      "zh": "矿工",
+      "en": "Miner"
+    },
+    {
+      "id": "job.artisan_chemist.name",
+      "zh": "工匠（化学家）",
+      "en": "Artisan (chemist)"
+    },
+    {
+      "id": "job.artisan_inventor.name",
+      "zh": "工匠（发明家）",
+      "en": "Artisan (inventor)"
+    },
+    {
+      "id": "job.artisan_farmer.name",
+      "zh": "工匠（农场主）",
+      "en": "Artisan (farmer)"
+    },
+    {
+      "id": "job.staff_nurse.name",
+      "zh": "职员（诊所护士）",
+      "en": "Staff (clinic nurse)"
+    },
+    {
+      "id": "job.staff_doctor.name",
+      "zh": "职员（医生）",
+      "en": "Staff (doctor)"
+    },
+    {
+      "id": "job.staff_pharmacist.name",
+      "zh": "职员（药剂师）",
+      "en": "Staff (pharmacist)"
+    },
+    {
+      "id": "job.staff_foreman.name",
+      "zh": "职员（工头）",
+      "en": "Staff (foreman)"
+    },
+    {
+      "id": "job.staff_expedition.name",
+      "zh": "职员（探险队补给）",
+      "en": "Staff (expedition)"
+    },
+    {
+      "id": "job.rich.name",
+      "zh": "富家子弟",
+      "en": "Rich kid"
+    },
+    {
+      "id": "job.corporate_buyer.name",
+      "zh": "公司狗（企业代表）",
+      "en": "Corporate (representative)"
+    },
+    {
+      "id": "job.corporate_hospital.name",
+      "zh": "公司狗（医院代理）",
+      "en": "Corporate (hospital agent)"
+    },
+    {
+      "id": "job.corporate_pharma.name",
+      "zh": "公司狗（药商）",
+      "en": "Corporate (pharmacist)"
+    },
+    {
+      "id": "job.corporate_chef.name",
+      "zh": "公司狗（私人厨师）",
+      "en": "Corporate (private chef)"
+    },
+    {
+      "id": "job.thief.name",
+      "zh": "小偷",
+      "en": "Thief"
+    },
+    {
+      "id": "job.pickpocket.name",
+      "zh": "扒手/食物窃贼",
+      "en": "Pickpocket"
+    },
+    {
+      "id": "job.security.name",
+      "zh": "治安部",
+      "en": "Security"
+    },
+    {
+      "id": "job.revolution.name",
+      "zh": "反抗军",
+      "en": "Revolution"
+    },
+    {
+      "id": "job.unemployed.name",
+      "zh": "无业",
+      "en": "Unemployed"
+    },
+    {
+      "id": "job.retired_gunsmith.name",
+      "zh": "退休枪匠",
+      "en": "Retired gunsmith"
+    },
+    {
+      "id": "job.retired_farmer.name",
+      "zh": "退休农场主",
+      "en": "Retired farmer"
+    },
+    {
+      "id": "job.retired_rancher.name",
+      "zh": "退休牧场主",
+      "en": "Retired rancher"
+    },
+    {
+      "id": "job.retired_aquafarmer.name",
+      "zh": "退休水培农场主",
+      "en": "Retired aquafarmer"
+    },
+    {
+      "id": "job.retired_water_merchant.name",
+      "zh": "退休水商",
+      "en": "Retired water merchant"
+    },
+    {
+      "id": "job.retired_junker.name",
+      "zh": "退休废品客",
+      "en": "Retired junker"
+    },
+    {
+      "id": "job.retired_winemaker.name",
+      "zh": "退休酿酒师",
+      "en": "Retired winemaker"
+    },
+    {
+      "id": "job.retired_chemist.name",
+      "zh": "退休化学家",
+      "en": "Retired chemist"
+    },
+    {
+      "id": "job.corporate_stockpiler.name",
+      "zh": "公司狗（囤水者）",
+      "en": "Corporate (water stockpiler)"
+    },
+    {
+      "id": "pron.female",
+      "zh": "她",
+      "en": "she"
+    },
+    {
+      "id": "pron.male",
+      "zh": "他",
+      "en": "he"
+    },
+    {
+      "id": "pron.female.cap",
+      "zh": "她",
+      "en": "She"
+    },
+    {
+      "id": "pron.male.cap",
+      "zh": "他",
+      "en": "He"
+    },
+    {
+      "id": "job.mercenary.name",
+      "zh": "雇佣兵",
+      "en": "Mercenary"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "dialogue.gift.greeting#0",
+      "zh": "最近承蒙关照，东拼西凑出来一些有用的东西，送给你。",
+      "en": "Thanks for looking out for me lately. I pulled a few useful things together for you."
+    },
+    {
+      "id": "dialogue.gift.greeting#1",
+      "zh": "早上好呀，谢谢你总给我优惠，带了点杂物给你，希望你喜欢。",
+      "en": "Morning! Thanks for always giving me a discount. I brought you some odds and ends—hope you like them."
+    },
+    {
+      "id": "dialogue.gift.done#0",
+      "zh": "下次见啦。",
+      "en": "See you next time."
+    },
+    {
+      "id": "dialogue.gift.done#1",
+      "zh": "妥了，那我走了。",
+      "en": "All settled. I'll be off"
+    },
+    {
+      "id": "dialogue.invite.greeting#0",
+      "zh": "我来啦！带了点吃的喝的。",
+      "en": "I'm here. Brought some food and drinks."
+    },
+    {
+      "id": "dialogue.invite.greeting#1",
+      "zh": "从家里拿了点小零食就过来了。怎么，想我了吗？",
+      "en": "I'm here. Did you miss me?"
+    },
+    {
+      "id": "dialogue.invite.share#0",
+      "zh": "你这里都有什么零食、酒水？别藏啦，拿出来一起吃。",
+      "en": "What snacks and drinks do you have here? Don't hide them—bring them out and let's share."
+    },
+    {
+      "id": "dialogue.invite.share#1",
+      "zh": "你也拿几样，别小气嘛。",
+      "en": "You bring a few things too. Don't be stingy."
+    },
+    {
+      "id": "dialogue.invite.no_share#0",
+      "zh": "你什么都没拿出来，好感 -5。",
+      "en": "You didn't bring anything out. Favor -5."
+    },
+    {
+      "id": "dialogue.share.label#0",
+      "zh": "分享",
+      "en": "Share"
+    },
+    {
+      "id": "dialogue.memory.greeting#0",
+      "zh": "喂，免费的货，再给我一份。",
+      "en": "Hey"
+    },
+    {
+      "id": "dialogue.memory.second#0",
+      "zh": "别装傻，就是上次那种。",
+      "en": "Don't play dumb. The same kind as last time."
+    },
+    {
+      "id": "dialogue.memory.second#1",
+      "zh": "上次的“试用”我没试够，赶紧给我再拿几份。",
+      "en": "I didn't get enough of that 'sample' last time. Hurry up and bring me a few more."
+    },
+    {
+      "id": "dialogue.memory.leave#0",
+      "zh": "算你识相，明天我还会来哦~记得给我留好，否则你知道后果。",
+      "en": "Smart of you. I'll be back tomorrow. Keep some ready for me"
+    },
+    {
+      "id": "dialogue.memory.leave#1",
+      "zh": "嘻嘻，到手~免费的午餐最好吃啦！",
+      "en": "Hehe"
+    },
+    {
+      "id": "dialogue.phone.invalid#0",
+      "zh": "抱歉，我给不了你想要的东西。（没有这个服务。按 0 挂断）",
+      "en": "Sorry, I can't give you what you want. (No such service. Press 0 to hang up.)"
+    },
+    {
+      "id": "dialogue.phone.invite_ok#0",
+      "zh": "那就这么定了，我晚点过去，顺便带点零食一起吃。",
+      "en": "Then it's settled. I'll come by later and bring some snacks to share."
+    },
+    {
+      "id": "dialogue.phone.invite_ok#1",
+      "zh": "好呀，晚上我来找你，别忘了准备茶点哦。",
+      "en": "Sounds good. I'll come find you tonight—don't forget to prepare tea and snacks."
+    },
+    {
+      "id": "dialogue.phone.invite_late#0",
+      "zh": "（今天已经邀请过了）",
+      "en": "(Already invited today.)"
+    },
+    {
+      "id": "dialogue.phone.noanswer#0",
+      "zh": "……（无人接听）",
+      "en": "... (No answer.)"
+    },
+    {
+      "id": "dialogue.phone.visit_yes#0",
+      "zh": "行，明天见。",
+      "en": "Alright"
+    },
+    {
+      "id": "dialogue.phone.visit_yes#1",
+      "zh": "好，明天我来找你。",
+      "en": "Okay"
+    },
+    {
+      "id": "dialogue.test.free_stranger#0",
+      "zh": "陌生客已转化。按 F11 测试回礼。",
+      "en": "Stranger converted. Press F11 to test the return gift."
+    },
+    {
+      "id": "dialogue.test.memory#0",
+      "zh": "陌生客记住了商品。按 Shift+F11 测试记忆客。",
+      "en": "Stranger remembered the item. Press Shift+F11 to test the memory customer."
+    },
+    {
+      "id": "dialogue.test.none#0",
+      "zh": "现在还没有符合条件的顾客。",
+      "en": "No qualifying customers right now."
+    },
+    {
+      "id": "dialogue.phone.booked_full#0",
+      "zh": "明天的预约已经满了。",
+      "en": "Tomorrow's bookings are full."
+    },
+    {
+      "id": "dialogue.phone.no_behavior#0",
+      "zh": "现在没有可到店的行为。",
+      "en": "There's no available visit behavior right now."
+    },
+    {
+      "id": "dialogue.phone.order.item#0",
+      "zh": "要哪个？",
+      "en": "Which one do you want?"
+    },
+    {
+      "id": "dialogue.phone.order.quantity#0",
+      "zh": "要多少？",
+      "en": "How many do you want?"
+    },
+    {
+      "id": "dialogue.phone.order.closing#0",
+      "zh": "好，我明天送过去，记得备足货款哦。",
+      "en": "All right"
+    },
+    {
+      "id": "dialogue.phone.order.closing#1",
+      "zh": "明白，我明天送过去。",
+      "en": "Understood. I'll deliver it tomorrow."
+    },
+    {
+      "id": "dialogue.phone.greeting#0",
+      "zh": "喂？",
+      "en": "Hello?"
+    },
+    {
+      "id": "dialogue.phone.greeting#1",
+      "zh": "别来无恙啊？",
+      "en": "Long time no see. How've you been?"
+    },
+    {
+      "id": "dialogue.phone.investigator.ok#0",
+      "zh": "办好了，最近别太张扬。",
+      "en": "Done. Keep your head down."
+    },
+    {
+      "id": "dialogue.phone.investigator.hot#0",
+      "zh": "最近风声紧，过几天再说。",
+      "en": "Too hot right now. Give it a few days."
+    },
+    {
+      "id": "dialogue.phone.investigator.poor#0",
+      "zh": "这点钱不够打点。",
+      "en": "That's not enough to grease the wheels."
+    },
+    {
+      "id": "dialogue.phone.investigator.error#0",
+      "zh": "……出岔子了。",
+      "en": "Something went wrong."
+    },
+    {
+      "id": "dialogue.stranger.free_offer#0",
+      "zh": "送我的？反正不要白不要。",
+      "en": "For me? Well I won't say no to free stuff."
+    },
+    {
+      "id": "dialogue.phone.order.closing.hint#0",
+      "zh": "明天送到。",
+      "en": "Delivered tomorrow."
+    },
+    {
+      "id": "dialogue.phone.order.quantity.hint#0",
+      "zh": "",
+      "en": ""
+    },
+    {
+      "id": "dialogue.phone.order.item.hint#0",
+      "zh": "按通讯录附页：两位货物码 + 两位数量。",
+      "en": "Use the appendix: two-digit item code + two-digit quantity."
+    },
+    {
+      "id": "dialogue.grace.gained#0",
+      "zh": "恩惠 +{0}（累计 {1}）",
+      "en": "Grace +{0} (total {1})"
+    },
+    {
+      "id": "dialogue.grace.buy_markup#0",
+      "zh": "收购加价恩惠 +{0}（累计 {1}）",
+      "en": "Buy markup grace +{0} (total {1})"
+    },
+    {
+      "id": "dialogue.regular_appraisal.underpriced#0",
+      "zh": "实话跟你说，这笔买卖你亏了。\n不公平的买卖，我不能做。",
+      "en": "To be honest, you're losing money on this deal.\nI can't make an unfair deal."
+    },
+    {
+      "id": "dialogue.regular_appraisal.underpriced#1",
+      "zh": "你这秤有问题啊。\n秤杆都撅破天了（品质标低了）。\n是故意的还是不小心？",
+      "en": "Your scale is off.\nThe beam is tilted sky-high (quality marked too low).\nWas that intentional, or an accident?"
+    },
+    {
+      "id": "dialogue.regular_appraisal.underpriced#2",
+      "zh": "你也太厚道了。\n别人都是以假乱真，你是以真乱假。\n下次注意点，其他人可没有我这么好心哦。",
+      "en": "You're too generous.\nOthers pass fakes off as real; you pass real goods off as fake.\nBe careful next time—not everyone is as kind as I am."
+    },
+    {
+      "id": "dialogue.song.invite.first#0",
+      "zh": "《{0}》是我最喜欢的歌，要是能在你这里听到就好了。",
+      "en": "\"{0}\" is my favorite song. It would be wonderful to hear it here."
+    },
+    {
+      "id": "dialogue.song.invite.same#0",
+      "zh": "音乐的话，老样子，还是《{0}》。",
+      "en": "Same as always—\"{0}\"."
+    },
+    {
+      "id": "dialogue.song.invite.new#0",
+      "zh": "今天想听《{0}》。",
+      "en": "I'd like to hear \"{0}\" today—please put it on."
+    },
+    {
+      "id": "dialogue.song.heard#0",
+      "zh": "对对，就是这首歌~",
+      "en": "That's the one. Thanks for remembering."
+    },
+    {
+      "id": "dialogue.song.leave.both#0",
+      "zh": "谢谢你邀请我来，今天真开心！\n在你这里时间过得总是特别快，真期待下次的聚会，那我先走啦~",
+      "en": "Thank you for inviting me—I had a wonderful time today!\nTime always flies when I'm here. I'm already looking forward to our next gathering. I'll be off now~"
+    },
+    {
+      "id": "dialogue.song.leave.one#0",
+      "zh": "今天过得很开心，下次见。",
+      "en": "Today was good too. See you next time."
+    },
+    {
+      "id": "dialogue.song.leave.none#0",
+      "zh": "那我先走了。",
+      "en": "I'll head off. Maybe next time."
+    },
+    {
+      "id": "dialogue.courier.greeting#0",
+      "zh": "昨天订的货。\n如果你想要，你得花钱来买，这规矩你早就懂的。",
+      "en": "The goods you ordered yesterday.\nIf you want it, then you'll have to pay for it. But you already knew that."
+    },
+    {
+      "id": "dialogue.courier.done#0",
+      "zh": "钱货两清，合作愉快。",
+      "en": "Settle up and we're good. See you."
+    },
+    {
+      "id": "dialogue.phone.order.cooldown#0",
+      "zh": "刚送过货，{0} 天后才能再订货。",
+      "en": "I just delivered your order. You can order again in {0} day(s)."
+    }
+  ]
+}

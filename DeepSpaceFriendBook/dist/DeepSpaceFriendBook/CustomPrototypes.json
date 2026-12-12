@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "_note": "自定义副业/经历访问原型。prototypeIds 可为空（被动/电话，不注册工厂）；每个 id 都必须以 DSFB_ 开头；注册进原版工厂但不加入随机池。",
+  "traits": [
+    {
+      "traitId": "side.breeder",
+      "kind": "sideJob",
+      "nameZh": "育种爱好者",
+      "nameEn": "Seed breeder",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_BREEDER"
+      ]
+    },
+    {
+      "traitId": "side.volunteer",
+      "kind": "sideJob",
+      "nameZh": "上层区志愿者",
+      "nameEn": "Upper Level volunteer",
+      "replacementPrototypes": [
+        "upperLevelCharity"
+      ],
+      "prototypeIds": [
+        "DSFB_VOLUNTEER"
+      ]
+    },
+    {
+      "traitId": "side.hospital_exec",
+      "kind": "sideJob",
+      "nameZh": "上层区医生",
+      "nameEn": "Upper-level doctor",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_HOSPITAL_EXEC"
+      ]
+    },
+    {
+      "traitId": "side.hydra_exec",
+      "kind": "sideJob",
+      "nameZh": "海德拉经销商",
+      "nameEn": "Hydra dealer",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_HYDRA_EXEC"
+      ]
+    },
+    {
+      "traitId": "exp.addict",
+      "kind": "experience",
+      "nameZh": "瘾君子",
+      "nameEn": "Addict",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_ADDICT"
+      ]
+    },
+    {
+      "traitId": "exp.meat_eater",
+      "kind": "experience",
+      "nameZh": "肉食主义者",
+      "nameEn": "Meat eater",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_MEAT_EATER"
+      ]
+    },
+    {
+      "traitId": "exp.playboy",
+      "kind": "experience",
+      "nameZh": "纨绔子弟",
+      "nameEn": "Trust fund brat",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_PLAYBOY"
+      ]
+    },
+    {
+      "traitId": "exp.party_animal",
+      "kind": "experience",
+      "nameZh": "派对达人",
+      "nameEn": "Party animal",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_PARTY_ANIMAL"
+      ]
+    },
+    {
+      "traitId": "exp.music_lover",
+      "kind": "experience",
+      "nameZh": "音乐爱好者",
+      "nameEn": "Music lover",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_MUSIC_LOVER"
+      ]
+    },
+    {
+      "traitId": "side.mod_enthusiast",
+      "kind": "sideJob",
+      "nameZh": "模组爱好者",
+      "nameEn": "Module hobbyist",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_MOD_ENTHUSIAST"
+      ]
+    },
+    {
+      "traitId": "side.luxury_trader",
+      "kind": "sideJob",
+      "nameZh": "高价回收名烟名酒",
+      "nameEn": "Luxury goods trader",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_LUXURY_TRADER"
+      ]
+    },
+    {
+      "traitId": "side.junk_collector",
+      "kind": "sideJob",
+      "nameZh": "废品收藏家",
+      "nameEn": "Junk collector",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_JUNK_COLLECTOR"
+      ]
+    },
+    {
+      "traitId": "side.scrap_master",
+      "kind": "sideJob",
+      "nameZh": "拾荒大师",
+      "nameEn": "Scrap master",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_SCRAP_MASTER"
+      ]
+    },
+    {
+      "traitId": "side.master_thief",
+      "kind": "sideJob",
+      "nameZh": "神偷",
+      "nameEn": "Master thief",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_MASTER_THIEF"
+      ]
+    },
+    {
+      "traitId": "side.box_supplier",
+      "kind": "sideJob",
+      "nameZh": "供盒者",
+      "nameEn": "Supply runner",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_BOX_SUPPLIER"
+      ]
+    },
+    {
+      "traitId": "exp.sentinel",
+      "kind": "experience",
+      "nameZh": "哨兵崩溃综合症患者",
+      "nameEn": "Sentinel collapse syndrome",
+      "replacementPrototypes": [],
+      "prototypeIds": [
+        "DSFB_SENTINEL"
+      ]
+    },
+    {
+      "traitId": "side.celebrity",
+      "kind": "sideJob",
+      "prototypeIds": [],
+      "nameZh": "红人",
+      "nameEn": "Celebrity",
+      "replacementPrototypes": []
+    },
+    {
+      "traitId": "side.investigator",
+      "kind": "sideJob",
+      "prototypeIds": [],
+      "nameZh": "调查员",
+      "nameEn": "Investigator",
+      "replacementPrototypes": []
+    },
+    {
+      "traitId": "side.whistleblower",
+      "kind": "sideJob",
+      "prototypeIds": [],
+      "nameZh": "吹哨人",
+      "nameEn": "Whistleblower",
+      "replacementPrototypes": []
+    },
+    {
+      "traitId": "exp.fallen_noble",
+      "kind": "experience",
+      "prototypeIds": [],
+      "nameZh": "落魄贵族",
+      "nameEn": "Fallen noble",
+      "replacementPrototypes": []
+    }
+  ]
+}

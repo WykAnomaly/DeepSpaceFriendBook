@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "_note": "生客原型 -> 转化时可选的职业 id 白名单。转化时等概率取一个职业；职业内部的原型由 JobPrototypes.json 决定。",
+  "prototypes": {
+    "scavGeneral": [
+      "scavenger"
+    ],
+    "scavHaul": [
+      "scavenger"
+    ],
+    "scavCrate": [
+      "scavenger"
+    ],
+    "scavInspectable": [
+      "scavenger"
+    ],
+    "scavengerHousehold": [
+      "scavenger"
+    ],
+    "scavBlood": [
+      "poor"
+    ],
+    "miner": [
+      "miner"
+    ],
+    "rareLowerLevelChemist": [
+      "artisan_chemist"
+    ],
+    "lowerInventor": [
+      "artisan_inventor"
+    ],
+    "farmer_standard": [
+      "artisan_farmer"
+    ],
+    "farmerMinor": [
+      "artisan_farmer"
+    ],
+    "clinicNurse": [
+      "staff_nurse"
+    ],
+    "lowLevelDoctor": [
+      "staff_doctor"
+    ],
+    "nurseMinor2": [
+      "staff_doctor"
+    ],
+    "pharmacist": [
+      "staff_pharmacist"
+    ],
+    "foreman": [
+      "staff_foreman"
+    ],
+    "expeditionSupplier": [
+      "staff_expedition"
+    ],
+    "upperLowerVisitorLuxury": [
+      "rich"
+    ],
+    "upperLevelHedonist": [
+      "rich"
+    ],
+    "corporateBuyer": [
+      "corporate_buyer"
+    ],
+    "hospitalAdmin": [
+      "corporate_hospital"
+    ],
+    "shadyPharma": [
+      "corporate_pharma"
+    ],
+    "privateChef": [
+      "corporate_chef"
+    ],
+    "thief": [
+      "thief"
+    ],
+    "pettyThief": [
+      "pickpocket"
+    ],
+    "foodThief": [
+      "pickpocket"
+    ],
+    "generic_water_buyer": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "scavWaterShopper": [
+      "scavenger"
+    ],
+    "scavWaterMinor": [
+      "scavenger"
+    ],
+    "waterScavenger": [
+      "scavenger"
+    ],
+    "waterSpace2": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "thirstySpacer": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "upperLevelCitizenPowerBuying": [
+      "unemployed"
+    ],
+    "patrolOfficer": [
+      "security"
+    ],
+    "offDutyOfficerStoryTreat": [
+      "security"
+    ],
+    "offDutyOfficerStoryBeer": [
+      "security"
+    ],
+    "secRequisitionOfficer": [
+      "security"
+    ],
+    "secSurplusMerchant": [
+      "security"
+    ],
+    "revolutionaryBuyer": [
+      "revolution"
+    ],
+    "revRaider": [
+      "revolution"
+    ],
+    "revQuartermaster": [
+      "revolution"
+    ],
+    "scavBarter": [
+      "scavenger",
+      "poor"
+    ],
+    "normalFoodBarter": [
+      "scavenger",
+      "poor"
+    ],
+    "addictBarter": [
+      "scavenger",
+      "poor"
+    ],
+    "iceMiner": [
+      "miner"
+    ],
+    "material_surplus_client": [
+      "miner"
+    ],
+    "upperLevelServantHoboParty": [
+      "rich"
+    ],
+    "brokeUpperLevel": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_farmer",
+      "corporate_pharma",
+      "corporate_chef",
+      "thief",
+      "pickpocket"
+    ],
+    "upperLevelVisitorMinor": [
+      "unemployed"
+    ],
+    "wornOutSpacer": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "waterStockpiler": [
+      "corporate_stockpiler"
+    ],
+    "lower_level_flexi_buyer": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "mercenaryBuyer": [
+      "mercenary"
+    ],
+    "upperLowerVisitor": [
+      "rich",
+      "corporate_buyer",
+      "corporate_hospital",
+      "corporate_pharma",
+      "corporate_chef"
+    ],
+    "ulDiscerningShopper": [
+      "rich",
+      "corporate_buyer",
+      "corporate_hospital",
+      "corporate_pharma",
+      "corporate_chef"
+    ],
+    "shadyFarmer": [
+      "artisan_farmer",
+      "artisan_chemist"
+    ],
+    "retired_gunsmith": [
+      "retired_gunsmith"
+    ],
+    "retired_farmer": [
+      "retired_farmer"
+    ],
+    "retired_rancher": [
+      "retired_rancher"
+    ],
+    "retired_aquafarmer": [
+      "retired_aquafarmer"
+    ],
+    "retired_water_merchant": [
+      "retired_water_merchant"
+    ],
+    "retired_junker": [
+      "retired_junker"
+    ],
+    "retired_winemaker": [
+      "retired_winemaker"
+    ],
+    "retired_chemist": [
+      "retired_chemist"
+    ],
+    "junker": [
+      "scavenger"
+    ],
+    "junker2": [
+      "scavenger"
+    ],
+    "scavStamp": [
+      "scavenger"
+    ],
+    "spacerFoodVariety": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "foodBuyer": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "lowerLevelChemist": [
+      "artisan_chemist"
+    ],
+    "spacerAmenityVariety": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ]
+  }
+}

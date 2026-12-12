@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>deep_space_friend_book</ID>
+  <Name>深空友人帐</Name>
+  <Author>VPINE8</Author>
+  <ModVersion>0.6.60</ModVersion>
+  <Description>基于《更好的回头客》开发。与不同阵营的客人成为朋友，并邀请他们来店做客，在他们需要的时候给予帮助。</Description>
+  <GameVersions>
+    <Version>1.0.1.5</Version>
+  </GameVersions>
+  <Prerequisites>
+    <Mod>phone_dtmf</Mod>
+  </Prerequisites>
+  <Assemblies>
+    <Assembly>DeepSpaceFriendBook.dll</Assembly>
+  </Assemblies>
+  <Capabilities>
+    <Capability>files</Capability>
+  </Capabilities>
+</Manifest>

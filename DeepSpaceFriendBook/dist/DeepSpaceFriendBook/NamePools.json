@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "_note": "内置文化姓名池。key 必须唯一；weight 为基础权重；数组顺序影响随机结果。femaleSurnames 为空时女性使用 surnames。givenFrom 可从另一文化继承 male/female。",
+  "cultures": [
+    {
+      "key": "zh",
+      "labelZh": "中文",
+      "labelEn": "Chinese",
+      "weight": 340,
+      "western": false,
+      "surnames": ["李", "王", "张", "陈", "刘", "赵", "林", "黄", "周", "吴", "郑", "孙", "徐", "何", "高", "马", "罗", "梁", "侯", "许", "简", "郭", "杨", "钱", "冯", "蒋", "沈", "韩", "朱", "吕", "施", "孔", "曹", "严", "华", "金", "魏", "陶", "姜", "邹", "窦", "章", "苏", "潘", "葛", "奚", "范", "彭", "鲁", "韦"],
+      "femaleSurnames": [],
+      "male": ["浩然", "子轩", "宇航", "俊杰", "明轩", "志强", "嘉豪", "天佑", "博文", "子墨", "国玉", "昊龙", "自豪", "笑川", "顺飞", "永信", "本伟", "浩", "建国", "建军", "中正", "未", "伟", "野", "雨生", "雪峰"],
+      "female": ["雨涵", "欣怡", "梓萱", "诗琪", "梦瑶", "佳怡", "思彤", "若曦", "雅静", "可欣", "雨", "雪", "秋月", "瑶", "琪", "招娣", "薇", "玥", "楠", "胜男", "迎春", "晴"]
+    },
+    {
+      "key": "jp",
+      "labelZh": "日本",
+      "labelEn": "Japanese",
+      "weight": 130,
+      "western": false,
+      "surnames": ["佐藤", "田中", "铃木", "高桥", "山本", "中村", "小林", "樱羽", "二阶堂", "远野", "橘", "神里", "八重", "长野原", "珊瑚宫", "绫濑", "九条", "荒坂", "丰川", "千早", "后藤", "喜多", "山田", "伊地知", "柏崎", "南云", "源", "浦和", "下江"],
+      "femaleSurnames": [],
+      "male": ["翔太", "悠斗", "健太", "大辉", "大和", "三郎", "濑宣", "忠一", "五郎", "义一", "阳介"],
+      "female": ["结衣", "美崎", "樱", "阳菜", "凛", "莲", "绫波", "绫华", "神子", "宵宫", "心海", "裟罗", "纱织", "花子", "祥子", "爱音", "一里", "郁代", "凉", "虹夏", "星奈", "千代", "小春", "雪乃"]
+    },
+    {
+      "key": "kr",
+      "labelZh": "韩国",
+      "labelEn": "Korean",
+      "weight": 100,
+      "western": false,
+      "surnames": ["金", "朴", "崔", "姜", "尹", "韩"],
+      "femaleSurnames": [],
+      "male": ["民俊", "贤宇", "道允", "志勋"],
+      "female": ["智秀", "敏雅", "秀妍", "恩静"]
+    },
+    {
+      "key": "en",
+      "labelZh": "英语/欧美",
+      "labelEn": "English/Western",
+      "weight": 140,
+      "western": true,
+      "surnames": ["史密斯", "约翰逊", "威廉姆斯", "布朗", "戴维斯", "米勒", "威尔逊", "泰勒"],
+      "femaleSurnames": [],
+      "male": ["卢卡斯", "诺亚", "杰克", "亨利", "伊桑"],
+      "female": ["艾玛", "奥利维亚", "克洛伊", "露西", "格蕾丝", "莉莉"]
+    },
+    {
+      "key": "es",
+      "labelZh": "西语",
+      "labelEn": "Spanish",
+      "weight": 90,
+      "western": true,
+      "surnames": ["加西亚", "马丁内斯", "门德斯", "罗德里格斯", "洛佩斯", "冈萨雷斯"],
+      "femaleSurnames": [],
+      "male": ["迭戈", "马特奥", "哈维尔", "安德烈斯"],
+      "female": ["索菲亚", "瓦伦蒂娜", "卡米拉", "伊莎贝拉", "露西亚"]
+    },
+    {
+      "key": "de",
+      "labelZh": "德语",
+      "labelEn": "German",
+      "weight": 40,
+      "western": true,
+      "surnames": ["穆勒", "施密特", "贝克尔", "霍夫曼"],
+      "femaleSurnames": [],
+      "male": ["菲利克斯"],
+      "female": ["汉娜"]
+    },
+    {
+      "key": "ru",
+      "labelZh": "俄语",
+      "labelEn": "Russian",
+      "weight": 60,
+      "western": true,
+      "surnames": ["伊万诺夫", "斯米尔诺夫", "库兹涅佐夫"],
+      "femaleSurnames": ["伊万诺娃", "斯米尔诺娃", "库兹涅佐娃"],
+      "male": ["列夫", "德米特里", "阿列克谢"],
+      "female": ["安娜", "叶卡捷琳娜", "塔季扬娜"]
+    },
+    {
+      "key": "ar",
+      "labelZh": "阿拉伯",
+      "labelEn": "Arabic",
+      "weight": 50,
+      "western": true,
+      "surnames": ["卡里姆", "哈桑", "阿卜杜拉"],
+      "femaleSurnames": [],
+      "male": ["穆罕默德", "易卜拉欣", "奥马尔", "阿里"],
+      "female": ["法蒂玛", "莱拉", "阿米娜"]
+    },
+    {
+      "key": "in",
+      "labelZh": "印度",
+      "labelEn": "Indian",
+      "weight": 20,
+      "western": true,
+      "surnames": ["夏尔马", "帕特尔"],
+      "femaleSurnames": [],
+      "male": ["阿尔琼"],
+      "female": ["普里亚"]
+    },
+    {
+      "key": "af",
+      "labelZh": "非洲",
+      "labelEn": "African",
+      "weight": 15,
+      "western": true,
+      "surnames": ["奥卡福", "门萨"],
+      "femaleSurnames": [],
+      "male": ["奇迪", "科菲", "奥马尔"],
+      "female": ["阿玛拉"]
+    },
+    {
+      "key": "fr",
+      "labelZh": "法语",
+      "labelEn": "French",
+      "weight": 8,
+      "western": true,
+      "surnames": ["杜邦"],
+      "femaleSurnames": [],
+      "male": ["雨果"],
+      "female": ["克莱尔"]
+    },
+    {
+      "key": "it",
+      "labelZh": "意大利",
+      "labelEn": "Italian",
+      "weight": 4,
+      "western": true,
+      "givenFrom": "es",
+      "surnames": ["罗西"],
+      "femaleSurnames": [],
+      "male": [],
+      "female": []
+    },
+    {
+      "key": "no",
+      "labelZh": "北欧",
+      "labelEn": "Nordic",
+      "weight": 3,
+      "western": true,
+      "givenFrom": "en",
+      "surnames": ["拉尔森"],
+      "femaleSurnames": [],
+      "male": [],
+      "female": []
+    }
+  ]
+}

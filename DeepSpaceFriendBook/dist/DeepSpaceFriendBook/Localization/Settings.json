@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "settings.section.repeat",
+      "zh": "回头客",
+      "en": "Regulars"
+    },
+    {
+      "id": "settings.section.trait",
+      "zh": "词条",
+      "en": "Traits"
+    },
+    {
+      "id": "settings.section.name",
+      "zh": "姓名",
+      "en": "Names"
+    },
+    {
+      "id": "settings.section.advanced",
+      "zh": "高级",
+      "en": "Advanced"
+    },
+    {
+      "id": "settings.section.card",
+      "zh": "名片",
+      "en": "Business card"
+    },
+    {
+      "id": "settings.section.rules",
+      "zh": "顾客规则",
+      "en": "Customer rules"
+    },
+    {
+      "id": "settings.arrival_chance.label",
+      "zh": "回访概率（%）",
+      "en": "Visit chance (%)"
+    },
+    {
+      "id": "settings.arrival_chance.desc",
+      "zh": "每次自然生成顾客时，改为让熟客上门的基础概率（%）。",
+      "en": "Base chance for a regular to arrive instead of a natural customer (%)."
+    },
+    {
+      "id": "settings.regulars_per_slot.label",
+      "zh": "每多少位熟客增加一个每日名额",
+      "en": "Regulars per daily slot"
+    },
+    {
+      "id": "settings.regulars_per_slot.desc",
+      "zh": "每日主动刷新名额 = ceil(熟客数 / 本值)，最少 1。",
+      "en": "Daily active-visit quota = ceil(regulars / value), minimum 1."
+    },
+    {
+      "id": "settings.phone_bookings_per_day.label",
+      "zh": "每天最多打几个电话",
+      "en": "Phone bookings per day"
+    },
+    {
+      "id": "settings.phone_bookings_per_day.desc",
+      "zh": "一天最多为明天预约几位熟客。到上限后再打电话会提示约满。0 = 不限制。",
+      "en": "Maximum bookings for tomorrow per day. 0 = unlimited."
+    },
+    {
+      "id": "settings.side_job_chance.label",
+      "zh": "副业到店概率（%）",
+      "en": "Side-job visit chance (%)"
+    },
+    {
+      "id": "settings.side_job_chance.desc",
+      "zh": "副业揭示后，这位熟客某次到店走副业而不是主业的基础概率。副业模板、货物与对话全部来自原版对应角色。",
+      "en": "Base chance for a revealed side job to be used on a visit instead of the main job."
+    },
+    {
+      "id": "settings.replacement_chance.label",
+      "zh": "替换刷新概率（%）",
+      "en": "Replacement chance (%)"
+    },
+    {
+      "id": "settings.replacement_chance.desc",
+      "zh": "普通 NPC 出现时，有候选熟客后替换成他的概率；测试时可设 100。",
+      "en": "Chance to replace a normal NPC with an eligible regular; set 100 for testing."
+    },
+    {
+      "id": "settings.breeder_complexity_bonus.label",
+      "zh": "育种爱好者每点基因复杂度加价（%）",
+      "en": "Breeder price bonus per gene complexity (%)"
+    },
+    {
+      "id": "settings.breeder_complexity_bonus.desc",
+      "zh": "改良种子的基因复杂度每 1 点，育种爱好者收购价额外提高的百分比。",
+      "en": "Extra percentage the breeder pays per point of improved-seed gene complexity."
+    },
+    {
+      "id": "settings.celebrity_bonus.label",
+      "zh": "红人次日额外顾客数",
+      "en": "Extra customers after a celebrity visit"
+    },
+    {
+      "id": "settings.celebrity_bonus.desc",
+      "zh": "红人当天到店后，次日额外增加的普通顾客数量；上限仍受原版每日顾客数限制。",
+      "en": "Extra normal customers the next day after a celebrity visits."
+    },
+    {
+      "id": "settings.thief_include_modules.label",
+      "zh": "神偷池包含模组",
+      "en": "Master thief pool includes modules"
+    },
+    {
+      "id": "settings.thief_include_modules.desc",
+      "zh": "打开后神偷的奢侈品池会包含带 MODULE 标签的模组物品；默认排除。",
+      "en": "Include items with the MODULE tag in the master thief's luxury pool."
+    },
+    {
+      "id": "settings.luxury_goods_count.label",
+      "zh": "烟酒商每种带几件",
+      "en": "Luxury goods per type"
+    },
+    {
+      "id": "settings.luxury_goods_count.desc",
+      "zh": "高价回收名烟名酒每次带来的每种货物数量。",
+      "en": "Number of each goods type brought by the luxury trader per visit."
+    },
+    {
+      "id": "settings.experience_chance.label",
+      "zh": "经历模板到店概率（%）",
+      "en": "Experience visit chance (%)"
+    },
+    {
+      "id": "settings.experience_chance.desc",
+      "zh": "经历本身带原版模板时，某次到店直接走该模板而不是主业的概率。",
+      "en": "Chance to use the experience's vanilla template on a visit instead of the main job."
+    },
+    {
+      "id": "settings.mod_name_pool.label",
+      "zh": "启用MOD姓名库",
+      "en": "Use mod name pools"
+    },
+    {
+      "id": "settings.mod_name_pool.desc",
+      "zh": "新熟客按模组自带的多文化姓名池起名。",
+      "en": "New regulars use the mod's multi-culture name pools."
+    },
+    {
+      "id": "settings.custom_name_pool.label",
+      "zh": "启用自定义姓名库",
+      "en": "Use custom name list"
+    },
+    {
+      "id": "settings.custom_name_pool.desc",
+      "zh": "读取 Mod 目录下的 Names.csv（性别,姓名），改完立即生效。",
+      "en": "Read Names.csv in the mod folder; changes apply immediately."
+    },
+    {
+      "id": "settings.allow_duplicate_names.label",
+      "zh": "允许重名",
+      "en": "Allow duplicate names"
+    },
+    {
+      "id": "settings.allow_duplicate_names.desc",
+      "zh": "关闭全部重名控制，名字纯随机。",
+      "en": "Disable duplicate-name control; names are fully random."
+    },
+    {
+      "id": "settings.female_only.label",
+      "zh": "只有女性",
+      "en": "Female only"
+    },
+    {
+      "id": "settings.female_only.desc",
+      "zh": "所有熟客强制使用女性姓名与称谓。",
+      "en": "All regulars use female names and pronouns."
+    },
+    {
+      "id": "settings.male_only.label",
+      "zh": "只有男性",
+      "en": "Male only"
+    },
+    {
+      "id": "settings.male_only.desc",
+      "zh": "所有熟客强制使用男性姓名与称谓。",
+      "en": "All regulars use male names and pronouns."
+    },
+    {
+      "id": "settings.debug.label",
+      "zh": "调试日志",
+      "en": "Debug log"
+    },
+    {
+      "id": "settings.debug.desc",
+      "zh": "在 Player.log 输出详细过程，排查问题用。",
+      "en": "Write detailed diagnostics to Player.log."
+    },
+    {
+      "id": "settings.test_mode.label",
+      "zh": "启用测试功能",
+      "en": "Enable test features"
+    },
+    {
+      "id": "settings.test_mode.desc",
+      "zh": "在档案簿显示快速测试页和测试按钮；默认关闭。",
+      "en": "Show the quick-test page and buttons in the archive; off by default."
+    },
+    {
+      "id": "settings.card_use_cost.label",
+      "zh": "名片使用成本（信用点）",
+      "en": "Business card cost (credits)"
+    },
+    {
+      "id": "settings.card_use_cost.desc",
+      "zh": "使用一张名片消耗的信用点，同时显示在物品描述里。",
+      "en": "Credits consumed per business card; also shown in the item description."
+    },
+    {
+      "id": "settings.rules.desc",
+      "zh": "允许这位原版顾客成为熟客。修改立即写入 CustomerRules.json。",
+      "en": "Allow this vanilla customer to become a regular. Changes are written to CustomerRules.json immediately."
+    },
+    {
+      "id": "settings.culture.desc",
+      "zh": "允许该文化姓名池参与随机取名；至少保留一个。",
+      "en": "Allow this culture's name pool to participate; keep at least one enabled."
+    },
+    {
+      "id": "settings.order_cooldown_days.label",
+      "zh": "电话订货冷却（天）",
+      "en": "Phone order cooldown (days)"
+    },
+    {
+      "id": "settings.order_cooldown_days.desc",
+      "zh": "同一熟客两次电话订货之间至少间隔的天数；0 表示不限制。",
+      "en": "Minimum days between two phone orders from the same regular. 0 disables the cooldown."
+    },
+    {
+      "id": "settings.favor_per_visit.label",
+      "zh": "到店好感",
+      "en": "Favor per visit"
+    },
+    {
+      "id": "settings.favor_per_visit.desc",
+      "zh": "每次熟客到店时增加的好感度；0 表示不增加。",
+      "en": "Favor gained each time a regular visits. 0 disables it."
+    },
+    {
+      "id": "settings.favor_per_trade.label",
+      "zh": "成交好感",
+      "en": "Favor per first trade"
+    },
+    {
+      "id": "settings.favor_per_trade.desc",
+      "zh": "每次到店后第一笔成交增加的好感度；0 表示不增加。",
+      "en": "Favor gained from the first completed trade of each visit. 0 disables it."
+    }
+  ]
+}

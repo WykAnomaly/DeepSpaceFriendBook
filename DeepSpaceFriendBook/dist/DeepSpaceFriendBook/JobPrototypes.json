@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "_note": "职业 id -> 原版原型 identifier。prototypes = 主动主业原型；replacementPrototypes = 仅替换刷新目标。可选 inherits 继承另一职业，并在其列表上做并集。",
+  "jobs": [
+    {
+      "id": "lower_common",
+      "nameZh": "下层区通用",
+      "nameEn": "Lower-level common",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "generic_water_buyer",
+        "scavWaterShopper",
+        "scavWaterMinor",
+        "waterScavenger",
+        "waterSpace2",
+        "thirstySpacer",
+        "scavStamp",
+        "spacerFoodVariety",
+        "foodBuyer"
+      ]
+    },
+    {
+      "id": "upper_common",
+      "nameZh": "上层区通用",
+      "nameEn": "Upper-level common",
+      "faction": "FACTION_UPPER_LEVEL",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "upperLevelCitizenPowerBuying"
+      ]
+    },
+    {
+      "id": "retired_common",
+      "nameZh": "退休通用",
+      "nameEn": "Retired common",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "unemployed",
+      "prototypes": [],
+      "replacementPrototypes": []
+    },
+    {
+      "id": "scavenger",
+      "nameZh": "拾荒者/废料客",
+      "nameEn": "Scavenger",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "scavGeneral",
+        "scavCrate",
+        "scavInspectable",
+        "scavengerHousehold",
+        "junker",
+        "junker2"
+      ],
+      "replacementPrototypes": [
+        "scavHaul"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "poor",
+      "nameZh": "贫困潦倒",
+      "nameEn": "Destitute",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "scavBlood"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "miner",
+      "nameZh": "矿工",
+      "nameEn": "Miner",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "miner"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "artisan_chemist",
+      "nameZh": "工匠（化学家）",
+      "nameEn": "Artisan (chemist)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "rareLowerLevelChemist"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "artisan_inventor",
+      "nameZh": "工匠（发明家）",
+      "nameEn": "Artisan (inventor)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "lowerInventor"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "artisan_farmer",
+      "nameZh": "工匠（农场主）",
+      "nameEn": "Artisan (farmer)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "farmer_standard"
+      ],
+      "replacementPrototypes": [
+        "farmerMinor"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "staff_nurse",
+      "nameZh": "职员（诊所护士）",
+      "nameEn": "Staff (clinic nurse)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "clinicNurse"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "staff_doctor",
+      "nameZh": "职员（医生）",
+      "nameEn": "Staff (doctor)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "lowLevelDoctor",
+        "nurseMinor2"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "staff_pharmacist",
+      "nameZh": "职员（药剂师）",
+      "nameEn": "Staff (pharmacist)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "pharmacist"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "staff_foreman",
+      "nameZh": "职员（工头）",
+      "nameEn": "Staff (foreman)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "foreman"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "staff_expedition",
+      "nameZh": "职员（探险队补给）",
+      "nameEn": "Staff (expedition)",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "expeditionSupplier"
+      ],
+      "inherits": "lower_common"
+    },
+    {
+      "id": "rich",
+      "nameZh": "富家子弟",
+      "nameEn": "Rich kid",
+      "faction": "FACTION_UPPER_LEVEL",
+      "prototypes": [
+        "upperLowerVisitorLuxury",
+        "upperLevelHedonist"
+      ],
+      "inherits": "upper_common"
+    },
+    {
+      "id": "corporate_buyer",
+      "nameZh": "公司狗（企业代表）",
+      "nameEn": "Corporate (representative)",
+      "faction": "FACTION_UPPER_LEVEL",
+      "prototypes": [
+        "corporateBuyer"
+      ],
+      "inherits": "upper_common"
+    },
+    {
+      "id": "corporate_hospital",
+      "nameZh": "公司狗（医院代理）",
+      "nameEn": "Corporate (hospital agent)",
+      "faction": "FACTION_UPPER_LEVEL",
+      "prototypes": [
+        "hospitalAdmin"
+      ],
+      "inherits": "upper_common"
+    },
+    {
+      "id": "corporate_pharma",
+      "nameZh": "公司狗（药商）",
+      "nameEn": "Corporate (pharmacist)",
+      "faction": "FACTION_UPPER_LEVEL",
+      "prototypes": [
+        "shadyPharma"
+      ],
+      "inherits": "upper_common"
+    },
+    {
+      "id": "corporate_chef",
+      "nameZh": "公司狗（私人厨师）",
+      "nameEn": "Corporate (private chef)",
+      "faction": "FACTION_UPPER_LEVEL",
+      "prototypes": [
+        "privateChef"
+      ],
+      "inherits": "upper_common"
+    },
+    {
+      "id": "thief",
+      "nameZh": "小偷",
+      "nameEn": "Thief",
+      "faction": "FACTION_BLACK_MARKET",
+      "prototypes": [
+        "thief"
+      ],
+      "replacementPrototypes": []
+    },
+    {
+      "id": "pickpocket",
+      "nameZh": "扒手/食物窃贼",
+      "nameEn": "Pickpocket",
+      "faction": "FACTION_BLACK_MARKET",
+      "prototypes": [
+        "pettyThief",
+        "foodThief"
+      ],
+      "replacementPrototypes": []
+    },
+    {
+      "id": "security",
+      "nameZh": "治安部",
+      "nameEn": "Security",
+      "faction": "FACTION_SECURITY",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "patrolOfficer",
+        "offDutyOfficerStoryTreat",
+        "offDutyOfficerStoryBeer",
+        "secRequisitionOfficer",
+        "secSurplusMerchant"
+      ]
+    },
+    {
+      "id": "revolution",
+      "nameZh": "反抗军",
+      "nameEn": "Revolution",
+      "faction": "FACTION_REVOLUTION",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "revolutionaryBuyer",
+        "revRaider",
+        "revQuartermaster"
+      ]
+    },
+    {
+      "id": "unemployed",
+      "nameZh": "无业",
+      "nameEn": "Unemployed",
+      "faction": "",
+      "prototypes": [],
+      "replacementPrototypes": []
+    },
+    {
+      "id": "retired_gunsmith",
+      "nameZh": "退休枪匠",
+      "nameEn": "Retired gunsmith",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "retired_common",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "retired_gunsmith"
+      ]
+    },
+    {
+      "id": "retired_farmer",
+      "nameZh": "退休农场主",
+      "nameEn": "Retired farmer",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "retired_common",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "retired_farmer"
+      ]
+    },
+    {
+      "id": "retired_rancher",
+      "nameZh": "退休牧场主",
+      "nameEn": "Retired rancher",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "retired_common",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "retired_rancher"
+      ]
+    },
+    {
+      "id": "retired_aquafarmer",
+      "nameZh": "退休水培农场主",
+      "nameEn": "Retired aquafarmer",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "retired_common",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "retired_aquafarmer"
+      ]
+    },
+    {
+      "id": "retired_water_merchant",
+      "nameZh": "退休水商",
+      "nameEn": "Retired water merchant",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "retired_common",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "retired_water_merchant"
+      ]
+    },
+    {
+      "id": "retired_junker",
+      "nameZh": "退休废品客",
+      "nameEn": "Retired junker",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "retired_common",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "retired_junker"
+      ]
+    },
+    {
+      "id": "retired_winemaker",
+      "nameZh": "退休酿酒师",
+      "nameEn": "Retired winemaker",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "retired_common",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "retired_winemaker"
+      ]
+    },
+    {
+      "id": "retired_chemist",
+      "nameZh": "退休化学家",
+      "nameEn": "Retired chemist",
+      "faction": "FACTION_LOWER_LEVEL",
+      "inherits": "retired_common",
+      "prototypes": [],
+      "replacementPrototypes": [
+        "retired_chemist"
+      ]
+    },
+    {
+      "id": "corporate_stockpiler",
+      "nameZh": "公司狗（囤水者）",
+      "nameEn": "Corporate (water stockpiler)",
+      "faction": "FACTION_UPPER_LEVEL",
+      "prototypes": [
+        "waterStockpiler"
+      ],
+      "inherits": "upper_common"
+    },
+    {
+      "id": "mercenary",
+      "nameZh": "雇佣兵",
+      "nameEn": "Mercenary",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "mercenaryBuyer"
+      ],
+      "inherits": "lower_common"
+    }
+  ]
+}

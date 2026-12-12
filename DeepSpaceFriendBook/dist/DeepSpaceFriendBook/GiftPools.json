@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "defaults": {
+    "maxValue": 500,
+    "gifts": [
+      "toothpaste",
+      "paper_towel",
+      "shampoo",
+      "processed_cheese",
+      "galaxy_blend",
+      "cat_bar",
+      "li_eat_snackbar",
+      "toilet_paper",
+      "soda_red",
+      "energy_drink",
+      "cup_noodle"
+    ]
+  },
+  "jobs": {
+    "lower_common": {
+      "maxValue": 700,
+      "gifts": [
+        "toothpaste",
+        "paper_towel",
+        "shampoo",
+        "processed_cheese",
+        "galaxy_blend",
+        "cat_bar",
+        "li_eat_snackbar",
+        "toilet_paper",
+        "soda_red",
+        "energy_drink",
+        "cup_noodle"
+      ]
+    },
+    "upper_common": {
+      "maxValue": 2000,
+      "gifts": [
+        "portable_water_purifier",
+        "box_tampon",
+        "beis_icecream",
+        "neuroactive_perfume"
+      ]
+    },
+    "retired_common": {
+      "inherits": "lower_common"
+    },
+    "scavenger": {
+      "gifts": [
+        "scrap_metal",
+        "common_electronic",
+        "wire",
+        "flux_agent"
+      ]
+    },
+    "poor": {},
+    "miner": {},
+    "artisan_chemist": {},
+    "artisan_inventor": {},
+    "artisan_farmer": {},
+    "staff_nurse": {},
+    "staff_doctor": {},
+    "staff_pharmacist": {},
+    "staff_foreman": {},
+    "staff_expedition": {},
+    "rich": {},
+    "corporate_buyer": {},
+    "corporate_hospital": {},
+    "corporate_pharma": {},
+    "corporate_chef": {},
+    "thief": {},
+    "pickpocket": {},
+    "security": {
+      "inherits": "upper_common"
+    },
+    "revolution": {
+      "inherits": "lower_common"
+    },
+    "unemployed": {},
+    "retired_gunsmith": {},
+    "retired_farmer": {
+      "gifts": [
+        "nutrifruit_seed",
+        "fillerweed_seed",
+        "bloomberry_seed",
+        "kotton_seed",
+        "hydroreed_seed"
+      ]
+    },
+    "retired_rancher": {},
+    "retired_aquafarmer": {
+      "gifts": [
+        {
+          "id": "tilapia",
+          "value": 50
+        }
+      ]
+    },
+    "retired_water_merchant": {},
+    "retired_junker": {},
+    "retired_winemaker": {},
+    "retired_chemist": {},
+    "corporate_stockpiler": {},
+    "mercenary": {}
+  },
+  "sideJobs": {
+    "side.mod_enthusiast": {
+      "gifts": [
+        "system_module_performance",
+        "system_module_efficiancy",
+        "system_module_quality",
+        "system_module_overclock",
+        "system_module_eco",
+        "system_module_fineness",
+        "system_module_streamlining",
+        "module_extractor",
+        "module_extractor_advanced",
+        "node_medium"
+      ]
+    },
+    "side.info_broker": [],
+    "side.breeder": [
+      "meal_cap",
+      "plant_dna_disk",
+      "kotton_fiber",
+      "nutrifruit",
+      "nutrient_tablet",
+      "coffee_bean"
+    ],
+    "side.luxury_trader": [],
+    "side.righteous_thief": [],
+    "side.scrap_master": [],
+    "side.ration_worker": [],
+    "side.volunteer": [],
+    "side.hospital_exec": [],
+    "side.hydra_exec": [],
+    "side.celebrity": [],
+    "side.junk_collector": [],
+    "side.whistleblower": [],
+    "side.investigator": [],
+    "side.master_thief": [],
+    "side.box_supplier": [],
+    "side.field_medic": [],
+    "side.soldier": []
+  },
+  "experiences": {
+    "exp.addict": [],
+    "exp.sentinel": [],
+    "exp.meat_eater": [],
+    "exp.fallen_noble": [],
+    "exp.playboy": [],
+    "exp.party_animal": [],
+    "exp.music_lover": []
+  }
+}

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DeepSpaceFriendBook</AssemblyName>
+    <RootNamespace>DeepSpaceFriendBook</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Nullable>disable</Nullable>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">D:\Steam\steamapps\common\Probably Stolen\Probably Stolen_Data\Managed</ManagedDir>
+    <DefineConstants Condition="'$(Configuration)' == 'Test'">$(DefineConstants);TEST_BUILD</DefineConstants>
+    <NoWarn>$(NoWarn);CS0618;CS0649;CS0169;CS0414</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="refmod\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <GameAssemblies Include="$(ManagedDir)\*.dll"
+                    Exclude="$(ManagedDir)\System*.dll;$(ManagedDir)\mscorlib.dll;$(ManagedDir)\netstandard.dll;$(ManagedDir)\Mono*.dll;$(ManagedDir)\Microsoft*.dll" />
+    <Reference Include="@(GameAssemblies)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyToMods" AfterTargets="Build" Condition="'$(SkipInstall)' != 'true'">
+    <ItemGroup>
+      <OutDll Include="$(TargetPath)" />
+      <ManifestFile Include="$(MSBuildProjectDirectory)\manifest.xml" />
+    </ItemGroup>
+    <MakeDir Directories="$(GameDir)\Mods\DeepSpaceFriendBook" Condition="'$(GameDir)' != ''" />
+    <Copy SourceFiles="@(OutDll)" DestinationFolder="$(GameDir)\Mods\DeepSpaceFriendBook" Condition="'$(GameDir)' != ''" />
+    <Copy SourceFiles="@(ManifestFile)" DestinationFolder="$(GameDir)\Mods\DeepSpaceFriendBook" Condition="'$(GameDir)' != ''" />
+  </Target>
+
+</Project>

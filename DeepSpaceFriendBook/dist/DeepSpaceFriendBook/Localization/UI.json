@@ -1,0 +1,750 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "ui.be89cd575f95",
+      "zh": "你推掉了和 {0} 的约定。",
+      "en": "You cancelled on {0}."
+    },
+    {
+      "id": "ui.a17e9b105fbe",
+      "zh": "会在今天光顾你的店铺",
+      "en": "will visit today"
+    },
+    {
+      "id": "ui.bcfd4fda2cd3",
+      "zh": "你给 {0} 打了电话，{1}明天会光顾你的店铺。",
+      "en": "You called {0}. {1} will visit tomorrow."
+    },
+    {
+      "id": "ui.5bab7c56a5e4",
+      "zh": "明天的时间都已经约好了。想再约别人就先取消一位。",
+      "en": "Tomorrow is fully booked. Unbook someone first."
+    },
+    {
+      "id": "ui.061db5c78057",
+      "zh": "已经约好了：{0} 会来。想改主意就点「取消预约」。",
+      "en": "Already booked: {0} is coming. Tap Unbook to cancel."
+    },
+    {
+      "id": "ui.479980864a78",
+      "zh": "生客",
+      "en": "Stranger"
+    },
+    {
+      "id": "ui.b55344ba2f31",
+      "zh": "熟客",
+      "en": "Regular"
+    },
+    {
+      "id": "ui.4296e307a7bb",
+      "zh": "朋友",
+      "en": "Friend"
+    },
+    {
+      "id": "ui.6cba6a2c0801",
+      "zh": "删除",
+      "en": "Delete"
+    },
+    {
+      "id": "ui.20053d1c8e1b",
+      "zh": "取消",
+      "en": "No"
+    },
+    {
+      "id": "ui.0b47b71bf895",
+      "zh": "确认",
+      "en": "Yes"
+    },
+    {
+      "id": "ui.7fc49618df51",
+      "zh": "经",
+      "en": "Exp"
+    },
+    {
+      "id": "ui.e8bd576113e7",
+      "zh": "副",
+      "en": "Side"
+    },
+    {
+      "id": "ui.fa2d3712219e",
+      "zh": "主",
+      "en": "Main"
+    },
+    {
+      "id": "ui.8b78fb1ef70c",
+      "zh": "买杂物",
+      "en": "Shopping"
+    },
+    {
+      "id": "ui.53e8684fa21e",
+      "zh": "电话",
+      "en": "Tel"
+    },
+    {
+      "id": "ui.91efa1dbba71",
+      "zh": "恩惠",
+      "en": "Grace"
+    },
+    {
+      "id": "ui.6d8d1d738a57",
+      "zh": "成交",
+      "en": "Trades"
+    },
+    {
+      "id": "ui.a990159868ff",
+      "zh": "到访",
+      "en": "Visits"
+    },
+    {
+      "id": "ui.eb6af1eb0d5a",
+      "zh": "好感",
+      "en": "Favor"
+    },
+    {
+      "id": "ui.bafb97cd5327",
+      "zh": "全部",
+      "en": "All"
+    },
+    {
+      "id": "ui.ab8fb8d28cd3",
+      "zh": "治安部",
+      "en": "Sec"
+    },
+    {
+      "id": "ui.847f1996a032",
+      "zh": "抵抗军",
+      "en": "Rev"
+    },
+    {
+      "id": "ui.252ad49f0d60",
+      "zh": "黑市",
+      "en": "Black"
+    },
+    {
+      "id": "ui.25d952fdc9a1",
+      "zh": "上层",
+      "en": "Upper"
+    },
+    {
+      "id": "ui.ee1e1548899d",
+      "zh": "下层",
+      "en": "Lower"
+    },
+    {
+      "id": "ui.ecf121613ec7",
+      "zh": "确定要删除{0}的联系方式吗？删除后{1}永远不会再回来。",
+      "en": "Delete {0}'s contact? {1} will never come back."
+    },
+    {
+      "id": "ui.ad15ebc1cf23",
+      "zh": "顾 客 档 案 簿",
+      "en": "CLIENT ARCHIVE"
+    },
+    {
+      "id": "ui.5d5c706bafa9",
+      "zh": "允许",
+      "en": "Allow"
+    },
+    {
+      "id": "ui.9357a0c56c38",
+      "zh": "禁止",
+      "en": "Block"
+    },
+    {
+      "id": "ui.6859f248712a",
+      "zh": "已允许 {0} / {1} 类",
+      "en": "Allowed {0} / {1}"
+    },
+    {
+      "id": "ui.cf3bc11f86bf",
+      "zh": "只有允许的顾客会变成熟客，改动立刻生效。",
+      "en": "Only allowed customers become regulars. Changes apply immediately."
+    },
+    {
+      "id": "ui.96150ed5a7d9",
+      "zh": "顾 客 规 则",
+      "en": "CUSTOMER RULES"
+    },
+    {
+      "id": "ui.25b535739caa",
+      "zh": "邀请朋友到店（测试，插队首）",
+      "en": "Invite a friend (test, queue front)"
+    },
+    {
+      "id": "ui.b966d40cb75d",
+      "zh": "导出物品表 ItemIds.csv",
+      "en": "Export ItemIds.csv"
+    },
+    {
+      "id": "ui.14b919123fc9",
+      "zh": "补发档案簿",
+      "en": "Grant the archive book"
+    },
+    {
+      "id": "ui.4109d8a7e06c",
+      "zh": "触发经历到店（主业+经历）",
+      "en": "Force an experience visit"
+    },
+    {
+      "id": "ui.0064e5101012",
+      "zh": "触发副业到店",
+      "en": "Force a side-job visit"
+    },
+    {
+      "id": "ui.c428af575b37",
+      "zh": "所有熟客好感 +20",
+      "en": "All regulars favor +20"
+    },
+    {
+      "id": "ui.c046d95eb20d",
+      "zh": "生成测试熟客（好感 60）",
+      "en": "Spawn test regular (favor 60)"
+    },
+    {
+      "id": "ui.cd6a20986afa",
+      "zh": "经历：{0}",
+      "en": "Experience: {0}"
+    },
+    {
+      "id": "ui.4c7c7cde7800",
+      "zh": "副业：{0}",
+      "en": "Side job: {0}"
+    },
+    {
+      "id": "ui.271216434555",
+      "zh": "先选副业/经历，再生成；也可直接触发到店。",
+      "en": "Pick a side job/experience, then spawn; or force a visit."
+    },
+    {
+      "id": "ui.8af5f84d2013",
+      "zh": "快 速 测 试",
+      "en": "QUICK TEST"
+    },
+    {
+      "id": "ui.519e4b07f7a8",
+      "zh": "电话订货：{0}",
+      "en": "Phone order: {0}"
+    },
+    {
+      "id": "ui.2e657ba01516",
+      "zh": "没有符合条件的熟客。\n点上面的「全部」看所有人。",
+      "en": "No regulars match this filter.\nTap ALL to see everyone."
+    },
+    {
+      "id": "ui.e6d1bd388a0f",
+      "zh": "还没有熟客。\n遇到带名字的客人，做成一笔生意，他/她就会留在这一页。",
+      "en": "No regulars yet.\nTrade with someone who has a name and they'll stay on this page."
+    },
+    {
+      "id": "ui.66b99d8397af",
+      "zh": "{0} 上门时给你带了点东西。",
+      "en": "{0} brought you something."
+    },
+    {
+      "id": "ui.f4cc5e3b7f91",
+      "zh": "{0} 会记住你的店。",
+      "en": "{0} will remember this shop."
+    },
+    {
+      "id": "ui.aeb60b7e4700",
+      "zh": "柜台上有张没署名的名片，翻过来写着：\"加油。\"",
+      "en": "An unsigned business card on the counter. \"Keep at it,\" says the back."
+    },
+    {
+      "id": "ui.c48dec5558f0",
+      "zh": "加油吧，你这家店不错，我很看好你。",
+      "en": "Keep at it. It's a fine shop you've got — I have high hopes for you."
+    },
+    {
+      "id": "ui.d3fef2d751c9",
+      "zh": "拿着这个，遇到值得结交的人就给他们。",
+      "en": "Take these. Hand them to anyone worth knowing."
+    },
+    {
+      "id": "ui.b7abb95b7750",
+      "zh": "是时候扩大影响力了。",
+      "en": "Time to broaden your reach."
+    },
+    {
+      "id": "ui.4be9694b296d",
+      "zh": "你现在也是下城区小有名气的角色了。",
+      "en": "You're getting to be quite the name down here."
+    },
+    {
+      "id": "ui.ffe86a1e2c76",
+      "zh": "{0} 递上了一张名片，现在是你的熟客了。",
+      "en": "{0} handed you a business card. A new regular."
+    },
+    {
+      "id": "ui.8eb9e2b33e7d",
+      "zh": "哦，你好，做个自我介绍，我是{0}。",
+      "en": "Oh, hello. Let me introduce myself — I'm {0}."
+    },
+    {
+      "id": "ui.31bff399683d",
+      "zh": "对方谢绝了你的名片",
+      "en": "They politely declined your card."
+    },
+    {
+      "id": "ui.a756e0c9f3e3",
+      "zh": "需要 {0} 信用点才能使用名片。",
+      "en": "You need {0} credits to use the card."
+    },
+    {
+      "id": "ui.7ad05a4b89ae",
+      "zh": "对方已经是熟客了。",
+      "en": "They're already a regular."
+    },
+    {
+      "id": "ui.e77c3cdb1667",
+      "zh": "店里没有人",
+      "en": "There is no one in the shop."
+    },
+    {
+      "id": "ui.0761ecad744e",
+      "zh": "又见面了。",
+      "en": "We meet again."
+    },
+    {
+      "id": "ui.7e6236e8a8ea",
+      "zh": "昨晚有 {0} 件免费援助品被人拿走了，你获得了 {1} 点下层区声望。",
+      "en": "Last night {0} free aid item(s) were taken. You gained {1} lower-level reputation."
+    },
+    {
+      "id": "ui.ac87978ce735",
+      "zh": "无业",
+      "en": "Unemployed"
+    },
+    {
+      "id": "ui.ab7906c428c4",
+      "zh": "治安部",
+      "en": "Security"
+    },
+    {
+      "id": "ui.5f6886a90154",
+      "zh": "抵抗军",
+      "en": "the Revolution"
+    },
+    {
+      "id": "ui.9675e54aa1cf",
+      "zh": "黑市",
+      "en": "the Black Market"
+    },
+    {
+      "id": "ui.b38832c8147f",
+      "zh": "上层区",
+      "en": "the Upper Level"
+    },
+    {
+      "id": "ui.7afc07ecce39",
+      "zh": "下层区",
+      "en": "the Lower Level"
+    },
+    {
+      "id": "ui.e13ad235538f",
+      "zh": "抵抗军",
+      "en": "Revolution"
+    },
+    {
+      "id": "ui.8f74f8ba0cae",
+      "zh": "黑市",
+      "en": "Black Market"
+    },
+    {
+      "id": "ui.366a55590348",
+      "zh": "上层居民",
+      "en": "Upper Level"
+    },
+    {
+      "id": "ui.13b17dbb1b60",
+      "zh": "下层居民",
+      "en": "Lower Level"
+    },
+    {
+      "id": "ui.29c7315f8f6c",
+      "zh": "尽量对他们坦诚一点，但也照顾好你自己。",
+      "en": "Be straight with them when you can. But look after yourself too."
+    },
+    {
+      "id": "ui.08984456bf8a",
+      "zh": "这本档案簿你拿着，能帮你把老主顾记下来。",
+      "en": "Take this archive. It'll help you keep track of them."
+    },
+    {
+      "id": "ui.90990312cc53",
+      "zh": "不错，在下层区做生意，和大家打好关系很重要。",
+      "en": "Good. Down here, getting along with people matters."
+    },
+    {
+      "id": "ui.cfbd4afcad9d",
+      "zh": "嘿，听说你开始和一些老主顾做长期生意了。",
+      "en": "Hey. Word is you've been doing long-term business with some regulars."
+    },
+    {
+      "id": "ui.1536275f4511",
+      "zh": "柜台上有本没署名的册子，翻开全是名字。",
+      "en": "An unsigned booklet was left on the counter. Names, page after page."
+    },
+    {
+      "id": "ui.635247b3743a",
+      "zh": "有位红人昨日到访了你的店，所以今天来店的顾客会多一些。",
+      "en": "A celebrity visited your store yesterday, so more customers will come today."
+    },
+    {
+      "id": "ui.eeffefd5a76a",
+      "zh": "落魄贵族小费 +5%",
+      "en": "Fallen noble tip +5%"
+    },
+    {
+      "id": "ui.fda8ab1418e4",
+      "zh": "……我尽量。",
+      "en": "...I'll see what I can do."
+    },
+    {
+      "id": "ui.e51c0d445903",
+      "zh": "调查的事，能帮我压一压吗？",
+      "en": "About the investigation. Can you slow it down?"
+    },
+    {
+      "id": "ui.eff0787263da",
+      "zh": "……挂了。",
+      "en": "...Hanging up."
+    },
+    {
+      "id": "ui.b3f393b26aa4",
+      "zh": "没事了。",
+      "en": "Nothing. Never mind."
+    },
+    {
+      "id": "ui.168c46128ab3",
+      "zh": "……好，明天我会过去。",
+      "en": "...Fine. I'll be there tomorrow."
+    },
+    {
+      "id": "ui.c4fac58f9e17",
+      "zh": "行，明天见。",
+      "en": "Sure. See you tomorrow."
+    },
+    {
+      "id": "ui.d16b9bd3c982",
+      "zh": "明天来店里坐坐吧。",
+      "en": "Come by the shop tomorrow."
+    },
+    {
+      "id": "ui.b580d5d9b869",
+      "zh": "说吧，我听着。",
+      "en": "Go ahead, I'm listening."
+    },
+    {
+      "id": "ui.39d859bf2a86",
+      "zh": "是我。有事？",
+      "en": "It's me. What is it?"
+    },
+    {
+      "id": "ui.8eac5003eb7f",
+      "zh": "是我。正好想找你聊聊。",
+      "en": "It's me. I was just thinking about coming by."
+    },
+    {
+      "id": "ui.c792fe46938a",
+      "zh": "……（无人接听）",
+      "en": "... (no answer)"
+    },
+    {
+      "id": "ui.51233c77d77c",
+      "zh": "订货",
+      "en": "Order"
+    },
+    {
+      "id": "ui.19862c6bab2b",
+      "zh": "调查员",
+      "en": "Investigator"
+    },
+    {
+      "id": "ui.474cd25244c8",
+      "zh": "邀请朋友",
+      "en": "Invite"
+    },
+    {
+      "id": "ui.ce55ccfc026e",
+      "zh": "预约到店",
+      "en": "Visit"
+    },
+    {
+      "id": "ui.fe25c65bc66f",
+      "zh": "没有可用的电话服务。",
+      "en": "No phone services available."
+    },
+    {
+      "id": "ui.170faf24511c",
+      "zh": "<i>按 4，再按两位货物码，最后按两位数量（{0}–{1}）。</i>",
+      "en": "<i>Press 4, then a two-digit item code, then a two-digit quantity ({0}–{1}).</i>"
+    },
+    {
+      "id": "ui.a1f90fa3eb64",
+      "zh": "特殊",
+      "en": "special"
+    },
+    {
+      "id": "ui.042191450628",
+      "zh": "工具",
+      "en": "tools"
+    },
+    {
+      "id": "ui.268af8fea222",
+      "zh": "药品",
+      "en": "medical"
+    },
+    {
+      "id": "ui.d651cd627d22",
+      "zh": "水",
+      "en": "water"
+    },
+    {
+      "id": "ui.48445a6dc011",
+      "zh": "食物",
+      "en": "food"
+    },
+    {
+      "id": "ui.975a102891da",
+      "zh": "日用品",
+      "en": "household"
+    },
+    {
+      "id": "ui.f358277dc6cd",
+      "zh": "经历 {0}　副业 {1}",
+      "en": "Exp {0}  Side {1}"
+    },
+    {
+      "id": "ui.121851fb068a",
+      "zh": "　朋友",
+      "en": " Friend"
+    },
+    {
+      "id": "ui.620db672c2ec",
+      "zh": "柜台放不下，清个位置再试。",
+      "en": "Not enough counter space. Clear a spot and try again."
+    },
+    {
+      "id": "ui.a5d25cbf7fb7",
+      "zh": "档案簿已放到柜台。",
+      "en": "The archive book has been placed on the counter."
+    },
+    {
+      "id": "ui.bd181b6ade03",
+      "zh": "你已经有一本档案簿了。",
+      "en": "You already have an archive book."
+    },
+    {
+      "id": "ui.385cb007cc64",
+      "zh": "物品表已导出：{0} 条 → {1}",
+      "en": "Item table exported: {0} entries → {1}"
+    },
+    {
+      "id": "ui.a464716fd58f",
+      "zh": "已加 1000 罪证、调查进度设为 50，可测试调查员电话。",
+      "en": "Added 1,000 evidence and set investigation progress to 50. You can now test the investigator phone service."
+    },
+    {
+      "id": "ui.e5af798b9c45",
+      "zh": "已排到下一位：{0} / {1}",
+      "en": "Queued next: {0} / {1}"
+    },
+    {
+      "id": "ui.b00de7869414",
+      "zh": "到店构建失败：{0}",
+      "en": "Failed to build visit: {0}"
+    },
+    {
+      "id": "ui.8631d46a4813",
+      "zh": "「{0}」没有独立到店行为。",
+      "en": "\"{0}\" has no independent visit behavior."
+    },
+    {
+      "id": "ui.6c37a2153cca",
+      "zh": "无法到店：档案不存在或不在店里。",
+      "en": "Cannot visit: profile missing or not in the store."
+    },
+    {
+      "id": "ui.a28d6fea3844",
+      "zh": "主业到店：{0} / {1}",
+      "en": "Main job visit: {0} / {1}"
+    },
+    {
+      "id": "ui.f0e6eb1f79df",
+      "zh": "主业构建失败。",
+      "en": "Failed to build the main job visit."
+    },
+    {
+      "id": "ui.ad4014ce7f4c",
+      "zh": "没有带职业的熟客。",
+      "en": "No regulars with a job."
+    },
+    {
+      "id": "ui.94a96568b214",
+      "zh": "现在不在店里。",
+      "en": "Not in the store right now."
+    },
+    {
+      "id": "ui.f5e04fd5668e",
+      "zh": "未替换：{0} 没有匹配的候选熟客（看 Profiles.csv 的职业）。",
+      "en": "Not replaced: no matching regular candidate for {0} (check the job in Profiles.csv)."
+    },
+    {
+      "id": "ui.236f8a1c716a",
+      "zh": "替换成功：{0} → {1}",
+      "en": "Replaced: {0} → {1}"
+    },
+    {
+      "id": "ui.ba8b2016925c",
+      "zh": "生成普通 NPC 失败：{0}",
+      "en": "Failed to generate a normal NPC: {0}"
+    },
+    {
+      "id": "ui.5f307af41e5e",
+      "zh": "职业/词条已导出：Profiles.csv",
+      "en": "Jobs/traits exported: Profiles.csv"
+    },
+    {
+      "id": "ui.170f8fce7f49",
+      "zh": "已往后台放入 {0} 件收藏品。",
+      "en": "Placed {0} collectibles in the back room."
+    },
+    {
+      "id": "ui.544e0fb29a4c",
+      "zh": "杂物买家到店：{0}（{1}）",
+      "en": "Junk buyer visit: {0} ({1})"
+    },
+    {
+      "id": "ui.41759dd82c29",
+      "zh": "经历到店：{0}（{1}）",
+      "en": "Experience visit: {0} ({1})"
+    },
+    {
+      "id": "ui.c05262fb1a0d",
+      "zh": "没有可用的熟客（先点「生成测试熟客」）。",
+      "en": "No available regulars (click \"Generate Test Regular\" first)."
+    },
+    {
+      "id": "ui.e058e4478a6c",
+      "zh": "现在不在店里，进存档后再试。",
+      "en": "Not in the store right now. Enter a save and try again."
+    },
+    {
+      "id": "ui.8056e6fcf19e",
+      "zh": "副业模板构建失败：{0}",
+      "en": "Failed to build the side job template: {0}"
+    },
+    {
+      "id": "ui.8f60e7e7093c",
+      "zh": "副业到店：{0}（{1}）",
+      "en": "Side job visit: {0} ({1})"
+    },
+    {
+      "id": "ui.a354cbb98553",
+      "zh": "「{0}」没有独立到店行为，按主业 + 经历处理。",
+      "en": "\"{0}\" has no independent visit behavior; using main job + experience."
+    },
+    {
+      "id": "ui.088d9b253941",
+      "zh": "测试经历：{0}",
+      "en": "Test experience: {0}"
+    },
+    {
+      "id": "ui.8f245df56e1f",
+      "zh": "测试副业：{0}",
+      "en": "Test side job: {0}"
+    },
+    {
+      "id": "ui.a355e46ae9e6",
+      "zh": "所有熟客好感 +20（{0} 位）。",
+      "en": "All regulars gained +20 favor ({0} total)."
+    },
+    {
+      "id": "ui.2a1daec8b2fd",
+      "zh": "测试熟客：{0}（{1}，好感 60）已排到下一位。",
+      "en": "Test regular: {0} ({1}, favor 60) queued next."
+    },
+    {
+      "id": "ui.203a1718734f",
+      "zh": "建档失败（姓名池可能已满）。",
+      "en": "Failed to create profile (the name pool may be full)."
+    },
+    {
+      "id": "ui.b85cc38dc083",
+      "zh": "找不到可用的原版原型。",
+      "en": "No usable vanilla prototype found."
+    },
+    {
+      "id": "side.templates.order_note",
+      "zh": "<i>按 4，再按两位货物码，最后按两位数量（{0}–{1}）。</i>",
+      "en": "<i>Press 4, then a two-digit item code, then a two-digit quantity ({0}–{1}).</i>"
+    },
+    {
+      "id": "phone.menu.hangup_suffix",
+      "zh": " / 0 挂断",
+      "en": " / 0 Hang up"
+    },
+    {
+      "id": "quicktest.random",
+      "zh": "随机",
+      "en": "Random"
+    },
+    {
+      "id": "quicktest.no_template",
+      "zh": "（无独立模板）",
+      "en": " (no standalone template)"
+    },
+    {
+      "id": "trait.celebrity.notify",
+      "zh": "{0} 今天在店里露过面，明天会有更多人慕名而来。",
+      "en": "{0} was seen in the shop today; more people will come tomorrow."
+    },
+    {
+      "id": "trait.whistleblower.near",
+      "zh": "{0} 提醒你：检查明天就到。",
+      "en": "{0} reminds you: the inspection arrives tomorrow."
+    },
+    {
+      "id": "trait.whistleblower.days",
+      "zh": "{0} 提醒你：距离常规检查还有 {1} 天。",
+      "en": "{0} reminds you: {1} days until the regular inspection."
+    },
+    {
+      "id": "stranger.test.free",
+      "zh": "[测试] 生客免费：roll={0}/100 → {1}（阈值 {2}）",
+      "en": "[Test] stranger free: roll={0}/100 -> {1} (threshold {2})"
+    },
+    {
+      "id": "stranger.outcome.convert",
+      "zh": "转化",
+      "en": "converted"
+    },
+    {
+      "id": "stranger.outcome.convert_fail",
+      "zh": "转化失败",
+      "en": "conversion failed"
+    },
+    {
+      "id": "stranger.outcome.none",
+      "zh": "无反应",
+      "en": "no reaction"
+    },
+    {
+      "id": "stranger.outcome.remember",
+      "zh": "记住商品",
+      "en": "remembered the item"
+    },
+    {
+      "id": "ui.favorite_song",
+      "zh": "喜欢的歌曲：{0}",
+      "en": "Favorite song: {0}"
+    },
+    {
+      "id": "ui.test_invite",
+      "zh": "做客",
+      "en": "Visit"
+    }
+  ]
+}

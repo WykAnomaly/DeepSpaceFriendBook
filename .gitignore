@@ -1,0 +1,18 @@
+# Build intermediates
+**/bin/
+**/obj/
+*.pdb
+*.user
+*.suo
+
+# Local IDE / OS
+.vs/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Local game/config state
+*.log
+Player.log
+Names.csv
+ItemIds.csv
