@@ -73,7 +73,10 @@
     "spacerFoodVariety",
     "foodBuyer",
     "lowerLevelChemist",
-    "spacerAmenityVariety"
+    "spacerAmenityVariety",
+    "spacerFood",
+    "citizenHousehold",
+    "panickedShopkeeperWeaponBuyer"
   ],
   "names": {
     "shadyPharma": "上层区药商",
@@ -146,6 +149,9 @@
     "spacerFoodVariety": "星际客",
     "foodBuyer": "食物买家",
     "lowerLevelChemist": "下层区化学家",
-    "spacerAmenityVariety": "星际客"
+    "spacerAmenityVariety": "星际客",
+    "spacerFood": "太空居民（食物）",
+    "citizenHousehold": "市民（日用品）",
+    "panickedShopkeeperWeaponBuyer": "惊慌的店主（武器）"
   }
 }

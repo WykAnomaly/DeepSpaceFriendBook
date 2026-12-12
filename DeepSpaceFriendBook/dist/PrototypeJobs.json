@@ -313,6 +313,37 @@
       "staff_pharmacist",
       "staff_foreman",
       "staff_expedition"
+    ],
+    "spacerFood": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "citizenHousehold": [
+      "scavenger",
+      "poor",
+      "miner",
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer",
+      "staff_nurse",
+      "staff_doctor",
+      "staff_pharmacist",
+      "staff_foreman",
+      "staff_expedition"
+    ],
+    "panickedShopkeeperWeaponBuyer": [
+      "artisan_chemist",
+      "artisan_inventor",
+      "artisan_farmer"
     ]
   }
 }

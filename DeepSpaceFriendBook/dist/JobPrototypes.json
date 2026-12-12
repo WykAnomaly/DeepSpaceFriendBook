@@ -17,7 +17,9 @@
         "thirstySpacer",
         "scavStamp",
         "spacerFoodVariety",
-        "foodBuyer"
+        "foodBuyer",
+        "spacerFood",
+        "citizenHousehold"
       ]
     },
     {
@@ -85,7 +87,10 @@
       "prototypes": [
         "rareLowerLevelChemist"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": [
+        "panickedShopkeeperWeaponBuyer"
+      ]
     },
     {
       "id": "artisan_inventor",
@@ -95,7 +100,10 @@
       "prototypes": [
         "lowerInventor"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": [
+        "panickedShopkeeperWeaponBuyer"
+      ]
     },
     {
       "id": "artisan_farmer",
@@ -106,7 +114,8 @@
         "farmer_standard"
       ],
       "replacementPrototypes": [
-        "farmerMinor"
+        "farmerMinor",
+        "panickedShopkeeperWeaponBuyer"
       ],
       "inherits": "lower_common"
     },
