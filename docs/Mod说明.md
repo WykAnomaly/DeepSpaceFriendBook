@@ -350,7 +350,7 @@ Mods/DeepSpaceFriendBook/CustomPrototypes.json
 候选熟客权重：
 
 ```text
-w = 20 + favor
+w = 100 + favor
 ```
 
 不再有近期交易加成。
@@ -530,7 +530,7 @@ faction | jobId | sideJobId | sideRevealed | experienceId | expRevealed
 最终权重：
 
 ```text
-w = (20 + favor) * 表中的角色系数
+w = (100 + favor) * 表中的角色系数
 ```
 
 若筛选池为空，保留原顾客。
@@ -770,7 +770,7 @@ identifier = rr_order_<profileId>|<sideJobId>|<itemId>|<quantity>|<seq>
 |---|---:|
 | 每日名额分母 `regulars_per_slot` | 5 |
 | 潜力熟客概率 | 5% |
-| 回访权重基数 | 20 |
+| 回访权重基数 | 100 |
 | 行为权重（职业/副业/经历） | 2 : 2 : 1 |
 | 副业揭示好感 | 40 |
 | 经历揭示好感 | 60 |
@@ -859,3 +859,7 @@ Mod 身份：ID `deep_space_friend_book`，DLL `DeepSpaceFriendBook.dll`，文�
 - 开启后只在档案簿显示快速测试页和每行测试按钮；
 - 测试快捷键 F2–F12 已删除；
 - 测试提示默认屏蔽，仅供内部调试。
+
+## 17. 快捷键
+
+- `F11`：打开本 Mod 的设置窗口；输入框处于输入状态时不会触发。

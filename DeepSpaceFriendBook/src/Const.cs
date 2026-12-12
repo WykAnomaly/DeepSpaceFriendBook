@@ -82,7 +82,7 @@ internal static class Const
 
 	
 
-	internal const int VisitWeightBase = 20;
+	internal const int VisitWeightBase = 100;
 
 	
 

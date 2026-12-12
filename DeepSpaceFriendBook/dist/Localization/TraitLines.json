@@ -24,7 +24,7 @@
     {
       "id": "trait.side.luxury_trader#1",
       "zh": "买卖名烟名酒，又全又好，承诺保真。来一口？\n你要想卖，也行。\n不过如果真假标错了，我可是会帮你指出来的。",
-      "en": "Buying and selling premium smokes and booze—full selection and top quality with a guarantee of authenticity. Want a taste?\nIf you want to sell that works too.\nBut if a real one is marked fake I'll point it out for you."
+      "en": "Buying and selling premium smokes and booze—full selection, top quality, guaranteed authentic. Want a taste?\nIf you want to sell, that works too.\nBut if the authenticity is mislabeled, I'll be sure to point it out for you."
     },
     {
       "id": "trait.side.junk_collector#0",
@@ -64,7 +64,7 @@
     {
       "id": "trait.side.master_thief#0",
       "zh": "故事里的恶龙不仅能喷火，巢穴里还有好大一堆金银财宝。\n故事的结局总是屠龙勇者杀掉残暴的恶龙，把抢来的金银财宝全还给人们。\n可惜我不是勇者，最多能趁恶龙睡着从龙巢里偷几件财宝。\n只卖给有缘人哦。",
-      "en": "The dragons in stories breathe fire and hoard huge piles of gold and jewels in their lairs.\nThe ending is always the same: the dragon-slaying hero kills the cruel dragon and returns the stolen treasure to the people.\nUnfortunately I'm no hero. At best I can sneak a few treasures out of the lair while the dragon sleeps.\nI only sell to those with the right fate."
+      "en": "The dragons in stories breathe fire and hoard great piles of gold and jewels in their lairs.\nThe ending is always the same: the dragon-slaying hero kills the cruel dragon and returns the stolen treasure to the people.\nUnfortunately, I'm no hero. At best, I can sneak a few treasures out of the lair while the dragon sleeps.\nI only sell to those fate brings my way."
     },
     {
       "id": "trait.side.master_thief#1",
@@ -84,7 +84,7 @@
     {
       "id": "trait.side.hydra_exec#1",
       "zh": "我店里的退货件都快堆满了。\n用过的净水器，滤芯，甚至有仅拆封九九新的，不能重新上架，扔了又可惜。\n都是些二手货，便宜卖你。",
-      "en": "My shop is almost full of returns.\nUsed purifiers and filters—even some opened-but-like-new ones. I can't put them back on the shelf and it feels wasteful to throw them away.\nThey're all second-hand. I'll sell them to you cheap."
+      "en": "My shop is almost overflowing with returns.\nUsed purifiers, filters—even some opened ones that are still 99% new. I can't put them back on the shelf, and it feels wasteful to throw them away.\nThey're all second-hand. I'll sell them to you cheap."
     },
     {
       "id": "trait.exp.meat_eater#0",
@@ -94,7 +94,7 @@
     {
       "id": "trait.exp.meat_eater#1",
       "zh": "其实我是植物保护主义者。\n草食动物吃植物，所以它们是我的敌人。\n消灭敌人最好的方式，就是把它们的肉吃掉。\n所以，肉，卖我点呗？",
-      "en": "I'm actually a plant protectionist.\nHerbivores eat plants so they're my enemies.\nThe best way to eliminate an enemy is to eat its meat.\nSo... want to sell me some meat?"
+      "en": "Actually, I'm a plant rights activist.\nHerbivores eat plants, so they're my enemies.\nThe best way to eliminate an enemy is to eat its meat.\nSo... want to sell me some meat?"
     },
     {
       "id": "trait.exp.party_animal#0",
@@ -114,12 +114,22 @@
     {
       "id": "trait.exp.playboy#0",
       "zh": "人生得意须尽欢，你说对吧？\n所以我这趟专门来下层区找点乐子。\n烟酒，彩票，还有吃了能飘飘欲仙的东西，有多少我收多少。",
-      "en": "When life is good you should enjoy it right?\nSo I came all the way down to the lower level looking for some fun.\nSmokes and booze and lottery tickets and anything that gets you high—I'll take as much as you have."
+      "en": "When life is good, you should enjoy it to the fullest—wouldn't you agree?\nThat's why I came all the way down to the lower level looking for some fun.\nSmokes, booze, lottery tickets, and anything that gets you high—I'll take as much as you've got."
     },
     {
       "id": "trait.exp.addict#0",
       "zh": "有件事想要拜托你……\n最近我有点想要那种吃一颗就能爽上天的糖果……\n你这里有吗？\n我保证这是最后一次了，吃完这次我一定戒。",
       "en": "There's something I need to ask you...\nLately I've been craving that candy that sends you straight to heaven after one pill...\nDo you have any?\nI promise this is the last time. After this I'll definitely quit."
+    },
+    {
+      "id": "trait.exp.addict#1",
+      "zh": "生命诚可贵，爱情价更高，若为溜冰故，二者皆可抛。\n这地方用钱买不来生命，也买不来爱情，但至少能买来片刻解脱。\n预算就这些，挑你店里最顶最上头的货来。",
+      "en": "Life is precious, love is dearer—but for the sake of Ice, both can be cast aside.\nThis place can't buy life or love with money, but at least it can buy a moment of relief.\nThat's my budget. Bring out the strongest, most mind-blowing stuff you've got."
+    },
+    {
+      "id": "trait.exp.addict#2",
+      "zh": "溜冰女孩重度依赖！小天使请安！\n你这里有魔法邮票吗？",
+      "en": "Needy Ice Girl Overdose! Your little angel is here to pay her respects!\nDo you have any magic stamps?"
     },
     {
       "id": "trait.side.volunteer.gift#0",
@@ -164,12 +174,12 @@
     {
       "id": "trait.side.junk_collector.barter#0",
       "zh": "需要 5 件互不相同的收藏品，每件至少带 JUNK / MATERIAL / MAKESHIFT 其中一个标签。",
-      "en": "Need five different collectibles"
+      "en": "I need five different collectibles, each carrying at least one of the JUNK / MATERIAL / MAKESHIFT tags."
     },
     {
       "id": "trait.side.junk_collector.accepted#0",
       "zh": "行，这 5 件我收下了。",
-      "en": "Fine"
+      "en": "Alright, I'll take these five."
     },
     {
       "id": "trait.side.junk_collector.not_enough#0",
@@ -179,7 +189,7 @@
     {
       "id": "trait.side.junk_collector.repeat#0",
       "zh": "凑齐 5 件再来。",
-      "en": "Come back with five."
+      "en": "Come back when you have five."
     },
     {
       "id": "trait.side.junk_collector.deal#0",
@@ -189,7 +199,7 @@
     {
       "id": "trait.side.junk_collector.done#0",
       "zh": "下次有好东西再换。",
-      "en": "Next time you have something good."
+      "en": "Next time you have something good, we'll trade again."
     }
   ]
 }

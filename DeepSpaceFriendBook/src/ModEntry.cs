@@ -39,6 +39,7 @@ public class ModEntry : IMod
 		_activated = true;
 		Hook.Arm();
 		Settings.Register();
+		SettingsHotkey.Create();
 		CustomPrototypes.Register();
 		Phone.Register();
 		PhoneDtmfBridge.Register();
