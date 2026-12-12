@@ -73,6 +73,13 @@ dotnet build .\DeepSpaceFriendBook\DeepSpaceFriendBook.csproj -c Release -p:Skip
 - 映射 JSON 在启动时加载，修改后需重启游戏；`GiftPools.json` 和 `Localization/` 下的 JSON 支持按文件/目录 mtime 热更新。
 - 当前不包含原版成瘾复购系统；仅保留原版化学品回访队列与熟客绑定补丁。
 
+## 授权范围
+
+- `DeepSpaceFriendBook/src/` 下由 WykAnomaly 原创的源代码：MIT。
+- `DeepSpaceFriendBook/dist/` 下由 WykAnomaly 原创的 JSON 配置与本地化数据，以及由其源代码编译的 `DeepSpaceFriendBook.dll`：MIT。
+- 文档、原模组、游戏本体、第三方素材与依赖：不在 MIT 授权范围内。
+- 原模组《真正的回头客 / Real regulars》未声明开源许可，其代码与素材版权归原作者；本仓库不包含原模组的代码或素材。
+
 ## 来源与致谢
 
 - 原模组：VPINE8，《真正的回头客 / Real regulars》，Steam 创意工坊 `3843481240`。
