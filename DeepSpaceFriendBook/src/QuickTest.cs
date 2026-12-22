@@ -114,12 +114,27 @@ internal static class QuickTest
 				}
 			}
 			Registry.SaveMain();
-			Notebook.RefreshBook();
+			Notebook.RefreshBookNow();
 			Notify(L10n.F("ui.a355e46ae9e6", num));
 		}
 		catch (Exception ex)
 		{
 			Log.Error("快速测试加好感失败", ex);
+		}
+	}
+
+	internal static void RerollAllTraits()
+	{
+		try
+		{
+			int count = NightTraits.RerollAllTraits();
+			Registry.SaveMain();
+			Notebook.RefreshBookNow();
+			Notify("重新抽取了 " + count + " 条特质");
+		}
+		catch (Exception ex)
+		{
+			Log.Error("快速测试重新抽取特质失败", ex);
 		}
 	}
 
@@ -396,7 +411,7 @@ internal static class QuickTest
 				{
 					stringBuilder.Append(item.displayName).Append(',').Append(item.faction).Append(',').Append(item.prototypeId).Append(',')
 						.Append(item.jobId).Append(',').Append(item.jobPrototypeId).Append(',').Append(item.sideJobId).Append(',')
-						.Append(item.experienceId).Append(',').Append(item.favor).Append(',').Append(item.sideRevealed ? "side" : "").Append(item.expRevealed ? "exp" : "").AppendLine();
+						.Append(item.experienceId).Append(',').Append(Favor.Format(item.favor)).Append(',').Append(item.sideRevealed ? "side" : "").Append(item.expRevealed ? "exp" : "").AppendLine();
 				}
 			}
 			string text = Path.Combine(Const.ModFolder, "Profiles.csv");
@@ -564,6 +579,37 @@ internal static class QuickTest
 		}
 	}
 
+	internal static void ForceCommission()
+	{
+		try
+		{
+			bool started = CommissionSystem.QuickStart(out string message);
+			Notify(started ? message : (string.IsNullOrEmpty(message) ? "快速开始委托失败" : message));
+		}
+		catch (Exception ex)
+		{
+			Log.Error("快速开始委托失败", ex);
+		}
+	}
+
+	internal static void ForceCommissionTarget()
+	{
+		try
+		{
+			Profile target = CommissionSystem.QuickTarget();
+			if (target == null)
+			{
+				Notify("没有符合条件的委托目标");
+				return;
+			}
+			ForceProfileVisit(target.id, "main");
+		}
+		catch (Exception ex)
+		{
+			Log.Error("强制委托目标到店失败", ex);
+		}
+	}
+
 	internal static void ForceInvite(string profileId)
 	{
 		try
@@ -612,9 +658,12 @@ internal static class QuickTest
 		try
 		{
 			string text = Path.Combine(Const.ModFolder, "ItemIds.csv");
+			string text2 = Path.Combine(Const.ModFolder, "ItemTags.csv");
 			List<string> identifierList = DirectoryMaster.GetIdentifierList<GameItem>();
 			StringBuilder stringBuilder = new StringBuilder();
 			stringBuilder.AppendLine("id,name,shortDescription");
+			StringBuilder stringBuilder2 = new StringBuilder();
+			stringBuilder2.AppendLine("id,name,itemTypes,tags");
 			int num = 0;
 			foreach (string item in identifierList)
 			{
@@ -623,9 +672,41 @@ internal static class QuickTest
 					GameItem gameItem = DirectoryMaster.Item(item, isOwned: false);
 					if (gameItem != null)
 					{
-						string text2 = (gameItem.name ?? "").Replace(",", "，").Replace("\n", " ");
-						string text3 = (gameItem.shortDescription ?? "").Replace(",", "，").Replace("\n", " ");
-						stringBuilder.Append(item).Append(',').Append(text2).Append(',').Append(text3).AppendLine();
+						string text3 = (gameItem.name ?? "").Replace(",", "，").Replace("\n", " ");
+						string text4 = (gameItem.shortDescription ?? "").Replace(",", "，").Replace("\n", " ");
+						stringBuilder.Append(item).Append(',').Append(text3).Append(',').Append(text4).AppendLine();
+						List<string> list = new List<string>();
+						List<string> list2 = new List<string>();
+						try
+						{
+							List<string> gameItemType = gameItem.GetGameItemType();
+							if (gameItemType != null)
+							{
+								foreach (string type in gameItemType)
+								{
+									if (!string.IsNullOrEmpty(type))
+									{
+										list.Add(type);
+									}
+								}
+							}
+							if (gameItem.modifiedState != null && gameItem.modifiedState.dict != null)
+							{
+								foreach (KeyValuePair<string, TagState> item2 in gameItem.modifiedState.dict)
+								{
+									if (item2.Value != null && item2.Value.IsEnabled() && !string.IsNullOrEmpty(item2.Key))
+									{
+										list2.Add(item2.Key);
+									}
+								}
+							}
+						}
+						catch
+						{
+						}
+						list.Sort(StringComparer.Ordinal);
+						list2.Sort(StringComparer.Ordinal);
+						stringBuilder2.Append(item).Append(',').Append(text3).Append(',').Append(string.Join(";", list.ToArray())).Append(',').Append(string.Join(";", list2.ToArray())).AppendLine();
 						num++;
 					}
 				}
@@ -634,7 +715,8 @@ internal static class QuickTest
 				}
 			}
 			File.WriteAllText(text, stringBuilder.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-			Notify(L10n.F("ui.385cb007cc64", num, text));
+			File.WriteAllText(text2, stringBuilder2.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+			Notify(L10n.F("ui.385cb007cc64", num, Const.ModFolder));
 		}
 		catch (Exception ex)
 		{

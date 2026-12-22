@@ -62,6 +62,23 @@ internal static class GiftPlanner
 	private static readonly Dictionary<string, PoolEntry> SideJobs = new Dictionary<string, PoolEntry>(StringComparer.Ordinal);
 	private static readonly Dictionary<string, PoolEntry> Experiences = new Dictionary<string, PoolEntry>(StringComparer.Ordinal);
 
+	/// <summary>沙龙礼物使用的完整候选并集：职业/阵营继承、副业、经历。</summary>
+	internal static List<GiftItemSpec> SalonCandidates(Profile profile)
+	{
+		List<GiftItemSpec> result = new List<GiftItemSpec>();
+		if (profile == null)
+		{
+			return result;
+		}
+		EnsureLoaded();
+		ResolvedPool job = ResolveJob(profile.jobId ?? "", new HashSet<string>(StringComparer.Ordinal));
+		HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
+		AddUnique(result, seen, (job.Gifts.Count > 0) ? job.Gifts : _defaultGifts);
+		AddUnique(result, seen, ResolveList(SideJobs, profile.sideJobId ?? "", new HashSet<string>(StringComparer.Ordinal)));
+		AddUnique(result, seen, ResolveList(Experiences, profile.experienceId ?? "", new HashSet<string>(StringComparer.Ordinal)));
+		return result;
+	}
+
 	internal static GiftPlan Plan(Profile profile, int gracePoints)
 	{
 		if (profile == null)

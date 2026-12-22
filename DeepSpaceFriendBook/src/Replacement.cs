@@ -40,7 +40,6 @@ internal static class Replacement
 			{
 				return false;
 			}
-			RegularRules.EnsureReady();
 			if (!force && !RNG.Roll(Settings.ReplacementChance))
 			{
 				return false;
@@ -68,7 +67,7 @@ internal static class Replacement
 			int total = 0;
 			foreach (Candidate candidate in list)
 			{
-				total += (Const.VisitWeightBase + candidate.profile.favor) * candidate.roleWeight;
+				total += Favor.Weight(candidate.profile, candidate.roleWeight);
 			}
 			if (total <= 0)
 			{
@@ -78,7 +77,7 @@ internal static class Replacement
 			Candidate chosen = list[list.Count - 1];
 			foreach (Candidate candidate in list)
 			{
-				roll -= (Const.VisitWeightBase + candidate.profile.favor) * candidate.roleWeight;
+				roll -= Favor.Weight(candidate.profile, candidate.roleWeight);
 				if (roll < 0)
 				{
 					chosen = candidate;
@@ -107,14 +106,14 @@ internal static class Replacement
 		Dictionary<string, int> prototypes = new Dictionary<string, int>(StringComparer.Ordinal);
 		foreach (string id in Jobs.Prototypes(profile.jobId))
 		{
-			AddPrototype(prototypes, profile, id, 3, true);
+			AddPrototype(prototypes, profile, id, 3);
 		}
 		if (profile.sideRevealed)
 		{
 			TraitDef side = Traits.Get(profile.sideJobId);
 			if (side != null && !Traits.IsNonVanilla(side.Id) && !string.IsNullOrEmpty(side.TemplateId))
 			{
-				AddPrototype(prototypes, profile, side.TemplateId, 2, true);
+				AddPrototype(prototypes, profile, side.TemplateId, 2);
 			}
 		}
 		if (profile.expRevealed)
@@ -122,38 +121,34 @@ internal static class Replacement
 			TraitDef exp = Traits.Get(profile.experienceId);
 			if (exp != null && !Traits.IsNonVanilla(exp.Id) && !string.IsNullOrEmpty(exp.TemplateId))
 			{
-				AddPrototype(prototypes, profile, exp.TemplateId, 1, true);
+				AddPrototype(prototypes, profile, exp.TemplateId, 1);
 			}
 		}
 		if (profile.sideRevealed)
 		{
 			foreach (string id in CustomPrototypes.ReplacementPrototypes(profile.sideJobId))
 			{
-				AddPrototype(prototypes, profile, id, 2, false);
+				AddPrototype(prototypes, profile, id, 2);
 			}
 		}
 		if (profile.expRevealed)
 		{
 			foreach (string id in CustomPrototypes.ReplacementPrototypes(profile.experienceId))
 			{
-				AddPrototype(prototypes, profile, id, 1, false);
+				AddPrototype(prototypes, profile, id, 1);
 			}
 		}
 		foreach (string id2 in Jobs.ReplacementPrototypes(profile.jobId))
 		{
-			AddPrototype(prototypes, profile, id2, 1, false);
+			AddPrototype(prototypes, profile, id2, 1);
 		}
 		Cache[profile.id] = new CacheEntry { Signature = signature, Prototypes = prototypes };
 		return prototypes;
 	}
 
-	private static void AddPrototype(Dictionary<string, int> prototypes, Profile profile, string id, int weight, bool requireWhitelist)
+	private static void AddPrototype(Dictionary<string, int> prototypes, Profile profile, string id, int weight)
 	{
 		if (string.IsNullOrEmpty(id) || prototypes.ContainsKey(id) || profile == null)
-		{
-			return;
-		}
-		if (requireWhitelist && !RegularRules.IsAllowed(id))
 		{
 			return;
 		}

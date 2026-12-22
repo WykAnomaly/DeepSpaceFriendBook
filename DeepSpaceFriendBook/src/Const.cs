@@ -69,6 +69,8 @@ internal static class Const
 
 	internal const string CardItemId = "dsfb_business_card";
 
+	internal const string CommissionSlipItemId = "dsfb_commission_slip";
+
 	internal static readonly string[] NewFaceFactions = new string[6] { "FACTION_LOWER_LEVEL", "FACTION_LOWER_LEVEL", "FACTION_LOWER_LEVEL", "FACTION_BLACK_MARKET", "FACTION_UPPER_LEVEL", "FACTION_REVOLUTION" };
 
 	internal const int ContactFavor = 30;

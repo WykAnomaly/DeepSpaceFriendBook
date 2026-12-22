@@ -37,6 +37,7 @@ internal static class PhoneDtmfBridge
 					return Dlg.Chain(client != null ? client.displayName : "", new string[1] { Lines.Get("phone.noanswer") }, out noAnswerLast);
 				}
 				PhoneServices.Clear(profile);
+				NightOuting.ResetPhoneState(profile);
 				return new Dialogue().SetText(profile.displayName, Lines.Get("phone.greeting") + "\n" + PhoneServices.Menu(profile));
 			};
 			Action<StorePhoneClient, string> onCode = Handle;
@@ -46,7 +47,7 @@ internal static class PhoneDtmfBridge
 				Log.Warn("PhoneDTMF.Register 返回失败。");
 				return;
 			}
-			Log.Msg("已注册电话服务：1 预约 / 2 邀请 / 3 调查 / 4 订货");
+			Log.Msg("已注册电话服务：1 预约 / 2 邀请 / 3 调查 / 4 订货 / 5 夜间外出");
 		}
 		catch (Exception ex)
 		{
@@ -98,7 +99,7 @@ internal static class PhoneDtmfBridge
 			Id = "investigator",
 			RootKey = "3",
 			Label = L10n.T("ui.19862c6bab2b"),
-			Available = p => p != null && p.sideJobId == "side.investigator",
+			Available = p => p != null && p.sideRevealed && p.sideJobId == "side.investigator",
 			OnInput = delegate(Profile p, string rest)
 			{
 				if (!string.IsNullOrEmpty(rest))
@@ -114,8 +115,21 @@ internal static class PhoneDtmfBridge
 			Id = "side_order",
 			RootKey = "4",
 			Label = L10n.T("ui.51233c77d77c"),
-			Available = p => p != null && SideJobTemplates.HasOrder(p.sideJobId),
+			Available = p => p != null && p.sideRevealed && SideJobTemplates.HasOrder(p.sideJobId),
 			OnInput = HandleOrder
+		});
+
+		PhoneServices.Register(new PhoneServices.Service
+		{
+			Id = "night_out",
+			RootKey = "5",
+			Label = L10n.T("ui.night.phone_label"),
+			Available = p => p != null && p.favor >= 30,
+			OnInput = delegate(Profile p, string rest)
+			{
+				NightOuting.HandlePhone(p, rest);
+			},
+			HandlesZero = p => NightOuting.PhoneHasMultiplePages()
 		});
 	}
 
@@ -129,7 +143,7 @@ internal static class PhoneDtmfBridge
 				EndCall(null);
 				return;
 			}
-			if (code == "0")
+			if (code == "0" && !PhoneServices.ActiveHandlesZero(profile))
 			{
 				PendingOrderItem.Remove(profile.id);
 				EndCall(profile);
@@ -267,7 +281,7 @@ internal static class PhoneDtmfBridge
 		return num;
 	}
 
-	private static void Reply(Profile profile, string text, bool hangUp)
+	internal static void Reply(Profile profile, string text, bool hangUp)
 	{
 		try
 		{
@@ -309,3 +323,4 @@ internal static class PhoneDtmfBridge
 		}
 	}
 }
+

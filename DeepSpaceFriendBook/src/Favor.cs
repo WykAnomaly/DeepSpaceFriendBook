@@ -1,14 +1,29 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 
 namespace DeepSpaceFriendBook;
 
 /// <summary>
-/// 好感度：每次熟客到店 +1；每次到店后的第一笔成交 +1。
-/// 同一次到店的多次买卖不重复增加交易好感。
+/// 好感度：每次熟客到店 +1；每次到店后的第一笔成交 +1。基础交易好感和交易相关特质
+/// 都只在同一次到店的第一笔成交结算。
 /// </summary>
 internal static class Favor
 {
+	internal static string Format(float value)
+	{
+		return value.ToString("0.##", CultureInfo.InvariantCulture);
+	}
+
+	internal static int Weight(Profile profile, int factor = 1)
+	{
+		if (profile == null)
+		{
+			return 0;
+		}
+		return Mathf.Max(0, Mathf.RoundToInt((Const.VisitWeightBase + profile.favor) * factor));
+	}
+
 	internal static void OnVisit(Profile profile, bool persist = true)
 	{
 		try
@@ -18,19 +33,17 @@ internal static class Favor
 				return;
 			}
 			profile.favorVisitSerial++;
-			int visitGain = Settings.FavorPerVisit;
-			profile.favor = Mathf.Clamp(profile.favor + visitGain, 0, 100);
+			float visitGain = Settings.FavorPerVisit + TradeTraits.Current().VisitFavor;
+			profile.favor = Mathf.Clamp(profile.favor + visitGain, 0f, 100f);
 			if (persist)
 			{
-				Registry.SaveMain();
-				Traits.Refresh(profile);
-				Notebook.RefreshBook();
+				DeferredCommit.MarkProfileChanged(profile);
 			}
 			else
 			{
 				Traits.Refresh(profile);
 			}
-			Log.Msg("Visit favor +" + visitGain + ": " + profile.displayName + " (favor " + profile.favor + ", visit serial " + profile.favorVisitSerial + ")");
+			Log.Msg("Visit favor +" + Favor.Format(visitGain) + ": " + profile.displayName + " (favor " + profile.favor + ", visit serial " + profile.favorVisitSerial + ")");
 		}
 		catch (Exception ex)
 		{
@@ -67,16 +80,15 @@ internal static class Favor
 			bool flag = profile.trades == 0;
 			profile.trades++;
 			profile.lastTradeDay = Registry.Day();
-			int tradeGain = Settings.FavorPerTrade;
-			profile.favor = Mathf.Clamp(profile.favor + tradeGain, 0, 100);
+			float saleBonus = TradeTraits.Current().DealFavor;
+			float tradeGain = Settings.FavorPerTrade + saleBonus;
+			profile.favor = Mathf.Clamp(profile.favor + tradeGain, 0f, 100f);
 			if (profile.metDay <= 0)
 			{
 				profile.metDay = Registry.Day();
 			}
-			Registry.SaveMain();
-			Traits.Refresh(profile);
-			Notebook.RefreshBook();
-			Log.Msg(source + " favor +" + tradeGain + ": " + profile.displayName + " (trade " + profile.trades + ", favor " + profile.favor + ")");
+			DeferredCommit.MarkProfileChanged(profile);
+			Log.Msg(source + " favor +" + Favor.Format(tradeGain) + ": " + profile.displayName + " (trade " + profile.trades + ", favor " + profile.favor + ")");
 			if (flag)
 			{
 				Arrival.OnPromoted(profile);

@@ -23,7 +23,8 @@ internal static class Drop
 		{
 			return true;
 		}
-		if (Try(instance.afterhourInventory, item, mid: false))
+		AfterhourLocation current = MapUIManager.Instance != null ? MapUIManager.Instance.Current : null;
+		if ((current == null || current.UsesAfterhourBag) && Try(instance.afterhourInventory, item, mid: false))
 		{
 			return true;
 		}

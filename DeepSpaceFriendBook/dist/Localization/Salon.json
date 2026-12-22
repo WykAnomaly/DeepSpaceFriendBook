@@ -1,0 +1,1472 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "salon.panel.title",
+      "zh": "仓库沙龙",
+      "en": "Warehouse Salon"
+    },
+    {
+      "id": "salon.panel.weekly_ready",
+      "zh": "本周沙龙：可举办",
+      "en": "This week's salon: available"
+    },
+    {
+      "id": "salon.panel.weekly_cooldown",
+      "zh": "本周沙龙已举办，下次可举办：第{0}天（{1}天后）",
+      "en": "Salon held this week. Next available: day {0} ({1} days)"
+    },
+    {
+      "id": "salon.panel.guests",
+      "zh": "已到场：{0}",
+      "en": "Present: {0}"
+    },
+    {
+      "id": "salon.panel.no_guests",
+      "zh": "尚无熟客到场",
+      "en": "No regulars present"
+    },
+    {
+      "id": "salon.panel.menu",
+      "zh": "餐食 {0}/{1}　食物 {2}/{3}　饮品 {4}/{5}",
+      "en": "Meals {0}/{1}  Food {2}/{3}  Drinks {4}/{5}"
+    },
+    {
+      "id": "salon.panel.bell_hint",
+      "zh": "至少两位熟客到场才能开始。开始时桌上的所有食物与饮品都会被享用；其他展示物品不会被消耗。",
+      "en": "At least two regulars must be present to hold a salon. All food and drinks on the table are consumed at the start; other display items are not."
+    },
+    {
+      "id": "salon.panel.bell",
+      "zh": "摇响铃铛",
+      "en": "Ring the Bell"
+    },
+    {
+      "id": "salon.panel.next",
+      "zh": "下一话题",
+      "en": "Next Topic"
+    },
+    {
+      "id": "salon.panel.active",
+      "zh": "沙龙进行中　话题成功 {0}/{1}",
+      "en": "Salon in progress  Topics succeeded {0}/{1}"
+    },
+    {
+      "id": "salon.panel.topic",
+      "zh": "当前话题：{0}",
+      "en": "Current topic: {0}"
+    },
+    {
+      "id": "salon.panel.waiting",
+      "zh": "把符合要求的已拥有物品放到桌上，或点“下一话题”。",
+      "en": "Place a matching owned item on the table, or choose Next Topic."
+    },
+    {
+      "id": "salon.panel.reacting",
+      "zh": "宾客正在回应……",
+      "en": "The guests are responding..."
+    },
+    {
+      "id": "salon.panel.finished",
+      "zh": "沙龙已结束。",
+      "en": "The salon has ended."
+    },
+    {
+      "id": "salon.panel.locked",
+      "zh": "本次会客不再接受委托面谈或转交。",
+      "en": "No commission meetings or handovers during this visit."
+    },
+    {
+      "id": "salon.panel.no_topic",
+      "zh": "没有可用的谈话话题。",
+      "en": "No conversation topics are available."
+    },
+    {
+      "id": "salon.confirm.title",
+      "zh": "摇响铃铛",
+      "en": "Ring the Bell"
+    },
+    {
+      "id": "salon.confirm.generic_title",
+      "zh": "确认",
+      "en": "Confirm"
+    },
+    {
+      "id": "salon.confirm.unmet",
+      "zh": "{0}的偏好还没有满足，确定要这样开始吗？",
+      "en": "{0}'s preferences are not satisfied. Start anyway?"
+    },
+    {
+      "id": "salon.confirm.all_met",
+      "zh": "全部宾客的饮食偏好均已满足，是否开始？",
+      "en": "All guests' food and drink preferences are satisfied. Begin?"
+    },
+    {
+      "id": "salon.confirm.quantity_failed",
+      "zh": "餐食、食物或饮品的数量已不足，无法开始。",
+      "en": "The meal, food, or drink counts are no longer sufficient."
+    },
+    {
+      "id": "salon.confirm.busy",
+      "zh": "请先结束当前对话。",
+      "en": "Finish the current conversation first."
+    },
+    {
+      "id": "salon.confirm.cooldown",
+      "zh": "本周沙龙已经举办过了。",
+      "en": "This week's salon has already been held."
+    },
+    {
+      "id": "salon.confirm.no_guests",
+      "zh": "还没有熟客到场。",
+      "en": "No regulars are present."
+    },
+    {
+      "id": "salon.confirm.not_enough_guests",
+      "zh": "至少需要两位熟客到场，才能开始沙龙。",
+      "en": "At least two regulars must be present to begin the salon."
+    },
+    {
+      "id": "salon.confirm.yes",
+      "zh": "开始",
+      "en": "Begin"
+    },
+    {
+      "id": "salon.confirm.no",
+      "zh": "取消",
+      "en": "Cancel"
+    },
+    {
+      "id": "salon.topic.arms.name",
+      "zh": "军备交流",
+      "en": "Arms Talk"
+    },
+    {
+      "id": "salon.topic.arms.hint",
+      "zh": "需要出示：带有远程武器标签的物品。",
+      "en": "Present: an item with the WEAPON tag."
+    },
+    {
+      "id": "salon.topic.arms.pre",
+      "zh": "说到武器，我挺想听听大家的看法。",
+      "en": "Speaking of proper hardware, I'd like to hear everyone's view."
+    },
+    {
+      "id": "salon.topic.arms.post",
+      "zh": "不错，这件看起来挺靠谱的。",
+      "en": "Now that's a proper piece. Tell us how it handles."
+    },
+    {
+      "id": "salon.topic.farming.name",
+      "zh": "种植经验分享",
+      "en": "Growing Tips"
+    },
+    {
+      "id": "salon.topic.farming.hint",
+      "zh": "需要出示：水培系统。",
+      "en": "Present: a huge nutrifruit, large kotton fiber, or large dream cap."
+    },
+    {
+      "id": "salon.topic.farming.pre",
+      "zh": "要是能看到像样的种植成果，我挺想聊聊这方面的经验。",
+      "en": "If there's a proper harvest on the table, I'd love to talk growing."
+    },
+    {
+      "id": "salon.topic.farming.post",
+      "zh": "状态很不错，平时照料得挺上心吧？说说你是怎么种的。",
+      "en": "That's a fine size. How did you grow it?"
+    },
+    {
+      "id": "salon.topic.wine.name",
+      "zh": "名酒鉴赏",
+      "en": "Fine Wine"
+    },
+    {
+      "id": "salon.topic.wine.hint",
+      "zh": "需要出示：同时带有奢侈品与酒精标签的物品。",
+      "en": "Present: an item tagged LUXURY_ITEM and ALCOHOL."
+    },
+    {
+      "id": "salon.topic.wine.pre",
+      "zh": "聊这个的话，桌上还是得有瓶好酒才行。",
+      "en": "A topic like this needs a proper bottle."
+    },
+    {
+      "id": "salon.topic.wine.post",
+      "zh": "确实是好酒，光闻味道就不一般。",
+      "en": "Good wine. The nose alone tells you it's no ordinary bottle."
+    },
+    {
+      "id": "salon.topic.stealth.name",
+      "zh": "潜行技术交流",
+      "en": "Stealth Techniques"
+    },
+    {
+      "id": "salon.topic.stealth.hint",
+      "zh": "需要出示：一张钥匙卡。",
+      "en": "Present: a keycard."
+    },
+    {
+      "id": "salon.topic.stealth.pre",
+      "zh": "做我们这行的，身上总得备点能开门的工具。",
+      "en": "In our line of work, you always carry something to get through a door."
+    },
+    {
+      "id": "salon.topic.stealth.post",
+      "zh": "这张卡……你门路还挺广的啊。",
+      "en": "This card... you've got some nerve."
+    },
+    {
+      "id": "salon.topic.drinking.name",
+      "zh": "拼酒",
+      "en": "Drinking Contest"
+    },
+    {
+      "id": "salon.topic.drinking.hint",
+      "zh": "需要出示：带有酒精标签的食品或饮品。",
+      "en": "Present: an alcohol-tagged food or drink."
+    },
+    {
+      "id": "salon.topic.drinking.pre",
+      "zh": "光聊天多没意思，来喝一杯吧。",
+      "en": "Talking's dry work. Let's have a drink."
+    },
+    {
+      "id": "salon.topic.drinking.post",
+      "zh": "这就对了，干杯！",
+      "en": "Now we're talking. Cheers!"
+    },
+    {
+      "id": "salon.topic.pharma.name",
+      "zh": "制药经验分享",
+      "en": "Pharmaceutical Talk"
+    },
+    {
+      "id": "salon.topic.pharma.hint",
+      "zh": "需要出示：医疗品或烟酒类，且纯度不低于近药用级的物品。",
+      "en": "Present: a medical or smoke/alcohol item with near-pharmaceutical purity."
+    },
+    {
+      "id": "salon.topic.pharma.pre",
+      "zh": "聊制药光看配方不够，纯度得过关才行。",
+      "en": "In pharmaceuticals, a recipe alone isn't enough. The purity has to hold up."
+    },
+    {
+      "id": "salon.topic.pharma.post",
+      "zh": "这纯度很可以啊，比市面上卖的强多了。",
+      "en": "Now this is purity. Far better than what's on the market."
+    },
+    {
+      "id": "salon.topic.appraisal.name",
+      "zh": "鉴定经验分享",
+      "en": "Appraisal Talk"
+    },
+    {
+      "id": "salon.topic.appraisal.hint",
+      "zh": "需要出示：鉴定指南，或真品的海明威香烟/免疫宁。",
+      "en": "Present: an appraisal guide, or genuine Hemingway cigarettes / Immunivax."
+    },
+    {
+      "id": "salon.topic.appraisal.pre",
+      "zh": "想练好眼力，离不开真货和靠谱的参考资料。",
+      "en": "A good eye needs real goods and a good guide."
+    },
+    {
+      "id": "salon.topic.appraisal.post",
+      "zh": "不错，这确实是真品。",
+      "en": "Now that's the real thing."
+    },
+    {
+      "id": "salon.topic.news.name",
+      "zh": "讨论时事",
+      "en": "Current Events"
+    },
+    {
+      "id": "salon.topic.news.hint",
+      "zh": "需要出示：一份报纸。",
+      "en": "Present: a newspaper."
+    },
+    {
+      "id": "salon.topic.news.pre",
+      "zh": "最近报纸上说的，你们看了吗？",
+      "en": "Did you see what the papers have been saying?"
+    },
+    {
+      "id": "salon.topic.news.post",
+      "zh": "没错，就是这么回事。",
+      "en": "Exactly. That's how it is."
+    },
+    {
+      "id": "salon.topic.give_up",
+      "zh": "没有也没关系，我们聊点别的吧。",
+      "en": "Let's set this topic aside for now."
+    },
+    {
+      "id": "salon.topic.lottery.name",
+      "zh": "刮奖碰手气"
+    },
+    {
+      "id": "salon.topic.lottery.hint",
+      "zh": "需要出示：刮刮乐彩票或赌徒硬币。"
+    },
+    {
+      "id": "salon.topic.cassette_music.name",
+      "zh": "艺术品鉴"
+    },
+    {
+      "id": "salon.topic.cassette_music.hint",
+      "zh": "需要出示：带有艺术品标签的物品。"
+    },
+    {
+      "id": "salon.topic.perfume_scent.name",
+      "zh": "致命费洛蒙"
+    },
+    {
+      "id": "salon.topic.perfume_scent.hint",
+      "zh": "需要出示：费洛蒙诱惑香水或神经活性香水。"
+    },
+    {
+      "id": "salon.topic.dream_scape.name",
+      "zh": "梦境逃避"
+    },
+    {
+      "id": "salon.topic.dream_scape.hint",
+      "zh": "需要出示：梦帽菇。"
+    },
+    {
+      "id": "salon.talk.arms.sec_and_rev.initiate.1",
+      "zh": "别紧张，虽然咱们阵营不同，但平时都少不了跟枪打交道。今晚不谈立场，单纯聊聊武器怎么样？"
+    },
+    {
+      "id": "salon.talk.arms.sec_and_rev.initiate.2",
+      "zh": "只要你的手别往腰上放，聊聊也没关系。"
+    },
+    {
+      "id": "salon.talk.arms.sec_and_rev.success.1",
+      "zh": "膛线压得很深，撞针也是特制的。看来你们平时没少拿这种装备对付我们。"
+    },
+    {
+      "id": "salon.talk.arms.sec_and_rev.success.2",
+      "zh": "彼此彼此，交火时用来保命的东西，大家都很讲究。"
+    },
+    {
+      "id": "salon.talk.arms.sec_and_rev.failure.1",
+      "zh": "也是，当着对立面的面掏枪确实不太合适。聊点别的吧。"
+    },
+    {
+      "id": "salon.talk.arms.peer_gunsmith.initiate.1",
+      "zh": "难得碰到同行，直接聊点实在的。最近这批复进簧的韧性，你用着感觉怎么样？"
+    },
+    {
+      "id": "salon.talk.arms.peer_gunsmith.initiate.2",
+      "zh": "得看实物才好说。公差控制得怎么样，上手拉一下枪栓就知道了。"
+    },
+    {
+      "id": "salon.talk.arms.peer_gunsmith.success.1",
+      "zh": "挂机很干脆，闭锁也严实。手工用锉刀修到这个平整度，肯定花了不少心思。"
+    },
+    {
+      "id": "salon.talk.arms.peer_gunsmith.success.2",
+      "zh": "底舱机油杂质多，导轨间隙要是留不准，打两梭子就容易卡壳。大家互相交流一下经验嘛。"
+    },
+    {
+      "id": "salon.talk.arms.peer_gunsmith.failure.1",
+      "zh": "手里没样品，光靠嘴说公差也没法比。换个话题吧。"
+    },
+    {
+      "id": "salon.talk.farming.upper_guest.initiate.1",
+      "zh": "难得有上层区的客人过来。你们平时吃惯了精炼膏，见过真正种出来的植物吗？"
+    },
+    {
+      "id": "salon.talk.farming.upper_guest.initiate.2",
+      "zh": "不就是无土栽培和恒温温室里种的东西吗？有的话拿出来看看吧。"
+    },
+    {
+      "id": "salon.talk.farming.upper_guest.success.1",
+      "zh": "居然没有重金属灼烧的斑块，叶脉也很规整。底舱光照条件这么差，你们还真能种成这样。"
+    },
+    {
+      "id": "salon.talk.farming.upper_guest.success.2",
+      "zh": "全靠每天手动换水培液一点点照料出来的，可比你们实验室的培养皿费神多了。"
+    },
+    {
+      "id": "salon.talk.farming.upper_guest.failure.1",
+      "zh": "看来你是不想在我面前展示。算了，聊点别的吧。"
+    },
+    {
+      "id": "salon.talk.farming.farmer_peers.initiate.1",
+      "zh": "最近水培管道里的重水沉淀，你们那边清理得顺利吗？"
+    },
+    {
+      "id": "salon.talk.farming.farmer_peers.initiate.2",
+      "zh": "全靠勤换滤芯硬撑着。你这季种出来的样子怎么样，拿出来看看？"
+    },
+    {
+      "id": "salon.talk.farming.farmer_peers.success.1",
+      "zh": "根系很白净，也没长菌核，水质控制得真好。看来你没少花心思。"
+    },
+    {
+      "id": "salon.talk.farming.farmer_peers.success.2",
+      "zh": "每天晚上都盯着调水质，总算没让这一槽全烂掉。种东西的辛苦也就咱们同行懂。"
+    },
+    {
+      "id": "salon.talk.farming.farmer_peers.failure.1",
+      "zh": "没看到实物，光听描述也说不准长势。先聊别的吧。"
+    },
+    {
+      "id": "salon.talk.wine.drinker_critique.initiate.1",
+      "zh": "劣质的工业酒精只能让人麻痹。真正懂酒的人，喝的是时间沉淀下来的风味。"
+    },
+    {
+      "id": "salon.talk.wine.drinker_critique.initiate.2",
+      "zh": "别说得那么玄乎，真有好酒的话，拿出来喝一口就知道了。"
+    },
+    {
+      "id": "salon.talk.wine.drinker_critique.success.1",
+      "zh": "嗯……挂杯很厚，喝下去居然完全不呛喉咙。看来上层人讲究的口感确实有点道理。"
+    },
+    {
+      "id": "salon.talk.wine.drinker_critique.success.2",
+      "zh": "橡木桶陈酿的醇厚度，哪是兑水工业乙醇能比的。慢慢喝，别浪费了。"
+    },
+    {
+      "id": "salon.talk.wine.drinker_critique.failure.1",
+      "zh": "我就知道你只是嘴上说说。桌上连瓶酒都没有，还品什么啊。"
+    },
+    {
+      "id": "salon.talk.wine.upper_peers.initiate.1",
+      "zh": "在底舱能遇到懂酒的人可不容易。好酒讲究年份和储存条件，你平时比较喜欢哪种风味？"
+    },
+    {
+      "id": "salon.talk.wine.upper_peers.initiate.2",
+      "zh": "至少得是旧时代恒温恒湿舱里存下来的酒，才值得拿出来喝。你带了什么好东西吗？"
+    },
+    {
+      "id": "salon.talk.wine.upper_peers.success.1",
+      "zh": "微氧化带来的果香很干净，单宁也很顺滑。离开母星这么远还能喝到这个品质，确实难得。"
+    },
+    {
+      "id": "salon.talk.wine.upper_peers.success.2",
+      "zh": "很懂行啊。平时私藏这些老酒，也就是为了聚会时能好好享受一下。"
+    },
+    {
+      "id": "salon.talk.wine.upper_peers.failure.1",
+      "zh": "没酒的话确实差点意思。算了，等下次有机会再喝吧。"
+    },
+    {
+      "id": "salon.talk.stealth.security_present.initiate.1",
+      "zh": "治安部的长官也在啊？别这么严肃嘛，今晚就当随便聊聊开锁技术。"
+    },
+    {
+      "id": "salon.talk.stealth.security_present.initiate.2",
+      "zh": "你最好保证你拿出来的东西，来源都是合法的。"
+    },
+    {
+      "id": "salon.talk.stealth.security_present.success.1",
+      "zh": "……这磁道编码被改写过，连防篡改层都熔掉了。你最好别让我知道你是从哪扇门上搞来的。"
+    },
+    {
+      "id": "salon.talk.stealth.security_present.success.2",
+      "zh": "纯属技术交流，别这么较真嘛，长官。"
+    },
+    {
+      "id": "salon.talk.stealth.security_present.failure.1",
+      "zh": "算你聪明，没在巡警面前把违禁品拿出来。聊点别的吧。"
+    },
+    {
+      "id": "salon.talk.stealth.black_market_peers.initiate.1",
+      "zh": "都是自己人，就不绕弯子了。最近货运闸口的感应器又升级了，你摸清规律了吗？"
+    },
+    {
+      "id": "salon.talk.stealth.black_market_peers.initiate.2",
+      "zh": "再严的门锁也有漏洞。你手头有什么好用的通行卡吗，拿出来看看。"
+    },
+    {
+      "id": "salon.talk.stealth.black_market_peers.success.1",
+      "zh": "这跳频复制卡做得真漂亮，连日志校验都能骗过去。你重写芯片的技术越来越好了。"
+    },
+    {
+      "id": "salon.talk.stealth.black_market_peers.success.2",
+      "zh": "干这行就得跑在防务协议前面，不然迟早出事。有了这个，以后进出就省心多了。"
+    },
+    {
+      "id": "salon.talk.stealth.black_market_peers.failure.1",
+      "zh": "同行之间留一手也正常，不方便拿出来就算了。换个轻松点的话题吧。"
+    },
+    {
+      "id": "salon.talk.drinking.upper_guest.initiate.1",
+      "zh": "看你穿得这么讲究，酒量怎么样？在我们底舱喝酒，可不兴抿一小口就放下的。"
+    },
+    {
+      "id": "salon.talk.drinking.upper_guest.initiate.2",
+      "zh": "别小看人。真有烈酒的话，我陪你喝到底。"
+    },
+    {
+      "id": "salon.talk.drinking.upper_guest.success.1",
+      "zh": "咳……咳咳！这度数跟燃油有什么区别啊？！不过……确实挺带劲的。"
+    },
+    {
+      "id": "salon.talk.drinking.upper_guest.success.2",
+      "zh": "哈哈，一口闷才够爽快！看你脸都白了，快吃点东西垫垫肚子。"
+    },
+    {
+      "id": "salon.talk.drinking.upper_guest.failure.1",
+      "zh": "嘴上说得挺响，桌上连酒都没有。既然没酒，那就算了吧。"
+    },
+    {
+      "id": "salon.talk.drinking.lower_peers.initiate.1",
+      "zh": "大家都在底舱讨生活，忙活一整天也够累的了。满上吧，喝点酒解解乏。"
+    },
+    {
+      "id": "salon.talk.drinking.lower_peers.initiate.2",
+      "zh": "正好！在破管道里憋了一整天，就想喝口烈酒痛快一下。"
+    },
+    {
+      "id": "salon.talk.drinking.lower_peers.success.1",
+      "zh": "咕咚……哈！这味儿真冲！又辣又烈，一股热气从胃里往上涌，整个人都放松下来了。"
+    },
+    {
+      "id": "salon.talk.drinking.lower_peers.success.2",
+      "zh": "干杯！管他明天工头怎么催，今晚喝完这杯先睡个好觉再说！"
+    },
+    {
+      "id": "salon.talk.drinking.lower_peers.failure.1",
+      "zh": "没酒就先聊天吧，等哪天发了工资，咱们再好好喝一顿。"
+    },
+    {
+      "id": "salon.talk.pharma.corp_expert.initiate.1",
+      "zh": "你们大医院总嫌民间作坊做的东西杂质多。其实只要纯度够高，药效一点都不比专利药差。"
+    },
+    {
+      "id": "salon.talk.pharma.corp_expert.initiate.2",
+      "zh": "药品关乎人命，光靠嘴说没用，拿实际品质说话吧。"
+    },
+    {
+      "id": "salon.talk.pharma.corp_expert.success.1",
+      "zh": "结晶度居然这么均匀，重金属析出也控制住了。用简陋的蒸馏柱能做到这个纯度，确实挺厉害的。"
+    },
+    {
+      "id": "salon.talk.pharma.corp_expert.success.2",
+      "zh": "只要肯花心思认真做，民间土办法一样能救人。"
+    },
+    {
+      "id": "salon.talk.pharma.corp_expert.failure.1",
+      "zh": "看来你拿不出达标的样品。那这件事就先别吹了。"
+    },
+    {
+      "id": "salon.talk.pharma.medical_peers.initiate.1",
+      "zh": "大家都在一线治病救人，药品纯度差一点，病人就得多受罪。最近你那边的配剂品质怎么样？"
+    },
+    {
+      "id": "salon.talk.pharma.medical_peers.initiate.2",
+      "zh": "正好缺高纯度的基液。如果杂质处理得干净，临床上能省下不少解毒剂。有成品的话拿来看看？"
+    },
+    {
+      "id": "salon.talk.pharma.medical_peers.success.1",
+      "zh": "透光度非常好，几乎看不到沉淀物。这批提纯用的是多级低温离心吧？用着就让人放心。"
+    },
+    {
+      "id": "salon.talk.pharma.medical_peers.success.2",
+      "zh": "每一步我都做了二次过滤。咱们干医疗的，手里关系着人命，品质上一点也不敢马虎。"
+    },
+    {
+      "id": "salon.talk.pharma.medical_peers.failure.1",
+      "zh": "手头没带样品，光讨论工艺也看不出效果。下次再交流吧。"
+    },
+    {
+      "id": "salon.talk.appraisal.black_market_peer.initiate.1",
+      "zh": "从废料堆里翻出来的东西，到底是废铁还是值钱货，光靠碰运气可不行。"
+    },
+    {
+      "id": "salon.talk.appraisal.black_market_peer.initiate.2",
+      "zh": "正好，我经手的东西多了，是真是假看一眼底部的印记就能判断个八九不离十。"
+    },
+    {
+      "id": "salon.talk.appraisal.black_market_peer.success.1",
+      "zh": "封口的防伪水印很清晰，字体边缘也很利落。确实是老牌真品，没被人掉包过。"
+    },
+    {
+      "id": "salon.talk.appraisal.black_market_peer.success.2",
+      "zh": "眼光不错。练出这点眼力，才不容易被当铺和中间商糊弄压价。"
+    },
+    {
+      "id": "salon.talk.appraisal.black_market_peer.failure.1",
+      "zh": "没实物在眼前，光聊技巧也没法练眼力。换个话题吧。"
+    },
+    {
+      "id": "salon.talk.appraisal.scavenger_peers.initiate.1",
+      "zh": "咱们整天在废料堆里翻找东西，什么破铜烂铁没见过。能不能淘到值钱货，全看平时的经验。"
+    },
+    {
+      "id": "salon.talk.appraisal.scavenger_peers.initiate.2",
+      "zh": "没错。废弃密封舱里偶尔能漏出点好东西，你最近淘到什么稀罕玩意儿了？拿出来看看。"
+    },
+    {
+      "id": "salon.talk.appraisal.scavenger_peers.success.1",
+      "zh": "虽然表面盖了一层氧化层，但底下的防伪刻线一点都没坏。这是正儿八经的老母舰原装件，能卖不少钱呢！"
+    },
+    {
+      "id": "salon.talk.appraisal.scavenger_peers.success.2",
+      "zh": "还是老同行识货。外面的商贩非要当废铁称重，我差点真给拆碎了卖。"
+    },
+    {
+      "id": "salon.talk.appraisal.scavenger_peers.failure.1",
+      "zh": "没看到实物，光听你说也摸不着头脑。先聊点别的吧。"
+    },
+    {
+      "id": "salon.talk.news.sec_and_rev.initiate.1",
+      "zh": "看了今天的头版新闻吗？同一场交火，你们统计的伤亡数字和官方通报的差了十倍。"
+    },
+    {
+      "id": "salon.talk.news.sec_and_rev.initiate.2",
+      "zh": "报纸上写的本来就是上面想让平民看到的内容。真相在现场，不在纸面上。"
+    },
+    {
+      "id": "salon.talk.news.sec_and_rev.success.1",
+      "zh": "呵，把补给站管道爆裂写成‘恐怖破坏’，这帮写稿子的倒是越来越会编了。"
+    },
+    {
+      "id": "salon.talk.news.sec_and_rev.success.2",
+      "zh": "上面为了稳住局势惯用的说法罢了。底层真乱起来，谁都没好处。"
+    },
+    {
+      "id": "salon.talk.news.sec_and_rev.failure.1",
+      "zh": "现在的新闻看了也挺让人添堵的，不看也罢。换个话题吧。"
+    },
+    {
+      "id": "salon.talk.news.same_faction.initiate.1",
+      "zh": "正好都是自己人，咱们通个气。最近公报上发布的那些变动，对咱们这边影响不小吧？"
+    },
+    {
+      "id": "salon.talk.news.same_faction.initiate.2",
+      "zh": "上面的风向一直在变。报纸字里行间透露出的意思，得咱们自己留心琢磨。"
+    },
+    {
+      "id": "salon.talk.news.same_faction.success.1",
+      "zh": "调配额度又收紧了，看来下个月管控还得加强。提前心里有个数，总比到时候措手不及强。"
+    },
+    {
+      "id": "salon.talk.news.same_faction.success.2",
+      "zh": "回去给大伙提个醒，最近做事都低调规矩点，别往枪口上撞。"
+    },
+    {
+      "id": "salon.talk.news.same_faction.failure.1",
+      "zh": "既然没拿到报纸核对，那先记在心里防备着吧。聊点别的。"
+    },
+    {
+      "id": "salon.talk.lottery.default.initiate.1",
+      "zh": "闲着也是闲着，大家平时会买刮刮乐之类的东西碰碰运气吗？店主，你这儿还有刮刮乐吗？没有的话借我枚硬币也行。"
+    },
+    {
+      "id": "salon.talk.lottery.default.initiate.2",
+      "zh": "偶尔买着玩玩凑个热闹，纯粹图个乐子，不会当真。"
+    },
+    {
+      "id": "salon.talk.lottery.default.success.1",
+      "zh": "涂层刮得很干净，票面也是正规的防伪底纹。偶尔花点小钱图个开心还挺不错的。"
+    },
+    {
+      "id": "salon.talk.lottery.default.success.2",
+      "zh": "是啊，就是喜欢刮开前那几秒钟有点期待的感觉。"
+    },
+    {
+      "id": "salon.talk.lottery.default.failure.1",
+      "zh": "碰运气的事也没法强求，不玩还省钱呢。聊别的吧。"
+    },
+    {
+      "id": "salon.talk.lottery.upper_critique.initiate.1",
+      "zh": "难得聚在一起，大家平时玩过刮刮乐吗？要是刮出头奖，今晚的酒钱全算我的！店主，你这儿还有刮刮乐吗？实在不行借我枚硬币。"
+    },
+    {
+      "id": "salon.talk.lottery.upper_critique.initiate.2",
+      "zh": "下层区流行的那种地下彩票？上层区早就把它定性为非法的穷人税了，没想到真有人信这个。"
+    },
+    {
+      "id": "salon.talk.lottery.upper_critique.success.1",
+      "zh": "刮出两个一样的标志了……可惜最后一个空了。中奖概率早就被庄家算死了，就是拿来哄你们开心的。"
+    },
+    {
+      "id": "salon.talk.lottery.upper_critique.success.2",
+      "zh": "哎呀，就差一点点！我当然知道大概率中不了，可刮开涂层那几秒心跳加速的感觉，谁忍得住啊！"
+    },
+    {
+      "id": "salon.talk.lottery.upper_critique.failure.1",
+      "zh": "没带彩票就别想着一夜暴富了，还是踏踏实实存钱吧。"
+    },
+    {
+      "id": "salon.talk.lottery.gambler_peers.initiate.1",
+      "zh": "快凑过来看看！我刚在暗巷小摊顺手买了两张刮刮乐，大伙帮我凑凑手气！店主，你这儿还有刮刮乐吗？不行借我枚硬币也行。"
+    },
+    {
+      "id": "salon.talk.lottery.gambler_peers.initiate.2",
+      "zh": "用硬币边刮，别拿指甲抠！要是中了二等奖，下半夜的烤肉串可得你请客啊！"
+    },
+    {
+      "id": "salon.talk.lottery.gambler_peers.success.1",
+      "zh": "中了！虽然只够换两包压缩饼干，但好歹回本了！"
+    },
+    {
+      "id": "salon.talk.lottery.gambler_peers.success.2",
+      "zh": "哈哈，我就说你今晚手气不错！待会儿换两罐冰啤酒，见者有份！"
+    },
+    {
+      "id": "salon.talk.lottery.gambler_peers.failure.1",
+      "zh": "连张彩票都不拿出来，光起哄有什么意思。换个话题吧。"
+    },
+    {
+      "id": "salon.talk.cassette_music.default.initiate.1",
+      "zh": "平时休息的时候，总想找点精致的艺术品放松一下。大家平时对这类东西感兴趣吗？"
+    },
+    {
+      "id": "salon.talk.cassette_music.default.initiate.2",
+      "zh": "看艺术品讲究眼缘和心情，桌上要是有好东西，顺便欣赏一下也挺好的。"
+    },
+    {
+      "id": "salon.talk.cassette_music.default.success.1",
+      "zh": "细节很细腻，保存得也挺完好，确实是件很讲究的艺术品。平时看看挺能让人静下心来的。"
+    },
+    {
+      "id": "salon.talk.cassette_music.default.success.2",
+      "zh": "难得有空闲时间，看看这些好看的东西，心情也能放松不少。"
+    },
+    {
+      "id": "salon.talk.cassette_music.default.failure.1",
+      "zh": "没带的话也没关系，安安静静喝杯东西也挺舒服的。"
+    },
+    {
+      "id": "salon.talk.cassette_music.security_check.initiate.1",
+      "zh": "旧时代的艺术磁带大多没经过官方天网审查，不过越是这样，里面的曲子越让人觉得特别。"
+    },
+    {
+      "id": "salon.talk.cassette_music.security_check.initiate.2",
+      "zh": "治安部查禁未经审核的艺术品，是为了防止意识形态污染。不过只要不当街公放，私下听听倒也无所谓。"
+    },
+    {
+      "id": "salon.talk.cassette_music.security_check.success.1",
+      "zh": "磁带录下来的古典音乐……没有乱七八糟的煽动内容，就是很纯粹的旋律。巡逻紧张了一整天，听听确实轻松不少。"
+    },
+    {
+      "id": "salon.talk.cassette_music.security_check.success.2",
+      "zh": "艺术本来就是用来抚慰人心的嘛，长官。巡逻累了的时候，听点温和的东西也挺好的。"
+    },
+    {
+      "id": "salon.talk.cassette_music.security_check.failure.1",
+      "zh": "没带违禁艺术品也好，省得我还要按规定走流程暂扣。聊别的吧。"
+    },
+    {
+      "id": "salon.talk.cassette_music.music_fanatics.initiate.1",
+      "zh": "真正的好作品在耳边响起来的时候，整个人鸡皮疙瘩都能起来。同好们肯定懂这种感觉吧？"
+    },
+    {
+      "id": "salon.talk.cassette_music.music_fanatics.initiate.2",
+      "zh": "太懂了！实体磁带的音色和质感，数字音频根本比不了！快拿出来看看，今天带的是哪盘绝版收藏？"
+    },
+    {
+      "id": "salon.talk.cassette_music.music_fanatics.success.1",
+      "zh": "听这细微的呼吸声和滑音！绝对是绝版母带原声复刻！在空间站这种冷冰冰的地方还能听到这个，真值了！"
+    },
+    {
+      "id": "salon.talk.cassette_music.music_fanatics.success.2",
+      "zh": "总算遇到知音了！好作品不管过多久都不会过时，就算在这种地方，听起来还是那么打动人。"
+    },
+    {
+      "id": "salon.talk.cassette_music.music_fanatics.failure.1",
+      "zh": "没带藏品出来，总觉得少了点精神食粮。算了，聊别的吧。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.default.initiate.1",
+      "zh": "晚上这么长，光靠喝酒可调动不起气氛。有些顶级香水只要喷一点点，就能让整桌人都坐不住，连呼吸都跟着乱了。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.default.initiate.2",
+      "zh": "高浓度的神经诱发剂在密闭舱室里挺危险的。味道太上头，要是把人的理智都勾没了，场面可不好收场。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.default.success.1",
+      "zh": "（眼神晃了一下，压低声音）前调是凉丝丝的雪松，后调却有种贴近体温的暧昧感……确实很冲。吸进肺里连心跳都快了，耳朵都有点发烫。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.default.success.2",
+      "zh": "很厉害吧？成年人解压的高级玩意儿。就算今晚杯子空了，这股让人浮想联翩的味道，也能在脑子里留好几天。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.default.failure.1",
+      "zh": "不喷也好。桌上人这么多，真要把情绪都挑起来，这顿聚会就没法好好收尾了。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.lower_shock.initiate.1",
+      "zh": "怎么了，“老实人”？才喷了半下香水，你就盯着我领口直看，咽口水都停不下来了？上层区社交场的高端手段，可不是你们底舱人扛得住的。店主应该也见识过吧？"
+    },
+    {
+      "id": "salon.talk.perfume_scent.lower_shock.initiate.2",
+      "zh": "靠……！这鬼味道里到底加了什么东西？！一股燥热直往身上窜，烧得我脑子嗡嗡响！你们这些有钱人，平时就是靠这种生化玩意儿搞关系的？"
+    },
+    {
+      "id": "salon.talk.perfume_scent.lower_shock.success.1",
+      "zh": "（重重喘了口气，抓紧桌角移开视线）人工合成的发情信息素……难怪底层那些年轻人进了你们的私人游艇就晕头转向的！光在桌上闻着这瓶子，我浑身都绷紧了，差点控制不住自己！"
+    },
+    {
+      "id": "salon.talk.perfume_scent.lower_shock.success.2",
+      "zh": "呵呵……看你紧张成这样，额头青筋都起来了。这就是权力和钱能买到的东西。在最原始的本能面前，意志再硬，身体还是会老老实实给出反应吧？"
+    },
+    {
+      "id": "salon.talk.perfume_scent.lower_shock.failure.1",
+      "zh": "呼……赶紧收起来！再让我多闻几口，今晚非出乱子不可。还是老老实实喝茶吧！"
+    },
+    {
+      "id": "salon.talk.perfume_scent.party_insiders.initiate.1",
+      "zh": "大家都是在夜场混熟的人了，一进门我就闻出你身上那股特别的味道了。‘费洛蒙仿生诱惑’……午夜包厢里往耳后抹两滴，再冷淡的人也得浑身发热，乖乖跟你走。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.party_insiders.initiate.2",
+      "zh": "挺懂行啊。普通香水只是好闻，这东西是直接刺激大脑中枢的。人工合成的排卵期和雄性发情信息素，在微重力舞池里贴身跳支舞，还没散场呢，后背就全湿透了。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.party_insiders.success.1",
+      "zh": "（瞳孔微微放大，舔了下嘴唇）嗯……就是这股带着体温似的甜腥味。神经反应一下就被拉满了，光坐在这儿闻着，整个人都开始发麻。今晚散场以后，你打算带着这味道去谁房间？"
+    },
+    {
+      "id": "salon.talk.perfume_scent.party_insiders.success.2",
+      "zh": "看谁先扛不住求饶呗。改天借你喷两下，只要稍微露点锁骨，平时那些一本正经的高管，保准排着队围着你转。"
+    },
+    {
+      "id": "salon.talk.perfume_scent.party_insiders.failure.1",
+      "zh": "话都说到这份上了，连个香水瓶都不拿出来看看？真扫兴，快喝口冰水降降温吧。"
+    },
+    {
+      "id": "salon.talk.dream_scape.default.initiate.1",
+      "zh": "空间站常年见不到自然光，有时候梦里的画面反而比现实更有意思。大家平时会做奇怪的梦吗？"
+    },
+    {
+      "id": "salon.talk.dream_scape.default.initiate.2",
+      "zh": "梦本来就是真真假假的，偶尔做点天马行空的梦，也算缓解一下压力吧。"
+    },
+    {
+      "id": "salon.talk.dream_scape.default.success.1",
+      "zh": "菌伞颜色很深，确实是带有天然活性生物碱的特殊菌类。效果挺奇妙的，不过还是要注意用量。"
+    },
+    {
+      "id": "salon.talk.dream_scape.default.success.2",
+      "zh": "偶尔借着这东西做个好梦，也算给自己放个假。"
+    },
+    {
+      "id": "salon.talk.dream_scape.default.failure.1",
+      "zh": "梦终究是假的，还是清醒着坐这儿聊天实在。换个话题吧。"
+    },
+    {
+      "id": "salon.talk.dream_scape.security_warning.initiate.1",
+      "zh": "空间站的天花板整天冷冰冰的。听说嚼一小片梦帽菇，闭上眼就能看见真正的蓝天和日落，长官你试过吗？"
+    },
+    {
+      "id": "salon.talk.dream_scape.security_warning.initiate.2",
+      "zh": "别把致幻剂说得像童话一样。梦帽菇有轻微神经毒素，还会引起严重胃痉挛，是明确管制的植物。"
+    },
+    {
+      "id": "salon.talk.dream_scape.security_warning.success.1",
+      "zh": "菌褶还泛着紫光……你们底层人为了逃避现实，连这种带毒的蘑菇都敢当零食吃。醒来之后胃绞痛很好受吗？"
+    },
+    {
+      "id": "salon.talk.dream_scape.security_warning.success.2",
+      "zh": "胃痛半小时，能换一整晚母星原野的美梦。对我们这些一辈子离不开铁罐子的人来说，很值了。"
+    },
+    {
+      "id": "salon.talk.dream_scape.security_warning.failure.1",
+      "zh": "没把管制菌菇带进会客室算你聪明。老老实实喝茶，别总想这些。"
+    },
+    {
+      "id": "salon.talk.dream_scape.dream_sharers.initiate.1",
+      "zh": "大伙今晚不聊烦心事。谁枕头底下没偷偷藏过两朵干梦帽菇啊？说说你们做过最离谱的梦！"
+    },
+    {
+      "id": "salon.talk.dream_scape.dream_sharers.initiate.2",
+      "zh": "哈哈，上个月我吃了一小撮，梦见自己在失重的果冻海里游泳！快拿出来看看，你这批成色紫不紫？"
+    },
+    {
+      "id": "salon.talk.dream_scape.dream_sharers.success.1",
+      "zh": "孢子粉这么浓！绝对是老株的头茬菇！今晚散场回去泡半杯温水喝了，躺下肯定能看见满天花板的彩虹！"
+    },
+    {
+      "id": "salon.talk.dream_scape.dream_sharers.success.2",
+      "zh": "记得在床头备杯温水，免得半夜胃抽筋难受。祝各位今晚做个好梦！"
+    },
+    {
+      "id": "salon.talk.dream_scape.dream_sharers.failure.1",
+      "zh": "没蘑菇可进不去那种梦，今晚还是老老实实数天花板上的铆钉吧。"
+    },
+    {
+      "id": "salon.topic.tobacco.name",
+      "zh": "烟草品鉴"
+    },
+    {
+      "id": "salon.topic.tobacco.hint",
+      "zh": "需要出示：一包海明威香烟。"
+    },
+    {
+      "id": "salon.talk.tobacco.default.initiate.1",
+      "zh": "忙活了大半天，手边要是有根烟抽一下，确实挺解乏的。"
+    },
+    {
+      "id": "salon.talk.tobacco.default.initiate.2",
+      "zh": "空间站里好烟挺少见的。桌上有的话，闻闻味道也不错。"
+    },
+    {
+      "id": "salon.talk.tobacco.default.success.1",
+      "zh": "封条很完整，烟丝也干爽，没有受潮发霉。确实是包好烟。"
+    },
+    {
+      "id": "salon.talk.tobacco.default.success.2",
+      "zh": "也就借着这点烟味提提神，坐下来喘口气就挺满足了。"
+    },
+    {
+      "id": "salon.talk.tobacco.default.failure.1",
+      "zh": "没有烟也没关系，安安静静坐着歇会儿一样舒服。"
+    },
+    {
+      "id": "salon.talk.tobacco.security_patrol.initiate.1",
+      "zh": "长官平时执勤抓私自抽烟管得挺严吧？这会儿在仓库里，来一根应该不算违纪吧？"
+    },
+    {
+      "id": "salon.talk.tobacco.security_patrol.initiate.2",
+      "zh": "定规矩是为了防止通风管道起火。下了班坐在这儿，我也是个想放松一下的普通人。"
+    },
+    {
+      "id": "salon.talk.tobacco.security_patrol.success.1",
+      "zh": "咔哒……呼。是正品海明威，没有劣质烟那种刺鼻的焦味。巡逻一整晚，全指望这口提神。"
+    },
+    {
+      "id": "salon.talk.tobacco.security_patrol.success.2",
+      "zh": "哈哈，看来不管是普通人还是长官，累了都好这一口尼古丁。"
+    },
+    {
+      "id": "salon.talk.tobacco.security_patrol.failure.1",
+      "zh": "没带就算了，总不能对着空桌子干想。换个话题吧。"
+    },
+    {
+      "id": "salon.talk.tobacco.same_faction.initiate.1",
+      "zh": "难得都是自己人聚在一起，不用藏着掖着。兜里带了好烟的话，分一根尝尝？"
+    },
+    {
+      "id": "salon.talk.tobacco.same_faction.initiate.2",
+      "zh": "在外人面前确实不方便拿出来，自己人之间当然没问题。拿出来点上吧，借个火。"
+    },
+    {
+      "id": "salon.talk.tobacco.same_faction.success.1",
+      "zh": "呼……味道很醇。还是自己人手里有好货，抽完这一口，紧绷了一天的神经都松下来了。"
+    },
+    {
+      "id": "salon.talk.tobacco.same_faction.success.2",
+      "zh": "平时巡逻查得严，也就跟熟人坐一块儿才能安安心心抽完一整根。舒服。"
+    },
+    {
+      "id": "salon.talk.tobacco.same_faction.failure.1",
+      "zh": "没带存货就干聊吧，跟自己人待一块儿，不抽烟也自在。"
+    },
+    {
+      "id": "salon.topic.tools.name",
+      "zh": "工具保养"
+    },
+    {
+      "id": "salon.topic.tools.hint",
+      "zh": "需要出示：工具或机器。"
+    },
+    {
+      "id": "salon.talk.tools.default.initiate.1",
+      "zh": "工具顺手，干活才省力。大家平时干活，手里都有趁手的工具吗？"
+    },
+    {
+      "id": "salon.talk.tools.default.initiate.2",
+      "zh": "工具好不好用，看看接口和刃口基本就清楚了。"
+    },
+    {
+      "id": "salon.talk.tools.default.success.1",
+      "zh": "握着很顺手，工作面也没有裂痕或暗伤，平时保养得挺细心的。"
+    },
+    {
+      "id": "salon.talk.tools.default.success.2",
+      "zh": "靠手艺吃饭的人，肯定得把自己的工具照顾好。"
+    },
+    {
+      "id": "salon.talk.tools.default.failure.1",
+      "zh": "身上没带工具也没关系，先坐着喝茶聊天吧。"
+    },
+    {
+      "id": "salon.talk.tools.gunsmith_peer.initiate.1",
+      "zh": "听说你在机械方面挺在行的。平时拆装打磨这么多，你手里的工具磨损严重吗？"
+    },
+    {
+      "id": "salon.talk.tools.gunsmith_peer.initiate.2",
+      "zh": "活干得好不好，一半看手艺，一半看工具。把你常用的拿出来看看？"
+    },
+    {
+      "id": "salon.talk.tools.gunsmith_peer.success.1",
+      "zh": "等离子喷口清理得很干净，剥线卡齿的开刃角度也很准。一看就是行家调教过的。"
+    },
+    {
+      "id": "salon.talk.tools.gunsmith_peer.success.2",
+      "zh": "还是懂机械的人眼光准，一眼就看出我平时调试的细节了。"
+    },
+    {
+      "id": "salon.talk.tools.gunsmith_peer.failure.1",
+      "zh": "没带工具在身边，也没法聊切削精度。先聊别的吧。"
+    },
+    {
+      "id": "salon.talk.tools.mechanic_peers.initiate.1",
+      "zh": "做维修和拆解，工具就是咱们的饭碗。最近领到的润滑油，你用着是不是有点发涩？"
+    },
+    {
+      "id": "salon.talk.tools.mechanic_peers.initiate.2",
+      "zh": "掺了回收废油能不涩吗。把你手头的工具拿出来，我看看刃口磨得怎么样了。"
+    },
+    {
+      "id": "salon.talk.tools.mechanic_peers.success.1",
+      "zh": "剥线槽卡位很准，淬火回火的火候也把握得正好。你平时没少用细油石养护吧？"
+    },
+    {
+      "id": "salon.talk.tools.mechanic_peers.success.2",
+      "zh": "零件差一点装上去就报废了。跟同行多交流，总能学到些保养的小窍门。"
+    },
+    {
+      "id": "salon.talk.tools.mechanic_peers.failure.1",
+      "zh": "身上没带工具，光靠嘴说也没法演示。换个话题吧。"
+    },
+    {
+      "id": "salon.topic.rations.name",
+      "zh": "合成伙食"
+    },
+    {
+      "id": "salon.topic.rations.hint",
+      "zh": "需要出示：合成食品。"
+    },
+    {
+      "id": "salon.talk.rations.default.initiate.1",
+      "zh": "不管住在哪个区，每天吃饭总是头等大事。大家觉得空间站的伙食怎么样？"
+    },
+    {
+      "id": "salon.talk.rations.default.initiate.2",
+      "zh": "工业配给嘛，也就是填饱肚子，能吃饱就行了。"
+    },
+    {
+      "id": "salon.talk.rations.default.success.1",
+      "zh": "密封很完好，保质期也印得很清楚。当应急口粮确实挺管用的。"
+    },
+    {
+      "id": "salon.talk.rations.default.success.2",
+      "zh": "平时充饥的东西，不求多好吃，图个踏实管饱。"
+    },
+    {
+      "id": "salon.talk.rations.default.failure.1",
+      "zh": "吃的东西先不聊了，咱们说说别的吧。"
+    },
+    {
+      "id": "salon.talk.rations.chef_critique.initiate.1",
+      "zh": "大厨平时在上层区公馆做高端料理，应该从没吃过我们下层区的流水线口粮吧？"
+    },
+    {
+      "id": "salon.talk.rations.chef_critique.initiate.2",
+      "zh": "工业合成蛋白泥吗？虽然上不了高档餐桌，但它的防腐工艺和热量配比我还是了解一点的。"
+    },
+    {
+      "id": "salon.talk.rations.chef_critique.success.1",
+      "zh": "钠含量严重超标，防腐剂的酸味主要是用来盖住劣质凝胶的口感的。不过对重体力劳动者来说，这确实是最便宜的能量来源。"
+    },
+    {
+      "id": "salon.talk.rations.chef_critique.success.2",
+      "zh": "嘿，大厨说得真专业，我们私下都管这叫‘泥炭’，只要能吃饱就是好东西。"
+    },
+    {
+      "id": "salon.talk.rations.chef_critique.failure.1",
+      "zh": "没有就算了，我平时也确实不太受得了那么高浓度的工业盐。换个话题吧。"
+    },
+    {
+      "id": "salon.talk.rations.lower_peers.initiate.1",
+      "zh": "下层区每天排长队领配给，那滋味咱们街坊邻居最清楚了。今天的口粮你领了吗？"
+    },
+    {
+      "id": "salon.talk.rations.lower_peers.initiate.2",
+      "zh": "早领到了。除了咸味就是一股怪味，拿出来比比，看谁分到的罐头更实在点。"
+    },
+    {
+      "id": "salon.talk.rations.lower_peers.success.1",
+      "zh": "嘿，这盒分量挺足的，也没渗出防腐水。回去加半碗开水煮开拌碎，好歹能顶一整天。"
+    },
+    {
+      "id": "salon.talk.rations.lower_peers.success.2",
+      "zh": "都是平时摸索出来的吃法。肚子里吃进点热乎的，明天去管道干重活才有力气。"
+    },
+    {
+      "id": "salon.talk.rations.lower_peers.failure.1",
+      "zh": "桌上啥也没有，光说也填不饱肚子。聊点别的吧。"
+    },
+    {
+      "id": "salon.topic.night_shift.name",
+      "zh": "值夜提神"
+    },
+    {
+      "id": "salon.topic.night_shift.hint",
+      "zh": "需要出示：咖啡因药片或咖啡豆。"
+    },
+    {
+      "id": "salon.talk.night_shift.default.initiate.1",
+      "zh": "空间站里一直亮着灯，时间久了昼夜都容易搞混。值班时间一长，精神确实容易累。"
+    },
+    {
+      "id": "salon.talk.night_shift.default.initiate.2",
+      "zh": "犯困还要硬撑着值班是常事，偶尔确实需要点提神的东西，比如咖啡豆或者咖啡因药片。"
+    },
+    {
+      "id": "salon.talk.night_shift.default.success.1",
+      "zh": "包装标号很正规，能解一时之困。不过这种东西还是别吃太多，好好休息才最重要。"
+    },
+    {
+      "id": "salon.talk.night_shift.default.success.2",
+      "zh": "没办法，工作需要嘛，只要当班的时候脑子清醒就行。"
+    },
+    {
+      "id": "salon.talk.night_shift.default.failure.1",
+      "zh": "没有提神的东西也没事，坐着缓一会儿精神也挺好的。"
+    },
+    {
+      "id": "salon.talk.night_shift.security_worker_empathy.initiate.1",
+      "zh": "巡警通宵巡逻，矿工连轴倒班。在这空间站里熬夜，其实谁也不比谁轻松。"
+    },
+    {
+      "id": "salon.talk.night_shift.security_worker_empathy.initiate.2",
+      "zh": "都是熬夜值班的人。一到后半夜，全靠一口咖啡硬撑着眼皮。"
+    },
+    {
+      "id": "salon.talk.night_shift.security_worker_empathy.success.1",
+      "zh": "配着白开水咽下去，喉咙里还有股苦药味。但至少撑到交接班之前，脑子能保持清醒了。"
+    },
+    {
+      "id": "salon.talk.night_shift.security_worker_empathy.success.2",
+      "zh": "熬过这轮夜班，回去戴上眼罩蒙头大睡一觉才痛快。"
+    },
+    {
+      "id": "salon.talk.night_shift.security_worker_empathy.failure.1",
+      "zh": "没东西提神，越聊越觉得困。先换个话题吧。"
+    },
+    {
+      "id": "salon.talk.night_shift.shift_peers.initiate.1",
+      "zh": "咱们都是常年上大夜班的。后半夜困得不行、眼前直冒金星的感觉，你肯定也经常有吧？"
+    },
+    {
+      "id": "salon.talk.night_shift.shift_peers.initiate.2",
+      "zh": "机器在耳边嗡嗡响，眼皮沉得像挂了铅。你身上带提神的东西了吗？咖啡豆、咖啡因药片，什么都行。"
+    },
+    {
+      "id": "salon.talk.night_shift.shift_peers.success.1",
+      "zh": "嚼碎了咽下去，苦得直皱眉，但人一下子精神多了。熬夜班全靠这点劲顶着。"
+    },
+    {
+      "id": "salon.talk.night_shift.shift_peers.success.2",
+      "zh": "等明早交接完轮休，一定要去澡堂好好冲个澡，舒舒服服睡一觉。"
+    },
+    {
+      "id": "salon.talk.night_shift.shift_peers.failure.1",
+      "zh": "没有提神药也没事，硬熬也早就习惯了。歇口气聊点别的吧。"
+    },
+    {
+      "id": "salon.topic.defense.name",
+      "zh": "民间防身"
+    },
+    {
+      "id": "salon.topic.defense.hint",
+      "zh": "需要出示：自制手枪或近战武器。"
+    },
+    {
+      "id": "salon.talk.defense.default.initiate.1",
+      "zh": "外面巷子里偶尔不太平，随身带件防身的东西，也是为了以防万一。"
+    },
+    {
+      "id": "salon.talk.defense.default.initiate.2",
+      "zh": "防身归防身，东西还是得合规才行，看看成色怎么样。"
+    },
+    {
+      "id": "salon.talk.defense.default.success.1",
+      "zh": "结构挺结实的，也没有违规改装的痕迹。日常防身的话，分寸把握得挺好。"
+    },
+    {
+      "id": "salon.talk.defense.default.success.2",
+      "zh": "主要就是为了保护家人、防备意外，平平安安用不上当然最好。"
+    },
+    {
+      "id": "salon.talk.defense.default.failure.1",
+      "zh": "大家坐着聊天本来也不用带这些，不拿出来也好。"
+    },
+    {
+      "id": "salon.talk.defense.security_inspection.initiate.1",
+      "zh": "长官别紧张，我们普通人自己做点防身工具，纯粹是为了防贼防盗，没别的想法。"
+    },
+    {
+      "id": "salon.talk.defense.security_inspection.initiate.2",
+      "zh": "用3D打印机自己打出来的武器吧。治安部对这些东西一般睁一只眼闭一只眼，拿出来我检查一下。"
+    },
+    {
+      "id": "salon.talk.defense.security_inspection.success.1",
+      "zh": "尺寸没超标。放在家里防身可以，但千万别带到上层区大街上晃悠。"
+    },
+    {
+      "id": "salon.talk.defense.security_inspection.success.2",
+      "zh": "谢谢长官理解。我们就指望它看家护院，绝对不会出去惹事。"
+    },
+    {
+      "id": "salon.talk.defense.security_inspection.failure.1",
+      "zh": "没在巡警面前把土制枪掏出来，算你有分寸。聊点别的吧。"
+    },
+    {
+      "id": "salon.talk.defense.lower_neighbors.initiate.1",
+      "zh": "咱们住下层区的，晚上回家经过暗巷，总容易碰到醉鬼和游民堵路。身上不带点防身的，心里真不踏实。"
+    },
+    {
+      "id": "salon.talk.defense.lower_neighbors.initiate.2",
+      "zh": "谁说不是呢。防身的东西不用多贵，关键时候能派上用场就行。你平时带的那件怎么样？"
+    },
+    {
+      "id": "salon.talk.defense.lower_neighbors.success.1",
+      "zh": "威力不算大，但好歹能防身。走夜路别在腰上，心里踏实多了。"
+    },
+    {
+      "id": "salon.talk.defense.lower_neighbors.success.2",
+      "zh": "多留个心眼总没错。咱们老老实实过日子的，也就图晚上能平平安安回家睡觉。"
+    },
+    {
+      "id": "salon.talk.defense.lower_neighbors.failure.1",
+      "zh": "没带也没关系，邻居坐一块喝茶，本来也不用掏这些东西。换个话题吧。"
+    },
+    {
+      "id": "salon.talk.wine.default.initiate.1",
+      "zh": "",
+      "en": ""
+    },
+    {
+      "id": "salon.talk.wine.branch_1.initiate.1",
+      "zh": "聚会嘛，少不了要喝点好酒。好酒讲究年份和储存，你平时喜欢哪种口味的？",
+      "en": ""
+    },
+    {
+      "id": "salon.talk.wine.branch_1.initiate.2",
+      "zh": "巧了，我以前就是酿酒的。把手艺传给店主以后我就退休了，店主，你这儿有没有拿得出手的得意之作？",
+      "en": ""
+    },
+    {
+      "id": "salon.talk.wine.branch_1.success.1",
+      "zh": "微氧化带来的果香很干净，单宁也很顺滑。离开母星这么远还能喝到这个品质，确实难得。",
+      "en": ""
+    },
+    {
+      "id": "salon.talk.wine.branch_1.success.2",
+      "zh": "懂行。店主酿的酒，确实有水平。",
+      "en": ""
+    },
+    {
+      "id": "salon.talk.wine.branch_1.failure.1",
+      "zh": "没准备也没关系，那就等下次吧，下次店主可别让我空手而归啊。",
+      "en": ""
+    },
+    {
+      "id": "salon.summary.title",
+      "zh": "沙龙结算",
+      "en": "Salon Results"
+    },
+    {
+      "id": "salon.summary.tier_poor",
+      "zh": "惨淡",
+      "en": "Poor"
+    },
+    {
+      "id": "salon.summary.tier_quiet",
+      "zh": "安静",
+      "en": "Quiet"
+    },
+    {
+      "id": "salon.summary.tier_lively",
+      "zh": "热闹",
+      "en": "Lively"
+    },
+    {
+      "id": "salon.summary.result",
+      "zh": "结果：{0}",
+      "en": "Result: {0}"
+    },
+    {
+      "id": "salon.summary.detail",
+      "zh": "总分 {0}（宾客 {1} 人），最终积分 {2}",
+      "en": "Raw score {0} ({1} guests), final score {2}"
+    },
+    {
+      "id": "salon.summary.perfume_bonus",
+      "zh": "香水评分加成：+{0}",
+      "en": "Perfume score bonus: +{0}"
+    },
+    {
+      "id": "salon.summary.parts",
+      "zh": "饮食偏好 {0}　话题 {1}　补偿 {2}",
+      "en": "Preferences {0}  Topics {1}  Compensation {2}"
+    },
+    {
+      "id": "salon.summary.early",
+      "zh": "中途离场，按当前积分结算。",
+      "en": "Left early; settled at the current score."
+    },
+    {
+      "id": "salon.summary.guests",
+      "zh": "宾客：{0}",
+      "en": "Guests: {0}"
+    },
+    {
+      "id": "salon.summary.points",
+      "zh": "每位宾客获得 {0} 点特质点（共 {1} 点）",
+      "en": "Each guest gains {0} trait point(s) ({1} total)"
+    },
+    {
+      "id": "salon.summary.favor",
+      "zh": "每位宾客好感度 +{0}",
+      "en": "Each guest gains {0} favor"
+    },
+    {
+      "id": "salon.summary.tokens",
+      "zh": "获得特质重掷机会 {0}，特质选择机会 {1}",
+      "en": "Gained {0} trait reroll(s) and {1} trait choice(s)"
+    },
+    {
+      "id": "salon.summary.gifts",
+      "zh": "礼物：{0}",
+      "en": "Gifts: {0}"
+    },
+    {
+      "id": "salon.summary.no_gifts",
+      "zh": "没有宾客带来礼物。",
+      "en": "No guests brought gifts."
+    },
+    {
+      "id": "salon.summary.gift_pair",
+      "zh": "{0}：{1}",
+      "en": "{0}: {1}"
+    },
+    {
+      "id": "salon.summary.no_topics",
+      "zh": "没有可用的谈话话题。",
+      "en": "No conversation topics were available."
+    },
+    {
+      "id": "salon.summary.close",
+      "zh": "关闭",
+      "en": "Close"
+    },
+    {
+      "id": "salon.archive.ready",
+      "zh": "可举办",
+      "en": "available"
+    },
+    {
+      "id": "salon.archive.cooldown",
+      "zh": "下次第{0}天",
+      "en": "next day {0}"
+    },
+    {
+      "id": "ui.archive.salon",
+      "zh": "仓库沙龙：{0}　特质重掷机会 {1}　特质选择机会 {2}",
+      "en": "Salon: {0}  Trait rerolls {1}  Trait choices {2}"
+    },
+    {
+      "id": "ui.dossier.salon_points",
+      "zh": "可用特质点：{0}（在特质详情中使用）",
+      "en": "Trait points: {0} (use from a trait's detail)"
+    },
+    {
+      "id": "salon.trait.available",
+      "zh": "特质重掷机会：{0}　特质选择机会：{1}",
+      "en": "Trait reroll opportunities: {0}  Trait choice opportunities: {1}"
+    },
+    {
+      "id": "salon.trait.points",
+      "zh": "可用特质点：{0}",
+      "en": "Trait points: {0}"
+    },
+    {
+      "id": "salon.trait.spend_point",
+      "zh": "使用1特质点（+1经验）",
+      "en": "Spend 1 trait point (+1 EXP)"
+    },
+    {
+      "id": "salon.trait.reroll",
+      "zh": "重掷此特质（消耗1次机会）",
+      "en": "Reroll this trait (1 opportunity)"
+    },
+    {
+      "id": "salon.trait.choose",
+      "zh": "自选此特质（消耗1次机会）",
+      "en": "Choose this trait (1 opportunity)"
+    },
+    {
+      "id": "salon.trait.no_candidates",
+      "zh": "排除已有特质后，没有可抽取的候选。",
+      "en": "No candidates remain after excluding current traits."
+    },
+    {
+      "id": "salon.trait.no_points",
+      "zh": "没有可用的特质点。",
+      "en": "No trait points are available."
+    },
+    {
+      "id": "salon.trait.no_tokens",
+      "zh": "没有可用的机会。",
+      "en": "No opportunities are available."
+    },
+    {
+      "id": "salon.trait.max_level",
+      "zh": "该特质已满级。",
+      "en": "This trait is already at maximum level."
+    },
+    {
+      "id": "salon.trait.choose_title",
+      "zh": "自选特质",
+      "en": "Choose Trait"
+    },
+    {
+      "id": "salon.trait.choose_hint",
+      "zh": "将替换 {0} 的该槽特质，保留等级和已有经验。",
+      "en": "This will replace {0} in this slot, keeping level and EXP."
+    },
+    {
+      "id": "salon.trait.choose_current",
+      "zh": "当前：{0} {1}　经验 {2}/{3}",
+      "en": "Current: {0} {1}  EXP {2}/{3}"
+    },
+    {
+      "id": "salon.trait.confirm_point",
+      "zh": "消耗1点特质点，为 {0} 增加1点经验？",
+      "en": "Spend 1 trait point to add 1 EXP to {0}?"
+    },
+    {
+      "id": "salon.trait.confirm_reroll",
+      "zh": "消耗1次特质重掷机会，重掷 {0}？",
+      "en": "Spend 1 trait reroll opportunity to reroll {0}?"
+    },
+    {
+      "id": "salon.trait.confirm_choose",
+      "zh": "消耗1次特质选择机会，将 {0} 替换为 {1}？",
+      "en": "Spend 1 trait choice opportunity to replace {0} with {1}?"
+    },
+    {
+      "id": "salon.trait.rerolled",
+      "zh": "已将 {0} 重掷为 {1}（保留等级与经验）。",
+      "en": "Rerolled {0} to {1} (level and EXP preserved)."
+    },
+    {
+      "id": "salon.trait.chosen",
+      "zh": "已将 {0} 更换为 {1}（保留等级与经验）。",
+      "en": "Changed {0} to {1} (level and EXP preserved)."
+    },
+    {
+      "id": "salon.trait.point_added",
+      "zh": "{0} 获得1点经验。",
+      "en": "{0} gained 1 EXP."
+    },
+    {
+      "id": "salon.lock.commission",
+      "zh": "沙龙已开始，本次会客不再接受委托面谈或转交。",
+      "en": "The salon has begun; no commission meetings or handovers during this visit."
+    }
+  ]
+}

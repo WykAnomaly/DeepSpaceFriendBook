@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,11 +6,11 @@ namespace DeepSpaceFriendBook;
 
 internal static class Registry
 {
-	private const string MainDir = "saves";
-
-	private const string DataKey = "profiles_v1";
-
 	private static readonly Dictionary<string, Profile> Map = new Dictionary<string, Profile>();
+
+	private static int _batchDepth;
+
+	private static bool _batchDirty;
 
 	internal static int Count => Map.Count;
 
@@ -76,18 +76,6 @@ internal static class Registry
 		return profile;
 	}
 
-	internal static string Slot()
-	{
-		try
-		{
-			return "slot" + (PlayerStore.Instance?.saveSlotId ?? 0);
-		}
-		catch
-		{
-			return "slot0";
-		}
-	}
-
 	internal static int Day()
 	{
 		try
@@ -136,13 +124,6 @@ internal static class Registry
 	{
 		Map.Clear();
 		SaveMain();
-		try
-		{
-			ModHelper.DeleteModDataFile("deep_space_friend_book", "saves/" + Slot() + "/regulars.json");
-		}
-		catch
-		{
-		}
 	}
 
 	internal static void EnsureLoaded()
@@ -165,23 +146,46 @@ internal static class Registry
 		}
 	}
 
+	internal static void BeginBatch()
+	{
+		_batchDepth++;
+	}
+
+	internal static void EndBatch()
+	{
+		if (_batchDepth <= 0)
+		{
+			return;
+		}
+		_batchDepth--;
+		if (_batchDepth == 0 && _batchDirty)
+		{
+			_batchDirty = false;
+			SaveMainNow();
+		}
+	}
+
 	internal static void SaveMain()
+	{
+		if (_batchDepth > 0)
+		{
+			_batchDirty = true;
+			return;
+		}
+		SaveMainNow();
+	}
+
+	private static void SaveMainNow()
 	{
 		string text = SerializeAll();
 		try
 		{
+			// 只更新当前游戏存档里的 ModData；落盘由原版存档流程负责。
 			ModHelper.SetModData("deep_space_friend_book", "profiles_v1", text);
 		}
 		catch (Exception ex)
 		{
-			Log.Error("写入存档数据失败", ex);
-		}
-		try
-		{
-			ModHelper.WriteModDataFileText("deep_space_friend_book", "saves/" + Slot() + "/regulars.json", text);
-		}
-		catch
-		{
+			Log.Error("更新存档数据失败", ex);
 		}
 	}
 
@@ -217,46 +221,18 @@ internal static class Registry
 			catch
 			{
 			}
-			string json2 = null;
-			try
-			{
-				string text = "saves/" + Slot() + "/regulars.json";
-				if (ModHelper.ModDataFileExists("deep_space_friend_book", text))
-				{
-					json2 = ModHelper.ReadModDataFileText("deep_space_friend_book", text);
-				}
-			}
-			catch
-			{
-			}
 			Dictionary<string, Profile> dictionary = ParseProfiles(json);
-			Dictionary<string, Profile> dictionary2 = ParseProfiles(json2);
 			if (dictionary.Count > 0)
 			{
 				Apply(dictionary);
-				string text2 = ((dictionary2.Count > 0) ? ("；磁盘备份 " + dictionary2.Count + " 份（旧进度，未采用）") : "");
-				Log.Msg("读入档案 " + dictionary.Count + " 份（存档数据" + text2 + "）");
+				Log.Msg("读入档案 " + dictionary.Count + " 份");
 				return;
-			}
-			if (dictionary2.Count > 0)
-			{
-				Apply(dictionary2);
-				Log.Msg("存档数据为空但磁盘备份有 " + dictionary2.Count + " 份档案（上一局残值污染），已采用磁盘数据并回写存档");
-				try
-				{
-					ModHelper.SetModData("deep_space_friend_book", "profiles_v1", SerializeAll());
-					return;
-				}
-				catch
-				{
-					return;
-				}
 			}
 			Log.Msg("无档案数据（新档）");
 		}
 		catch (Exception ex)
 		{
-			Log.Error("读主档案文件失败", ex);
+			Log.Error("读取主档案数据失败", ex);
 		}
 	}
 

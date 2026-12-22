@@ -17,6 +17,11 @@
       "en": "Names"
     },
     {
+      "id": "settings.section.commission",
+      "zh": "委托",
+      "en": "Commissions"
+    },
+    {
       "id": "settings.section.advanced",
       "zh": "高级",
       "en": "Advanced"
@@ -198,8 +203,38 @@
     },
     {
       "id": "settings.test_mode.desc",
-      "zh": "在档案簿显示快速测试页和测试按钮；默认关闭。",
-      "en": "Show the quick-test page and buttons in the archive; off by default."
+      "zh": "在档案簿显示快速测试页和测试按钮，并在会客室显示“测试全部对话”按钮；默认关闭。",
+      "en": "Show quick-test pages and buttons in the archive and the Test all dialogues button in the reception room; off by default."
+    },
+    {
+      "id": "settings.commission_detail.label",
+      "zh": "委托单简介展示",
+      "en": "Commission slip summary style"
+    },
+    {
+      "id": "settings.commission_detail.desc",
+      "zh": "精简模式显示委托介绍和目标人脉好感度要求；详细模式显示目标人脉全部条件。",
+      "en": "Concise shows the request description and required contact favor; Detailed shows all required contact conditions."
+    },
+    {
+      "id": "settings.commission_detail.concise",
+      "zh": "精简",
+      "en": "Concise"
+    },
+    {
+      "id": "settings.commission_detail.detailed",
+      "zh": "详细",
+      "en": "Detailed"
+    },
+    {
+      "id": "settings.offstore_bubble_anchor.label",
+      "zh": "店外气泡跟随立绘",
+      "en": "Anchor off-store bubbles to portraits"
+    },
+    {
+      "id": "settings.offstore_bubble_anchor.desc",
+      "zh": "让会客室/串门的独立面谈气泡，以及仍在原版对话框里的店外气泡，对齐到说话人立绘不透明区域从下数 1/3 的高度；关闭后使用固定位置。与气泡位置 MOD 冲突时可关闭。",
+      "en": "Align the independent meet bubbles and other off-store dialogue bubbles with the lower third of the current speaker's opaque portrait area; when off, use fixed positions. Disable if another bubble-position mod conflicts."
     },
     {
       "id": "settings.card_use_cost.label",
@@ -213,8 +248,8 @@
     },
     {
       "id": "settings.rules.desc",
-      "zh": "允许这位原版顾客成为熟客。修改立即写入 CustomerRules.json。",
-      "en": "Allow this vanilla customer to become a regular. Changes are written to CustomerRules.json immediately."
+      "zh": "允许这位原版顾客转化为熟客；关闭后写入 CustomerRules.json 的禁用名单。",
+      "en": "Allow this vanilla customer to become a regular; turning it off adds the ID to the disabled list in CustomerRules.json."
     },
     {
       "id": "settings.culture.desc",
@@ -250,6 +285,16 @@
       "id": "settings.favor_per_trade.desc",
       "zh": "每次到店后第一笔成交增加的好感度；0 表示不增加。",
       "en": "Favor gained from the first completed trade of each visit. 0 disables it."
+    },
+    {
+      "id": "settings.grace_conversion_rate.label",
+      "zh": "恩惠转化比例",
+      "en": "Grace conversion rate"
+    },
+    {
+      "id": "settings.grace_conversion_rate.desc",
+      "zh": "打折、抹零、免费赠与等让顾客省下的信用点转化为恩惠的比例（0–1）；默认 0.8，向下取整。收购加价与委托直接给予的恩惠不受影响。",
+      "en": "Fraction of credits saved by discounts, rounding, free gifts, etc. that becomes grace (0–1). Default 0.8; results are truncated. Grace from buy markups and commissions is unaffected."
     }
   ]
 }

@@ -168,18 +168,18 @@ internal static class Arrival
 		return Sprites.For(faction, RNG.GetRandomInt(0, 1) == 1);
 	}
 
-	internal static bool IsWhitelistedPrototype(StoreClient c)
+	internal static bool IsConvertiblePrototype(StoreClient c)
 	{
 		if (c == null || string.IsNullOrEmpty(c.identifier))
 		{
 			return false;
 		}
 		RegularRules.EnsureReady();
-		return PrototypeCatalog.IsRegularPrototype(c.identifier) && RegularRules.IsAllowed(c.identifier);
+		return RegularRules.IsAllowed(c.identifier);
 	}
 
 	/// <summary>
-	/// 名片等“玩家主动”入口用：安全条件 + 白名单，但不要求处于普通生成窗口。
+	/// 名片等“玩家主动”入口用：安全条件 + 可转化规则，但不要求处于普通生成窗口。
 	/// </summary>
 	internal static bool CanBecomeRegular(StoreClient c)
 	{
@@ -458,6 +458,7 @@ internal static class Arrival
 			profile.spriteName = text;
 			profile.trades = 0;
 			profile.visits = 0;
+			TradeTraits.ApplyInitialFavor(profile);
 			CaptureBehavior(profile, c);
 			Registry.Put(profile);
 			Adopt(c, profile);
@@ -488,6 +489,7 @@ internal static class Arrival
 			if (existing != null)
 			{
 				existing.favor = 10;
+				TradeTraits.ApplyInitialFavor(existing);
 				existing.visits = 1;
 				existing.trades = 1;
 				existing.metDay = Registry.Day();
@@ -522,6 +524,7 @@ internal static class Arrival
 			profile.spriteName = text;
 			CaptureBehavior(profile, c);
 			profile.favor = 10;
+			TradeTraits.ApplyInitialFavor(profile);
 			profile.visits = 1;
 			profile.trades = 1;
 			try
@@ -638,6 +641,11 @@ internal static class Arrival
 			int added = 0;
 			int phoneCount = 0;
 			bool dirty = false;
+			if (CommissionSystem.TryQueuePrincipal(manager, day))
+			{
+				added++;
+				dirty = true;
+			}
 			HashSet<string> queuedNames = SnapshotQueuedNames(manager);
 			foreach (Profile profile in new List<Profile>(Registry.All))
 			{
@@ -881,7 +889,7 @@ internal static class Arrival
 		int total = 0;
 		foreach (Profile p in pool)
 		{
-			total += Const.VisitWeightBase + p.favor;
+			total += Favor.Weight(p);
 		}
 		if (total <= 0)
 		{
@@ -890,7 +898,7 @@ internal static class Arrival
 		int roll = RNG.GetRandomInt(0, total - 1);
 		foreach (Profile p in pool)
 		{
-			roll -= Const.VisitWeightBase + p.favor;
+			roll -= Favor.Weight(p);
 			if (roll < 0)
 			{
 				return p;
@@ -1006,7 +1014,7 @@ internal static class Arrival
 			if (faction == "FACTION_LOWER_LEVEL")
 			{
 				StoreClient storeClient2 = StoreClientList.CreateScavGeneral();
-				if (IsWhitelistedPrototype(storeClient2))
+				if (IsConvertiblePrototype(storeClient2))
 				{
 					return storeClient2;
 				}
@@ -1051,7 +1059,7 @@ internal static class Arrival
 				StoreClient storeClient = entry.create();
 				if (storeClient != null)
 				{
-					if (IsWhitelistedPrototype(storeClient))
+					if (IsConvertiblePrototype(storeClient))
 					{
 						into.Add(storeClient);
 						weights.Add(num);
@@ -1623,13 +1631,13 @@ internal static class Arrival
 		{
 			return prototypes[RNG.GetRandomInt(0, prototypes.Length - 1)];
 		}
-		if (!string.IsNullOrEmpty(p.jobId))
-		{
-			return "";
-		}
 		if (!string.IsNullOrEmpty(p.jobPrototypeId))
 		{
 			return p.jobPrototypeId;
+		}
+		if (!string.IsNullOrEmpty(p.jobId))
+		{
+			return "";
 		}
 		return p.prototypeId ?? "";
 	}
@@ -1678,6 +1686,34 @@ internal static class Arrival
 	}
 
 	/// <summary>用原版原型（StoreClientListDict 的 id）造一位“换了名字/立绘的熟客”，行为与对话全走原版。</summary>
+	/// <summary>委托发起人优先到店：用主业原型构造，但主线对话改成委托发起对话。</summary>
+	internal static bool QueueCommissionVisit(StoreClientManager manager, Profile p)
+	{
+		try
+		{
+			if (manager == null || p == null)
+			{
+				return false;
+			}
+			StoreClient client = BuildPrimaryVisit(p);
+			if (client == null)
+			{
+				return false;
+			}
+			client.clientIntent = StoreClient.ClientIntent.DIALOGUE;
+			client.mainDialogue = CommissionSystem.BuildInitiateDialogue(p);
+			client.isMainDialogueStarted = false;
+			client.identifier = "dsfb_commission_" + p.id;
+			client.dismissable = true;
+			return QueueFront(manager, client);
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("构建委托发起人到店失败：" + ex.Message);
+			return false;
+		}
+	}
+
 	internal static StoreClient BuildTemplateVisit(Profile p, string templateId, string reason)
 	{
 		try
@@ -1770,13 +1806,13 @@ internal static class Arrival
 				{
 					continue;
 				}
-				int index = RNG.GetRandomInt(0, manager.clientStack.Count);
+				int minIndex = (CommissionSystem.HasActive && manager.clientStack.Count > 0) ? 1 : 0;
+				int index = manager.clientStack.Count <= minIndex ? manager.clientStack.Count : RNG.GetRandomInt(minIndex, manager.clientStack.Count);
 				manager.clientStack.Insert(index, client);
 				Favor.OnVisit(profile2);
 				added++;
 				profile2.lastVisitDay = day;
 				MarkScheduled(profile2.id);
-				Registry.SaveMain();
 				Log.Msg("日用品补购：" + profile2.displayName + "（" + templateId + "）");
 			}
 		}
@@ -1819,6 +1855,7 @@ internal static class Arrival
 		{
 			c.clientFaction = p.faction;
 		}
+		CommissionSystem.AttachCounterHandler(c, p);
 	}
 
 	internal static void AdoptReplacement(StoreClient c, Profile p)
@@ -1834,6 +1871,7 @@ internal static class Arrival
 		ApplySprite(c, p);
 		Retitle(c, p.displayName);
 		ApplyProfile(c, p);
+		CommissionSystem.AttachCounterHandler(c, p);
 	}
 
 	private static void AlignBehaviorWithPrototype(StoreClient c, Profile p)

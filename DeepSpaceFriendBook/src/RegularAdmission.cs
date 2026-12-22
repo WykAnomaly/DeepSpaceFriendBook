@@ -28,14 +28,14 @@ internal static class RegularAdmission
 				reason = "特殊客户";
 				return false;
 			}
-			if (!PrototypeCatalog.IsRegularPrototype(prototype))
+			if (PrototypeJobMap.JobsFor(prototype).Count == 0)
 			{
-				reason = "不在熟客原型总表";
+				reason = "不在 PrototypeJobs 转化表";
 				return false;
 			}
 			if (!RegularRules.IsAllowed(prototype))
 			{
-				reason = "被顾客规则禁用";
+				reason = "被 CustomerRules 禁用";
 				return false;
 			}
 			return true;

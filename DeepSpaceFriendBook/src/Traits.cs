@@ -202,8 +202,13 @@ internal static class Traits
 		if (flag)
 		{
 			EnsureDistinct(p);
+			NightTraits.Sync(p);
 			Registry.SaveMain();
 			Log.Msg("词条分配：" + p.displayName + " → 经历「" + NameOf(p.experienceId) + "」/ 副业「" + NameOf(p.sideJobId) + "」");
+		}
+		else
+		{
+			NightTraits.Sync(p);
 		}
 		return flag;
 	}
@@ -242,12 +247,20 @@ internal static class Traits
 
 	internal static void AssignMissing()
 	{
-		foreach (Profile item in Registry.All)
+		Registry.BeginBatch();
+		try
 		{
-			if (item != null && item.trades > 0)
+			foreach (Profile item in Registry.All)
 			{
-				Assign(item);
+				if (item != null && item.trades > 0)
+				{
+					Assign(item);
+				}
 			}
+		}
+		finally
+		{
+			Registry.EndBatch();
 		}
 	}
 
@@ -273,6 +286,7 @@ internal static class Traits
 		catch
 		{
 		}
+		NightTraits.Sync(p);
 		if (flag != p.expRevealed || flag2 != p.sideRevealed || flag3 != p.friend)
 		{
 			Registry.SaveMain();
@@ -294,9 +308,17 @@ internal static class Traits
 
 	internal static void RefreshAll()
 	{
-		foreach (Profile item in Registry.All)
+		Registry.BeginBatch();
+		try
 		{
-			Refresh(item);
+			foreach (Profile item in Registry.All)
+			{
+				Refresh(item);
+			}
+		}
+		finally
+		{
+			Registry.EndBatch();
 		}
 	}
 

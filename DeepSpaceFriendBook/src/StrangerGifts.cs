@@ -70,7 +70,7 @@ internal static class StrangerGifts
 				Profile profile = Arrival.NewPotential(client);
 				if (profile != null)
 				{
-					profile.gracePoints += value;
+					profile.gracePoints += Gifts.GraceFromSavedCredits(value);
 					Favor.OnFreeConversion(profile, "陌生客免费转化 ");
 					Registry.SaveMain();
 					Log.Msg("陌生客转化：" + profile.displayName + "（免费赠与 " + value + "）");

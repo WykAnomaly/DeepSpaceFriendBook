@@ -173,8 +173,8 @@
     },
     {
       "id": "ui.b966d40cb75d",
-      "zh": "导出物品表 ItemIds.csv",
-      "en": "Export ItemIds.csv"
+      "zh": "导出物品表与标签",
+      "en": "Export items and tags"
     },
     {
       "id": "ui.14b919123fc9",
@@ -220,6 +220,16 @@
       "id": "ui.8af5f84d2013",
       "zh": "快 速 测 试",
       "en": "QUICK TEST"
+    },
+    {
+      "id": "ui.test.page2_title",
+      "zh": "更 多 测 试",
+      "en": "MORE TESTS"
+    },
+    {
+      "id": "ui.test.page2_hint",
+      "zh": "档案簿、物品表、邀请、委托与特质测试。",
+      "en": "Archive, item table, invitations, commissions and traits."
     },
     {
       "id": "ui.519e4b07f7a8",
@@ -538,8 +548,8 @@
     },
     {
       "id": "ui.385cb007cc64",
-      "zh": "物品表已导出：{0} 条 → {1}",
-      "en": "Item table exported: {0} entries → {1}"
+      "zh": "物品表与标签已导出：{0} 条 → {1}",
+      "en": "Item tables exported: {0} entries → {1}"
     },
     {
       "id": "ui.a464716fd58f",
@@ -745,6 +755,321 @@
       "id": "ui.test_invite",
       "zh": "做客",
       "en": "Visit"
+    },
+    {
+      "id": "ui.dossier.button",
+      "zh": "档案",
+      "en": "File"
+    },
+    {
+      "id": "ui.dossier.title",
+      "zh": "顾客档案",
+      "en": "Customer File"
+    },
+    {
+      "id": "ui.dossier.subtitle",
+      "zh": "深空友人帐 · 顾客档案",
+      "en": "Deep Space Friend Book · Customer File"
+    },
+    {
+      "id": "ui.dossier.name",
+      "zh": "姓名",
+      "en": "Name"
+    },
+    {
+      "id": "ui.dossier.faction",
+      "zh": "阵营",
+      "en": "Faction"
+    },
+    {
+      "id": "ui.dossier.job",
+      "zh": "职业",
+      "en": "Occupation"
+    },
+    {
+      "id": "ui.dossier.side",
+      "zh": "副业",
+      "en": "Side job"
+    },
+    {
+      "id": "ui.dossier.experience",
+      "zh": "经历",
+      "en": "Experience"
+    },
+    {
+      "id": "ui.dossier.met",
+      "zh": "相识日期",
+      "en": "Met"
+    },
+    {
+      "id": "ui.dossier.day",
+      "zh": "第 {0} 天",
+      "en": "Day {0}"
+    },
+    {
+      "id": "ui.dossier.visits",
+      "zh": "到店次数",
+      "en": "Visits"
+    },
+    {
+      "id": "ui.dossier.trades",
+      "zh": "成交次数",
+      "en": "Trades"
+    },
+    {
+      "id": "ui.dossier.favor",
+      "zh": "好感",
+      "en": "Favor"
+    },
+    {
+      "id": "ui.dossier.grace",
+      "zh": "恩惠",
+      "en": "Grace"
+    },
+    {
+      "id": "ui.dossier.friend",
+      "zh": "朋友",
+      "en": "Friend"
+    },
+    {
+      "id": "ui.dossier.phone",
+      "zh": "电话号码",
+      "en": "Phone"
+    },
+    {
+      "id": "ui.dossier.song",
+      "zh": "喜欢的歌",
+      "en": "Favorite song"
+    },
+    {
+      "id": "ui.dossier.call",
+      "zh": "拨打电话",
+      "en": "Call"
+    },
+    {
+      "id": "ui.dossier.unknown",
+      "zh": "？？？",
+      "en": "???"
+    },
+    {
+      "id": "ui.dossier.yes",
+      "zh": "是",
+      "en": "Yes"
+    },
+    {
+      "id": "ui.dossier.no_portrait",
+      "zh": "（暂无立绘）",
+      "en": "(No portrait)"
+    },
+    {
+      "id": "ui.dossier.field",
+      "zh": "{0}：{1}",
+      "en": "{0}: {1}"
+    },
+    {
+      "id": "ui.dossier.id",
+      "zh": "档案编号",
+      "en": "File ID"
+    },
+    {
+      "id": "ui.dossier.gender",
+      "zh": "性别",
+      "en": "Gender"
+    },
+    {
+      "id": "ui.dossier.male",
+      "zh": "男",
+      "en": "Male"
+    },
+    {
+      "id": "ui.dossier.female",
+      "zh": "女",
+      "en": "Female"
+    },
+    {
+      "id": "ui.dossier.next",
+      "zh": "下一页",
+      "en": "Next"
+    },
+    {
+      "id": "ui.dossier.prev",
+      "zh": "上一页",
+      "en": "Back"
+    },
+    {
+      "id": "ui.dossier.issuer_cn",
+      "zh": "签发机关：共和国治安部户籍管理局",
+      "en": "签发机关：共和国治安部户籍管理局"
+    },
+    {
+      "id": "ui.dossier.issuer_en",
+      "zh": "Issuing authority: Republic Security Bureau, Household Registration Administration",
+      "en": "Issuing authority: Republic Security Bureau, Household Registration Administration"
+    },
+    {
+      "id": "ui.dossier.district.upper.cn",
+      "zh": "上层区",
+      "en": "上层区"
+    },
+    {
+      "id": "ui.dossier.district.lower.cn",
+      "zh": "下层区",
+      "en": "下层区"
+    },
+    {
+      "id": "ui.dossier.district.upper.en",
+      "zh": "Upper District",
+      "en": "Upper District"
+    },
+    {
+      "id": "ui.dossier.district.lower.en",
+      "zh": "Lower District",
+      "en": "Lower District"
+    },
+    {
+      "id": "ui.dossier.call_short",
+      "zh": "CALL",
+      "en": "CALL"
+    },
+    {
+      "id": "ui.dossier.id_card_title",
+      "zh": "共和国居民身份证",
+      "en": "Republic Resident ID Card"
+    },
+    {
+      "id": "ui.night_summary.title",
+      "zh": "外出总结",
+      "en": "Night Outing Summary"
+    },
+    {
+      "id": "ui.night_summary.location",
+      "zh": "地点：{0}",
+      "en": "Location: {0}"
+    },
+    {
+      "id": "ui.night_summary.row",
+      "zh": "{0} · {1}：经验 +{2}",
+      "en": "{0} · {1}: +{2} XP"
+    },
+    {
+      "id": "ui.night_summary.levelup",
+      "zh": "升级 Lv{0} → Lv{1}",
+      "en": "Level up Lv{0} → Lv{1}"
+    },
+    {
+      "id": "ui.night_summary.favor_row",
+      "zh": "{0}：好感 +{1}",
+      "en": "{0}: Favor +{1}"
+    },
+    {
+      "id": "ui.archive.index_title",
+      "zh": "档案目录",
+      "en": "Archive Index"
+    },
+    {
+      "id": "ui.archive.directory",
+      "zh": "目录",
+      "en": "Index"
+    },
+    {
+      "id": "ui.archive.jump_title",
+      "zh": "快速跳转",
+      "en": "Quick Jump"
+    },
+    {
+      "id": "ui.archive.reservation_title",
+      "zh": "当晚预约名单",
+      "en": "Tonight's Reservations"
+    },
+    {
+      "id": "ui.archive.reservation_empty",
+      "zh": "今晚暂无预约。",
+      "en": "No reservations for tonight."
+    },
+    {
+      "id": "ui.archive.reservation_row",
+      "zh": "{0}. {1} → {2}",
+      "en": "{0}. {1} → {2}"
+    },
+    {
+      "id": "ui.archive.directory.roster",
+      "zh": "熟客名单",
+      "en": "Regulars"
+    },
+    {
+      "id": "ui.archive.directory.orders",
+      "zh": "货物单",
+      "en": "Goods Orders"
+    },
+    {
+      "id": "ui.archive.directory.test",
+      "zh": "快速测试",
+      "en": "Quick Test"
+    },
+    {
+      "id": "ui.archive.directory.page",
+      "zh": "{0}（第{1}页）",
+      "en": "{0} (p. {1})"
+    },
+    {
+      "id": "ui.archive.sort.title",
+      "zh": "熟客排序",
+      "en": "Regular Sorting"
+    },
+    {
+      "id": "ui.archive.sort.met",
+      "zh": "认识时间",
+      "en": "Met Time"
+    },
+    {
+      "id": "ui.archive.sort.favor",
+      "zh": "好感度",
+      "en": "Favor"
+    },
+    {
+      "id": "ui.archive.sort.job",
+      "zh": "职业（列表序）",
+      "en": "Job (list order)"
+    },
+    {
+      "id": "ui.archive.sort.asc",
+      "zh": "正序",
+      "en": "Ascending"
+    },
+    {
+      "id": "ui.archive.sort.desc",
+      "zh": "倒序",
+      "en": "Descending"
+    },
+    {
+      "id": "ui.archive.trade.favor",
+      "zh": "交易特质加成：初见+{0}　到店+{1}　成交+{2}　罪证-{3}%",
+      "en": "Trade bonuses: Initial +{0}  Visit +{1}  Deal +{2}  Crime -{3}%"
+    },
+    {
+      "id": "ui.archive.trade.budget",
+      "zh": "到店预算：下层+{0}%　上层+{1}%　黑市+{2}%　治安+{3}%　反抗+{4}%",
+      "en": "Arrival budget: Low +{0}%  Up +{1}%  BM +{2}%  Sec +{3}%  Rev +{4}%"
+    },
+    {
+      "id": "ui.archive.trade.none",
+      "zh": "当前没有交易特质加成。",
+      "en": "No trade trait bonuses."
+    },
+    {
+      "id": "ui.hide_ui.hint",
+      "zh": "按{0}显示/隐藏UI",
+      "en": "Press {0} to show/hide UI"
+    },
+    {
+      "id": "ui.hide_ui.keybind_label",
+      "zh": "显示/隐藏文字UI",
+      "en": "Show/hide text UI"
+    },
+    {
+      "id": "ui.hide_ui.keybind_desc",
+      "zh": "按此键显示或隐藏外出时的特质列表和会客室/外出地点面板（含返回按钮）；其他窗口不受影响，客人/主人的对话气泡、物品栏和档案簿也不会隐藏。",
+      "en": "Show or hide the outing trait list and the reception-room/afterhour location panel (including the return button). Other windows, including guest and host speech bubbles, item windows, and the archive book, are unaffected."
     }
   ]
 }

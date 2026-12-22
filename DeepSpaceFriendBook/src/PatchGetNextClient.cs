@@ -32,4 +32,29 @@ internal static class PatchGetNextClient
 			Log.Warn("替换刷新触发失败：" + ex.Message);
 		}
 	}
+
+	internal static void Postfix()
+	{
+		try
+		{
+			PlayerStore store = PlayerStore.Instance;
+			StoreClientInstance instance = store?.currentClientInstance;
+			if (instance == null)
+			{
+				return;
+			}
+			StoreClient client = instance.GetClientBlueprint();
+			if (client == null)
+			{
+				return;
+			}
+			// profile 仅用于客户端未带阵营时的兜底；所有到店客人都应用交易特质预算加成。
+			Profile profile = ActiveVisits.Get(client) ?? Arrival.ProfileFromClient(client);
+			TradeTraits.ApplyArrivalBudget(client, profile);
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("到店预算特质加成挂接失败：" + ex.Message);
+		}
+	}
 }

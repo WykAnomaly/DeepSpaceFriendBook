@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "arms",
+      "nameKey": "salon.topic.arms.name",
+      "hintKey": "salon.topic.arms.hint",
+      "initiator": {
+        "factions": [
+          "FACTION_REVOLUTION",
+          "FACTION_SECURITY"
+        ],
+        "jobs": [
+          "retired_gunsmith",
+          "artisan_gunsmith"
+        ]
+      },
+      "items": [
+        {
+          "tagsAny": [
+            "FIREARM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farming",
+      "nameKey": "salon.topic.farming.name",
+      "hintKey": "salon.topic.farming.hint",
+      "initiator": {
+        "jobs": [
+          "artisan_farmer",
+          "retired_farmer"
+        ]
+      },
+      "items": [
+        {
+          "itemIds": [
+            "hydroponic"
+          ]
+        },
+        {
+          "itemIds": [
+            "kotton_fiber"
+          ],
+          "sprite": "kotton_plant_l"
+        },
+        {
+          "itemIds": [
+            "dream_cap"
+          ],
+          "sprite": "dream_cap_l"
+        }
+      ]
+    },
+    {
+      "id": "wine",
+      "nameKey": "salon.topic.wine.name",
+      "hintKey": "salon.topic.wine.hint",
+      "initiator": {
+        "factions": [
+          "FACTION_UPPER_LEVEL"
+        ],
+        "jobs": [
+          "retired_winemaker"
+        ]
+      },
+      "items": [
+        {
+          "tagsAll": [
+            "LUXURY_ITEM"
+          ],
+          "tagsAny": [
+            "ALCOHOL",
+            "ALCOHOL_TAG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stealth",
+      "nameKey": "salon.topic.stealth.name",
+      "hintKey": "salon.topic.stealth.hint",
+      "initiator": {
+        "factions": [
+          "FACTION_BLACK_MARKET"
+        ]
+      },
+      "items": [
+        {
+          "tagsAny": [
+            "ACCESS_CARD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drinking",
+      "nameKey": "salon.topic.drinking.name",
+      "hintKey": "salon.topic.drinking.hint",
+      "initiator": {
+        "factions": [
+          "FACTION_BLACK_MARKET",
+          "FACTION_REVOLUTION",
+          "FACTION_LOWER_LEVEL"
+        ]
+      },
+      "items": [
+        {
+          "tagsAny": [
+            "ALCOHOL",
+            "ALCOHOL_TAG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharma",
+      "nameKey": "salon.topic.pharma.name",
+      "hintKey": "salon.topic.pharma.hint",
+      "initiator": {
+        "factions": [
+          "FACTION_BLACK_MARKET"
+        ],
+        "jobs": [
+          "artisan_chemist",
+          "retired_chemist",
+          "staff_nurse",
+          "staff_doctor",
+          "staff_pharmacist",
+          "corporate_hospital",
+          "corporate_pharma"
+        ],
+        "sideJobs": [
+          "side.field_medic",
+          "side.hospital_exec"
+        ]
+      },
+      "items": [
+        {
+          "tagsAny": [
+            "ITEM_MEDICAL_TAG",
+            "MEDICAL",
+            "MEDICAL_SUPPLY_TAG",
+            "CIGARETTE_TAG",
+            "ALCOHOL",
+            "ALCOHOL_TAG",
+            "DRUG_TAG"
+          ],
+          "minPurity": 80
+        }
+      ]
+    },
+    {
+      "id": "appraisal",
+      "nameKey": "salon.topic.appraisal.name",
+      "hintKey": "salon.topic.appraisal.hint",
+      "initiator": {
+        "jobs": [
+          "scavenger"
+        ]
+      },
+      "items": [
+        {
+          "itemIds": [
+            "cigarette_guide",
+            "hand_guide",
+            "fuel_guide",
+            "ribwich_guide"
+          ]
+        },
+        {
+          "itemIds": [
+            "packet_red_cigarette"
+          ],
+          "genuineCategory": "CATEGORY_GENUINE_CIGARETTE",
+          "genuineCondition": "genuineCigarette"
+        },
+        {
+          "itemIds": [
+            "large_purple_injector"
+          ],
+          "genuineCategory": "CATEGORY_GENUINE_INJECTOR",
+          "genuineCondition": "genuineInjector"
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "nameKey": "salon.topic.news.name",
+      "hintKey": "salon.topic.news.hint",
+      "initiator": {},
+      "items": [
+        {
+          "itemIds": [
+            "newspaper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lottery",
+      "nameKey": "salon.topic.lottery.name",
+      "hintKey": "salon.topic.lottery.hint",
+      "initiator": {
+        "factions": [],
+        "jobs": [],
+        "sideJobs": []
+      },
+      "items": [
+        {
+          "itemIds": [
+            "scratcher",
+            "scratcher_stack",
+            "gamblers_coin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cassette_music",
+      "nameKey": "salon.topic.cassette_music.name",
+      "hintKey": "salon.topic.cassette_music.hint",
+      "initiator": {
+        "factions": [],
+        "jobs": [],
+        "sideJobs": []
+      },
+      "items": [
+        {
+          "tagsAny": [
+            "ART"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perfume_scent",
+      "nameKey": "salon.topic.perfume_scent.name",
+      "hintKey": "salon.topic.perfume_scent.hint",
+      "initiator": {
+        "factions": [
+          "FACTION_UPPER_LEVEL"
+        ],
+        "jobs": [
+          "rich",
+          "corporate_buyer"
+        ],
+        "sideJobs": [
+          "side.celebrity"
+        ]
+      },
+      "items": [
+        {
+          "itemIds": [
+            "pheromone_perfume",
+            "neuroactive_perfume"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dream_scape",
+      "nameKey": "salon.topic.dream_scape.name",
+      "hintKey": "salon.topic.dream_scape.hint",
+      "initiator": {
+        "factions": [],
+        "jobs": [],
+        "sideJobs": []
+      },
+      "items": [
+        {
+          "itemIds": [
+            "dream_cap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tobacco",
+      "nameKey": "salon.topic.tobacco.name",
+      "hintKey": "salon.topic.tobacco.hint",
+      "initiator": {
+        "factions": [],
+        "jobs": [],
+        "sideJobs": []
+      },
+      "items": [
+        {
+          "itemIds": [
+            "packet_red_cigarette"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "nameKey": "salon.topic.tools.name",
+      "hintKey": "salon.topic.tools.hint",
+      "initiator": {
+        "factions": [],
+        "jobs": [
+          "artisan_inventor",
+          "artisan_scrapper",
+          "scavenger",
+          "worker",
+          "retired_junker"
+        ],
+        "sideJobs": []
+      },
+      "items": [
+        {
+          "tagsAny": [
+            "TOOL",
+            "MACHINE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rations",
+      "nameKey": "salon.topic.rations.name",
+      "hintKey": "salon.topic.rations.hint",
+      "initiator": {
+        "factions": [
+          "FACTION_LOWER_LEVEL"
+        ],
+        "jobs": [
+          "worker",
+          "miner",
+          "poor"
+        ],
+        "sideJobs": []
+      },
+      "items": [
+        {
+          "tagsAny": [
+            "PROCESSED_FOOD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "night_shift",
+      "nameKey": "salon.topic.night_shift.name",
+      "hintKey": "salon.topic.night_shift.hint",
+      "initiator": {
+        "factions": [],
+        "jobs": [
+          "worker",
+          "miner",
+          "staff_foreman",
+          "security",
+          "staff_nurse"
+        ],
+        "sideJobs": []
+      },
+      "items": [
+        {
+          "itemIds": [
+            "caffeine_pill",
+            "coffee_bean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "nameKey": "salon.topic.defense.name",
+      "hintKey": "salon.topic.defense.hint",
+      "initiator": {
+        "factions": [],
+        "jobs": [
+          "artisan_gunsmith",
+          "retired_gunsmith",
+          "scavenger",
+          "worker"
+        ],
+        "sideJobs": []
+      },
+      "items": [
+        {
+          "tagsAny": [
+            "MELEE_WEAPON"
+          ]
+        },
+        {
+          "itemIds": [
+            "handmade_pistol",
+            "heavy_handmade_pistol"
+          ]
+        }
+      ]
+    }
+  ]
+}

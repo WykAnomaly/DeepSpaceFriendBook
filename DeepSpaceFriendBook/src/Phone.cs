@@ -45,12 +45,20 @@ internal static class Phone
 	{
 		Register();
 		CleanupStale();
-		foreach (Profile item in new List<Profile>(Registry.All))
+		Registry.BeginBatch();
+		try
 		{
-			if (item != null && item.trades > 0 && item.favor >= 30)
+			foreach (Profile item in new List<Profile>(Registry.All))
 			{
-				EnsureContact(item);
+				if (item != null && item.trades > 0 && item.favor >= 30)
+				{
+					EnsureContact(item);
+				}
 			}
+		}
+		finally
+		{
+			Registry.EndBatch();
 		}
 	}
 

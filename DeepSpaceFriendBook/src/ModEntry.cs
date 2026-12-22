@@ -40,15 +40,32 @@ public class ModEntry : IMod
 		Hook.Arm();
 		Settings.Register();
 		SettingsHotkey.Create();
+		DeferredCommit.Install();
+		OutingUiVisibility.Install();
+		DialogueBubbleAnchors.Install();
+		CommissionDialoguePanel.Install();
 		CustomPrototypes.Register();
+		VanillaPrototypeFactories.Register();
 		Phone.Register();
 		PhoneDtmfBridge.Register();
+		VisitSystem.Install();
+		CommissionSystem.Install();
+		CommissionRoomUnlock.Register();
 		try
 		{
 			ModHook.OnGameLoadedLate += OnGameLoadedLate;
 			ModHook.OnNewGameStarted += OnNewGameStarted;
 			ModHook.OnShutterOpenedLate += Lifecycle.OnShutterOpened;
-		ModHook.OnGoingSleepEarly += FreeAid.OnNight;
+			ModHook.OnGoingSleepEarly += FreeAid.OnNight;
+			ModHook.OnGoingSleepEarly += NightOuting.ResolveDayEnd;
+			ModHook.OnAfterhourArriveEarly += OutingPerfume.BeginOuting;
+			ModHook.OnAfterhourArriveLate += NightOuting.ResolveArrival;
+			ModHook.OnAfterhourLeaveLate += NightOuting.ResolveLeave;
+			// OnReturningStoreEarly 在去程的 CloseUI 中也会触发，会提前清掉本次外出香水；
+			// 改为真正离开夜间地点后再结束。
+			ModHook.OnAfterhourLeaveLate += OutingPerfume.EndOuting;
+			ModHook.OnWakingUpEarly += OutingPerfume.OnWakingUp;
+			NightSummary.Install();
 			ModHook.OnGenerateCustomerNormal += Arrival.TryQueueRegular;
 		}
 		catch (Exception ex)
@@ -66,6 +83,7 @@ public class ModEntry : IMod
 			Notebook.RegisterBook(directory);
 			Card.Register(directory);
 			FreeLabeler.Register(directory);
+			CommissionSlip.Register(directory);
 		}
 	}
 
@@ -93,6 +111,14 @@ public class ModEntry : IMod
 					FreeLabeler.Register(modItemDirectory2);
 				}
 			}
+			if (!CommissionSlip.ItemReady)
+			{
+				ModItemDirectory modItemDirectory3 = Notebook.LocateDirectory();
+				if (modItemDirectory3 != null)
+				{
+					CommissionSlip.Register(modItemDirectory3);
+				}
+			}
 		}
 		catch (Exception ex)
 		{
@@ -102,16 +128,22 @@ public class ModEntry : IMod
 
 	private static void OnGameLoadedLate()
 	{
+		Registry.BeginBatch();
 		try
 		{
+			Localization.ReloadAtLoad();
+			DeferredCommit.Reset();
 			RegularRules.ResetPath();
 			RegularRules.EnsureReady();
 			Settings.RegisterCustomerRules();
 			Registry.LoadForCurrentDay();
+			SalonSystem.LoadState();
+			OutingPerfume.LoadState();
 			Jobs.NormalizeAllFactions();
 			Replacement.ClearCache();
 			Courier.RestoreQueued();
 			CustomPrototypes.Register();
+			VanillaPrototypeFactories.Register();
 			Phone.EnsureAll();
 			Names.RepairFontGaps();
 			Names.EnsureTemplate();
@@ -126,12 +158,19 @@ public class ModEntry : IMod
 			Card.RefreshState();
 			ActiveVisits.Clear();
 			InviteSongs.Clear();
+			NightOuting.Reset();
 			Arrival.ResetDailyState();
+			VisitSystem.LoadState();
+			CommissionSystem.OnGameLoaded();
 			Log.Msg("读档完成，档案 " + Registry.Count + " 份。");
 		}
 		catch (Exception ex)
 		{
 			Log.Error("读档初始化失败", ex);
+		}
+		finally
+		{
+			Registry.EndBatch();
 		}
 	}
 
@@ -139,16 +178,23 @@ public class ModEntry : IMod
 	{
 		try
 		{
+			DeferredCommit.Reset();
 			RegularRules.ResetPath();
 			Registry.ClearAll();
+			SalonSystem.ResetAll();
+			OutingPerfume.ResetAll();
 			Replacement.ClearCache();
 			Notebook.RefreshState();
 			EnsureItemRegistered();
 			Card.RefreshState();
 			ActiveVisits.Clear();
 			InviteSongs.Clear();
+			NightOuting.Reset();
 			Arrival.ClearRenderLock();
 			Arrival.ResetDailyState();
+			VisitSystem.ResetSession();
+			VisitSystem.LoadState();
+			CommissionSystem.ResetSession();
 			Log.Msg("新游戏开始（剧本 " + scenarioId + "），档案已清空。");
 		}
 		catch (Exception ex)

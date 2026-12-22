@@ -30,7 +30,6 @@ internal static class PatchChemicalReturning
 			profile.visits++;
 			profile.lastVisitDay = Registry.Day();
 			Favor.OnVisit(profile);
-			Registry.SaveMain();
 			Log.Msg("复购客绑回熟客：" + profile.displayName + "（" + soldItem.itemName + "）");
 		}
 		catch (Exception ex)

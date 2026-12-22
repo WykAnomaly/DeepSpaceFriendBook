@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "ui.visit.title",
+      "zh": "串门",
+      "en": "Visit"
+    },
+    {
+      "id": "ui.visit.remaining",
+      "zh": "今日还可拜访 {0} 次",
+      "en": "{0} visit(s) remaining today"
+    },
+    {
+      "id": "ui.visit.home",
+      "zh": "登门拜访（家）",
+      "en": "Visit Home"
+    },
+    {
+      "id": "ui.visit.shop",
+      "zh": "登门拜访（店铺）",
+      "en": "Visit Shop"
+    },
+    {
+      "id": "ui.visit.leave",
+      "zh": "离开",
+      "en": "Leave"
+    },
+    {
+      "id": "ui.visit.empty",
+      "zh": "当前没有可拜访的熟客。",
+      "en": "No regulars available to visit."
+    },
+    {
+      "id": "ui.visit.row_hint",
+      "zh": "家：好感度达到 50 后解锁；店铺：认识即可",
+      "en": "Home: unlocked at 50 favor; Shop: available once acquainted"
+    },
+    {
+      "id": "ui.visit.favor",
+      "zh": "好感 {0}",
+      "en": "Favor {0}"
+    },
+    {
+      "id": "ui.visit.home_title",
+      "zh": "拜访 {0} 的家",
+      "en": "Visiting {0}'s Home"
+    },
+    {
+      "id": "ui.visit.shop_title",
+      "zh": "拜访 {0} 的店铺",
+      "en": "Visiting {0}'s Shop"
+    },
+    {
+      "id": "ui.visit.home_table_title",
+      "zh": "桌上的招待品",
+      "en": "Refreshments on the table"
+    },
+    {
+      "id": "ui.visit.home_table_line",
+      "zh": "桌上招待品：{0}",
+      "en": "Refreshments on the table: {0}"
+    },
+    {
+      "id": "ui.visit.back",
+      "zh": "返回名单",
+      "en": "Back to List"
+    },
+    {
+      "id": "ui.visit.limit",
+      "zh": "今日拜访次数已用完。",
+      "en": "You have used all visits for today."
+    },
+    {
+      "id": "ui.visit.not_home",
+      "zh": "{0}现在不在家……",
+      "en": "{0} is not home right now..."
+    },
+    {
+      "id": "ui.visit.shop_body",
+      "zh": "{0}的店铺",
+      "en": "{0}'s shop"
+    },
+    {
+      "id": "ui.visit.shop_soon",
+      "zh": "店铺货架正在整理中。",
+      "en": "The shop shelves are being prepared."
+    },
+    {
+      "id": "ui.visit.shop_greeting",
+      "zh": "欢迎光临！",
+      "en": "Welcome!"
+    },
+    {
+      "id": "ui.visit.shop_purchase",
+      "zh": "谢谢惠顾！|还需要什么？",
+      "en": "Thank you for your purchase!|Anything else?"
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "ui.dossier.night_traits",
+      "zh": "特质",
+      "en": "Traits"
+    },
+    {
+      "id": "ui.test.reroll_all_traits",
+      "zh": "重新抽取所有特质",
+      "en": "Reroll All Traits"
+    },
+    {
+      "id": "ui.dossier.night_job",
+      "zh": "职业",
+      "en": "Job"
+    },
+    {
+      "id": "ui.dossier.night_side",
+      "zh": "副业",
+      "en": "Side Job"
+    },
+    {
+      "id": "ui.dossier.night_exp",
+      "zh": "经历",
+      "en": "Experience"
+    },
+    {
+      "id": "ui.dossier.night_trait_field",
+      "zh": "{0}：{1}",
+      "en": "{0}: {1}"
+    },
+    {
+      "id": "ui.dossier.night_trait_line",
+      "zh": "{0} {1}  经验 {2}",
+      "en": "{0} {1}  EXP {2}"
+    },
+    {
+      "id": "ui.night.phone_label",
+      "zh": "夜间外出",
+      "en": "Night Outing"
+    },
+    {
+      "id": "ui.night.phone_menu",
+      "zh": "好啊，打算去哪儿？<i>选择夜间外出地点：</i>",
+      "en": "Sure, where are we going? <i>Choose a night outing location:</i>"
+    },
+    {
+      "id": "ui.night.phone_page",
+      "zh": "第 {0}/{1} 页",
+      "en": "Page {0}/{1}"
+    },
+    {
+      "id": "ui.night.phone_next_page",
+      "zh": "0 下一页",
+      "en": "0 Next page"
+    },
+    {
+      "id": "ui.night.phone_first_page",
+      "zh": "0 返回第一页",
+      "en": "0 Back to first page"
+    },
+    {
+      "id": "ui.night.phone_cancel",
+      "zh": "9 取消当前预约",
+      "en": "9 Cancel current reservation"
+    },
+    {
+      "id": "ui.night.phone_cancelled",
+      "zh": "那好吧。<i>已取消今晚的夜间预约。</i>",
+      "en": "All right then. <i>Tonight's night reservation has been cancelled.</i>"
+    },
+    {
+      "id": "ui.night.phone_invalid",
+      "zh": "无效的选择，请重新输入。",
+      "en": "Invalid choice. Try again."
+    },
+    {
+      "id": "ui.night.phone_reserved",
+      "zh": "那就这么定了。<i>已预约今晚前往：{0}。</i>",
+      "en": "Then it's settled. <i>Reserved for tonight: {0}.</i>"
+    },
+    {
+      "id": "ui.night.invite_title",
+      "zh": "夜间外出邀请",
+      "en": "Night Outing Invitation"
+    },
+    {
+      "id": "ui.night.invite_body",
+      "zh": "邀请 {0} 今晚一起外出。每天最多与{1}位不同的熟客一起外出，同一位熟客一天只能邀请外出一次。请选择地点：",
+      "en": "Invite {0} out tonight. You can go out with up to {1} different regulars per day, and each regular can only be invited out once per day. Choose a location:"
+    },
+    {
+      "id": "ui.night.close",
+      "zh": "关闭",
+      "en": "Close"
+    },
+    {
+      "id": "ui.night.reserved",
+      "zh": "已预约今晚前往：{0}",
+      "en": "Reserved for tonight: {0}"
+    },
+    {
+      "id": "ui.night.favor_low",
+      "zh": "好感达到 {0} 后才能邀请夜间外出。",
+      "en": "Requires {0} favor to invite for a night outing."
+    },
+    {
+      "id": "ui.night.already_invited",
+      "zh": "<i>今天已经邀请过这位熟客了。</i>",
+      "en": "<i>This regular has already been invited today.</i>"
+    },
+    {
+      "id": "ui.night.cooldown",
+      "zh": "抱歉，我今天有点累了，改天吧。<i>夜间邀请冷却中，还需 {0} 天。</i>",
+      "en": "Sorry, I'm a bit tired today—let's do it another time. <i>Night invitation cooldown: {0} more day(s).</i>"
+    },
+    {
+      "id": "ui.night.full",
+      "zh": "我今天不方便。<i>每天最多与{0}位不同的熟客一起外出，同一位熟客一天只能邀请外出一次。</i>",
+      "en": "I'm not available today. <i>You can go out with up to {0} different regulars per day, and each regular can only be invited out once per day.</i>"
+    },
+    {
+      "id": "ui.night.no_location",
+      "zh": "当前没有可预约的夜间地点。",
+      "en": "No night outing location is available."
+    },
+    {
+      "id": "ui.night.invalid",
+      "zh": "无法邀请这位熟客。",
+      "en": "This regular cannot be invited."
+    },
+    {
+      "id": "ui.night.ui_unavailable",
+      "zh": "夜间邀请窗口暂不可用。",
+      "en": "The night invitation window is unavailable."
+    },
+    {
+      "id": "ui.night.no_active_invite",
+      "zh": "今晚没有可取消的预约。",
+      "en": "There is no active reservation to cancel tonight."
+    },
+    {
+      "id": "nighttrait.cautious.name",
+      "zh": "谨小慎微",
+      "en": "Cautious"
+    },
+    {
+      "id": "nighttrait.cautious.desc",
+      "zh": "拾荒次数 -(3-{Lv})，但拾荒绝不会受伤。",
+      "en": "Scavenging attempts -(3-{Lv}), but never injured while scavenging."
+    },
+    {
+      "id": "nighttrait.quick.name",
+      "zh": "眼疾手快",
+      "en": "Quick Hands"
+    },
+    {
+      "id": "nighttrait.quick.desc",
+      "zh": "拾荒次数 +{Lv}。",
+      "en": "Scavenging attempts +{Lv}."
+    },
+    {
+      "id": "nighttrait.scrap_gold.name",
+      "zh": "废料淘金客",
+      "en": "Scrap Gold Panner"
+    },
+    {
+      "id": "nighttrait.scrap_gold.desc",
+      "zh": "拾荒获得垃圾的概率 -5*{Lv}%。",
+      "en": "Junk chance -5*{Lv}%."
+    },
+    {
+      "id": "nighttrait.scrapper_machine.name",
+      "zh": "废料拆解工",
+      "en": "Scrap Disassembler"
+    },
+    {
+      "id": "nighttrait.scrapper_machine.desc",
+      "zh": "拾荒获得报废机器时，有 5*{Lv}% 概率额外获得一件。",
+      "en": "When obtaining a ruined machine, 5*{Lv}% chance to gain an extra one."
+    },
+    {
+      "id": "nighttrait.scav_master_side.name",
+      "zh": "拾荒大师",
+      "en": "Scrap Master"
+    },
+    {
+      "id": "nighttrait.scav_master_side.desc",
+      "zh": "拾荒次数 +{Lv}；拾荒获得垃圾的概率 -10*{Lv}%。",
+      "en": "Scavenging attempts +{Lv}; junk chance -10*{Lv}%."
+    },
+    {
+      "id": "nighttrait.module_hunter.name",
+      "zh": "模组爱好者",
+      "en": "Module Enthusiast"
+    },
+    {
+      "id": "nighttrait.module_hunter.desc",
+      "zh": "拾荒获得模组时，有 10*{Lv}% 概率额外获得一件。",
+      "en": "When obtaining a module, 10*{Lv}% chance to gain an extra one."
+    },
+    {
+      "id": "nighttrait.junk_cash.name",
+      "zh": "破烂换钱",
+      "en": "Junk for Cash"
+    },
+    {
+      "id": "nighttrait.junk_cash.desc",
+      "zh": "拾荒获得【垃圾】或【简易自制】时，直接兑换为基础价值 50*{Lv}+50% 的信用点，原物品消失。",
+      "en": "Junk and makeshift items found while scavenging are converted to 50*{Lv}+50% of their base value in credits, and the original item is destroyed."
+    },
+    {
+      "id": "nighttrait.shadow_hand.name",
+      "zh": "无影手",
+      "en": "Shadow Hand"
+    },
+    {
+      "id": "nighttrait.shadow_hand.desc",
+      "zh": "每次行动警戒值增加 -15*{Lv}%；事件直接增加的警戒值不受影响。",
+      "en": "Alert gained per action -15*{Lv}%; event alert is unaffected."
+    },
+    {
+      "id": "nighttrait.great_thief.name",
+      "zh": "大盗",
+      "en": "Great Thief"
+    },
+    {
+      "id": "nighttrait.great_thief.desc",
+      "zh": "每次有所收获时，有 10*{Lv}% 概率再获得一件相同物品。",
+      "en": "On a loot result, 10*{Lv}% chance to gain another copy of the same item."
+    },
+    {
+      "id": "nighttrait.fixer.name",
+      "zh": "善后人",
+      "en": "Fixer"
+    },
+    {
+      "id": "nighttrait.fixer.desc",
+      "zh": "所得物品赃物热度 -15*{Lv}，最低为 0。",
+      "en": "Stolen heat -15*{Lv}, minimum 0."
+    },
+    {
+      "id": "nighttrait.habitual.name",
+      "zh": "惯犯",
+      "en": "Repeat Offender"
+    },
+    {
+      "id": "nighttrait.habitual.desc",
+      "zh": "有所收获权重 +0.3*{Lv}。",
+      "en": "Loot weight +0.3*{Lv}."
+    },
+    {
+      "id": "nighttrait.music_lover.name",
+      "zh": "音乐“爱好者”",
+      "en": "Music Lover"
+    },
+    {
+      "id": "nighttrait.music_lover.desc",
+      "zh": "通过有所收获获得磁带时，有 18*{Lv}% 概率再获得一件相同物品。",
+      "en": "When a cassette is obtained from a loot result, 18*{Lv}% chance to gain another copy."
+    },
+    {
+      "id": "nighttrait.master_thief.name",
+      "zh": "神偷",
+      "en": "Master Thief"
+    },
+    {
+      "id": "nighttrait.master_thief.desc",
+      "zh": "每次行动警戒值增加 -10*{Lv}%，事件增加的警戒值也 -10*{Lv}%；有所收获权重 +0.4*{Lv}。",
+      "en": "Alert gained per action -10*{Lv}%, including event alert; loot weight +0.4*{Lv}."
+    },
+    {
+      "id": "settings.night_favor_attend.label",
+      "zh": "夜间赴约好感",
+      "en": "Favor on night outing"
+    },
+    {
+      "id": "settings.night_favor_attend.desc",
+      "zh": "成功赴约时增加的好感。",
+      "en": "Favor gained when attending a night outing."
+    },
+    {
+      "id": "settings.night_favor_miss.label",
+      "zh": "夜间爽约好感损失",
+      "en": "Favor lost on missed night outing"
+    },
+    {
+      "id": "settings.night_favor_miss.desc",
+      "zh": "未赴约时降低的好感。",
+      "en": "Favor lost when a night outing is missed."
+    },
+    {
+      "id": "ui.night.missed",
+      "zh": "{0} 没有赴约，好感下降。",
+      "en": "{0} missed the night outing. Favor decreased."
+    },
+    {
+      "id": "ui.night.topic",
+      "zh": "要一起出去走走吗？",
+      "en": "Want to go out together tonight?"
+    },
+    {
+      "id": "ui.dossier.trait_detail_button",
+      "zh": "详情",
+      "en": "Details"
+    },
+    {
+      "id": "ui.dossier.trait_detail_header",
+      "zh": "{0}  Lv{1}  经验 {2}/{3}",
+      "en": "{0}  Lv{1}  EXP {2}/{3}"
+    },
+    {
+      "id": "ui.dossier.close",
+      "zh": "关闭",
+      "en": "Close"
+    },
+    {
+      "id": "ui.dossier.night_trait_line_fixed",
+      "zh": "{0} {1}",
+      "en": "{0} {1}"
+    },
+    {
+      "id": "ui.dossier.trait_detail_header_fixed",
+      "zh": "{0}  Lv{1}",
+      "en": "{0}  Lv{1}"
+    },
+    {
+      "id": "nighttrait.good_impression.name",
+      "zh": "良好印象",
+      "en": "Good Impression"
+    },
+    {
+      "id": "nighttrait.good_impression.desc",
+      "zh": "认识新的熟客时，初始好感度 +3*{Lv}。",
+      "en": "When meeting a new regular, initial favor +3*{Lv}."
+    },
+    {
+      "id": "nighttrait.hospitality.name",
+      "zh": "待客之道",
+      "en": "Hospitality"
+    },
+    {
+      "id": "nighttrait.hospitality.desc",
+      "zh": "熟客每次到店的好感度 +0.5*{Lv}。",
+      "en": "Favor gained whenever a regular arrives +0.5*{Lv}."
+    },
+    {
+      "id": "nighttrait.connections_lower.name",
+      "zh": "人脉广（下层区）",
+      "en": "Connections (Lower Levels)"
+    },
+    {
+      "id": "nighttrait.connections_lower.desc",
+      "zh": "下层区客人到店时的预算 +1.5*{Lv}%。",
+      "en": "Lower-level customers' arrival budget +1.5*{Lv}%."
+    },
+    {
+      "id": "nighttrait.salesmanship.name",
+      "zh": "销售之道",
+      "en": "Salesmanship"
+    },
+    {
+      "id": "nighttrait.salesmanship.desc",
+      "zh": "熟客每次到店后的第一笔成交好感 +0.5*{Lv}。",
+      "en": "Favor gained from the first completed trade of each visit +0.5*{Lv}."
+    },
+    {
+      "id": "nighttrait.loyal_customer.name",
+      "zh": "忠实顾客",
+      "en": "Loyal Customer"
+    },
+    {
+      "id": "nighttrait.loyal_customer.desc",
+      "zh": "客人到店时的预算 +1*{Lv}%。",
+      "en": "Customers' arrival budget +1*{Lv}%."
+    },
+    {
+      "id": "nighttrait.connections_upper.name",
+      "zh": "人脉广（上层区）",
+      "en": "Connections (Upper Levels)"
+    },
+    {
+      "id": "nighttrait.connections_upper.desc",
+      "zh": "上层区客人到店时的预算 +1.5*{Lv}%。",
+      "en": "Upper-level customers' arrival budget +1.5*{Lv}%."
+    },
+    {
+      "id": "nighttrait.connections_black_market.name",
+      "zh": "人脉广（黑市）",
+      "en": "Connections (Black Market)"
+    },
+    {
+      "id": "nighttrait.connections_black_market.desc",
+      "zh": "黑市客人到店时的预算 +1.5*{Lv}%。",
+      "en": "Black-market customers' arrival budget +1.5*{Lv}%."
+    },
+    {
+      "id": "nighttrait.connections_security.name",
+      "zh": "人脉广（治安部）",
+      "en": "Connections (Security)"
+    },
+    {
+      "id": "nighttrait.connections_security.desc",
+      "zh": "治安部客人到店时的预算 +1.5*{Lv}%。",
+      "en": "Security customers' arrival budget +1.5*{Lv}%."
+    },
+    {
+      "id": "nighttrait.evidence_cleaner.name",
+      "zh": "罪证清理大师",
+      "en": "Evidence Cleaner"
+    },
+    {
+      "id": "nighttrait.evidence_cleaner.desc",
+      "zh": "各种来源的罪证增长降低 5*{Lv}%（上限 100%）。",
+      "en": "Crime record gains from all sources -5*{Lv}% (max 100%)."
+    },
+    {
+      "id": "nighttrait.connections_revolution.name",
+      "zh": "人脉广（反抗军）",
+      "en": "Connections (Revolution)"
+    },
+    {
+      "id": "nighttrait.connections_revolution.desc",
+      "zh": "反抗军客人到店时的预算 +1.5*{Lv}%。",
+      "en": "Revolutionary customers' arrival budget +1.5*{Lv}%."
+    }
+  ]
+}

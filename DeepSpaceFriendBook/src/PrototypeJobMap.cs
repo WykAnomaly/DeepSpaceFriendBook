@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 namespace DeepSpaceFriendBook;
 
 /// <summary>
-/// 生客原型 -> 可转化职业白名单。文件：Mods/DeepSpaceFriendBook/PrototypeJobs.json
+/// 生客原型 -> 可转化职业映射，也是唯一的转化来源。文件：Mods/DeepSpaceFriendBook/PrototypeJobs.json
 /// </summary>
 internal static class PrototypeJobMap
 {
@@ -21,7 +21,13 @@ internal static class PrototypeJobMap
 		{
 			return new List<string>(value);
 		}
-		return Jobs.JobsForPrototype(prototypeId);
+		return new List<string>();
+	}
+
+	internal static IEnumerable<string> AllPrototypes()
+	{
+		EnsureLoaded();
+		return Map.Keys;
 	}
 
 	internal static void EnsureLoaded()
@@ -36,14 +42,14 @@ internal static class PrototypeJobMap
 			string path = Path.Combine(Const.ModFolder, "PrototypeJobs.json");
 			if (!File.Exists(path))
 			{
-				Log.Warn("找不到职业白名单文件：" + path);
+				Log.Warn("找不到职业映射文件：" + path);
 				return;
 			}
 			JObject root = JObject.Parse(File.ReadAllText(path));
 			JObject prototypes = root["prototypes"] as JObject;
 			if (prototypes == null)
 			{
-				Log.Warn("职业白名单缺少 prototypes 对象：" + path);
+				Log.Warn("职业映射缺少 prototypes 对象：" + path);
 				return;
 			}
 			foreach (JProperty property in prototypes.Properties())
@@ -65,11 +71,11 @@ internal static class PrototypeJobMap
 					Map[property.Name] = jobs;
 				}
 			}
-			Log.Msg("职业白名单已加载：" + Map.Count + " 个原型（" + path + "）");
+			Log.Msg("职业映射已加载：" + Map.Count + " 个原型（" + path + "）");
 		}
 		catch (Exception ex)
 		{
-			Log.Warn("读取职业白名单失败：" + ex.Message);
+			Log.Warn("读取职业映射失败：" + ex.Message);
 		}
 	}
 }

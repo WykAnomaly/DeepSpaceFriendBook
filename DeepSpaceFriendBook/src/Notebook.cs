@@ -20,6 +20,12 @@ internal static class Notebook
 
 	private static PaperBookRegistry.Entry _entry;
 
+	private static bool _dataStale = true;
+
+	private static bool _refreshPending;
+
+	internal static bool HasPendingRefresh => _refreshPending;
+
 	private static ModItemDirectory _dir;
 
 	private static bool _itemReady;
@@ -27,10 +33,6 @@ internal static class Notebook
 	private static string _bookName;
 
 	private static string _bookDesc;
-
-	private const string StateDataKey = "notebook_v1";
-
-	private const string StateFileLegacy = "saves/{0}/state.json";
 
 	internal static string FullId => PaperBookRegistry.FullId(Const.ModId, "regular_archive");
 
@@ -60,11 +62,6 @@ internal static class Notebook
 		}
 	}
 
-	private static string StateLegacyPath()
-	{
-		return $"saves/{Registry.Slot()}/state.json";
-	}
-
 	private static void LoadState()
 	{
 		_bookDelivered = false;
@@ -81,42 +78,18 @@ internal static class Notebook
 			catch
 			{
 			}
-			string text2 = null;
-			if (ModHelper.ModDataFileExists(Const.ModId, StateLegacyPath()))
-			{
-				text2 = ModHelper.ReadModDataFileText(Const.ModId, StateLegacyPath());
-			}
-			bool flag = Json.Flag(text, "bookDelivered");
-			bool flag2 = Json.Flag(text2, "bookDelivered");
-			string text3;
 			if (string.IsNullOrEmpty(text))
 			{
-				text3 = text2;
+				return;
 			}
-			else if (!flag && flag2)
-			{
-				text3 = text2;
-				Log.Msg("存档状态为未送达，但磁盘记录已送达——采用磁盘状态");
-			}
-			else
-			{
-				text3 = text;
-			}
-			if (!string.IsNullOrEmpty(text3))
-			{
-				_bookDelivered = flag || flag2;
-				_pendingJoeVisit = Json.Flag(text3, "joePending");
-				_joeStoryDone = Json.Flag(text3, "joeStoryDone");
-				_enrollDay = Json.Int(text3, "enrollDay", -1);
-				if (text3 == text2 && !string.IsNullOrEmpty(text2) && text2 != text)
-				{
-					SaveState();
-				}
-			}
+			_bookDelivered = Json.Flag(text, "bookDelivered");
+			_pendingJoeVisit = Json.Flag(text, "joePending");
+			_joeStoryDone = Json.Flag(text, "joeStoryDone");
+			_enrollDay = Json.Int(text, "enrollDay", -1);
 		}
 		catch (Exception ex)
 		{
-			Log.Warn("读状态文件失败：" + ex.Message);
+			Log.Warn("读取档案簿状态失败：" + ex.Message);
 		}
 	}
 
@@ -129,14 +102,7 @@ internal static class Notebook
 		}
 		catch (Exception ex)
 		{
-			Log.Warn("写状态（存档数据）失败：" + ex.Message);
-		}
-		try
-		{
-			ModHelper.WriteModDataFileText(Const.ModId, StateLegacyPath(), text);
-		}
-		catch
-		{
+			Log.Warn("更新档案簿状态失败：" + ex.Message);
 		}
 	}
 
@@ -242,7 +208,8 @@ internal static class Notebook
 			item.SetGameItemType("DOCUMENT");
 			item.EnableTag("IMPORTANT_TAG");
 			item.EnableTag("GUIDE_PAPER_TAG");
-			item.unitValue = 100L;
+			item.EnableTag("NOT_FOR_RESALE");
+			item.unitValue = 0L;
 			item.canActivateSlotItemFunc = CanRead;
 			item.mayActivateSlotItemFunc = CanRead;
 			item.onActivateSlotItemFunc = OnActivate;
@@ -275,6 +242,7 @@ internal static class Notebook
 			value = 100L,
 			important = true
 		};
+		ArchiveSpread.Configure(paperBookData);
 		ArchiveBook.Fill(paperBookData);
 		ApplyChromeLabels(paperBookData);
 		return paperBookData;
@@ -340,6 +308,22 @@ internal static class Notebook
 
 	private static void OnBookOpened(PaperUI ui)
 	{
+		try
+		{
+			if ((_dataStale || _refreshPending) && _data != null)
+			{
+				Registry.EnsureLoaded();
+				ArchiveBook.Fill(_data);
+				_dataStale = false;
+				_refreshPending = false;
+				ui.ReplaceData(_data);
+				ui.Rebuild();
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Error("打开档案簿时补刷失败", ex);
+		}
 		ArchiveBook.RegisterActions(ui);
 	}
 
@@ -355,6 +339,8 @@ internal static class Notebook
 			Registry.EnsureLoaded();
 			ArchiveBook.ResetConfirm();
 			ArchiveBook.Fill(_data);
+			_dataStale = false;
+			_refreshPending = false;
 			PaperUI paperUI = PaperBookRegistry.GetOpen(FullId);
 			if (paperUI != null && paperUI.IsAlive)
 			{
@@ -371,7 +357,7 @@ internal static class Notebook
 					return;
 				}
 			}
-			Log.Msg("档案簿已打开：档案 " + Registry.Count + " 份，页数 " + _data.pages.Count);
+			Log.Msg("档案簿已打开：档案 " + Registry.Count + " 份，双开页数 " + _data.pages.Count);
 			if (paperUI != null)
 			{
 				ArchiveBook.RegisterActions(paperUI);
@@ -383,25 +369,86 @@ internal static class Notebook
 		}
 	}
 
+	internal static void MarkDirty()
+	{
+		_dataStale = true;
+		_refreshPending = true;
+	}
+
+	/// <summary>请求刷新：显示中留到帧末统一处理，隐藏中留到下次显示前处理。</summary>
 	internal static void RefreshBook()
+	{
+		MarkDirty();
+	}
+
+	/// <summary>用户主动操作后的立即刷新。</summary>
+	internal static void RefreshBookNow()
+	{
+		RefreshVisible();
+	}
+
+	/// <summary>帧末检查是否有待处理的刷新请求。</summary>
+	internal static void FlushDirty()
+	{
+		if (_refreshPending)
+		{
+			RefreshVisible();
+		}
+	}
+
+	private static void RefreshVisible()
 	{
 		try
 		{
-			if (_data != null)
+			if (_data == null)
 			{
-				ArchiveBook.Fill(_data);
-				PaperUI open = PaperBookRegistry.GetOpen(FullId);
-				if (open != null && open.IsAlive)
-				{
-					open.ReplaceData(_data);
-					open.Rebuild();
-					ArchiveBook.RegisterActions(open);
-				}
+				_refreshPending = false;
+				return;
 			}
+			PaperUI open = PaperBookRegistry.GetOpen(FullId);
+			if (open == null || !open.IsAlive || !open.IsVisible)
+			{
+				_refreshPending = false;
+				_dataStale = true;
+				return;
+			}
+			ArchiveBook.Fill(_data);
+			_dataStale = false;
+			_refreshPending = false;
+			open.ReplaceData(_data);
+			open.Rebuild();
+			ArchiveBook.RegisterActions(open);
 		}
 		catch (Exception ex)
 		{
 			Log.Error("刷新档案簿失败", ex);
+		}
+	}
+
+	/// <summary>打开档案簿前刷新数据；原版书籍物品不经过 Notebook.Show 时也不会打开旧页面。</summary>
+	internal static void PrepareForOpen()
+	{
+		if (_data == null)
+		{
+			return;
+		}
+		try
+		{
+			Registry.EnsureLoaded();
+			ArchiveBook.Fill(_data);
+			_dataStale = false;
+			_refreshPending = false;
+			PaperUI open = PaperBookRegistry.GetOpen(FullId);
+			if (open != null && open.IsAlive)
+			{
+				open.ReplaceData(_data);
+				open.Rebuild();
+				ArchiveBook.RegisterActions(open);
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Error("打开前刷新档案簿失败", ex);
 		}
 	}
 
@@ -514,7 +561,7 @@ internal static class Notebook
 			{
 				if (allItem != null && !(allItem.identifier != Const.BookItemId))
 				{
-					bool flag = allItem.name != BookName || allItem.shortDescription != BookDescription || allItem.spritePath != "manual1";
+					bool flag = allItem.name != BookName || allItem.shortDescription != BookDescription || allItem.spritePath != "manual1" || allItem.unitValue != 0L || !allItem.IsTag("NOT_FOR_RESALE");
 					if (allItem.onActivateSlotItemFunc == null || allItem.canActivateSlotItemFunc == null || allItem.mayActivateSlotItemFunc == null)
 					{
 						flag = true;
@@ -617,6 +664,8 @@ internal static class Notebook
 	internal static void RefreshState()
 	{
 		LoadState();
+		_dataStale = true;
+		_refreshPending = false;
 	}
 
 	internal static void ReconcileDelivered()

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "_note": "生客原型 -> 转化时可选的职业 id 白名单。转化时等概率取一个职业；职业内部的原型由 JobPrototypes.json 决定。",
+  "_note": "生客原型 -> 转化时可选的职业 id 映射。转化时等概率取一个职业；职业内部的原型由 JobPrototypes.json 决定。",
   "prototypes": {
     "scavGeneral": [
       "scavenger"
@@ -823,6 +823,9 @@
     "scavGenericFoodSeller": [
       "scavenger"
     ],
+    "scavGenericHouseholdSeller": [
+      "scavenger"
+    ],
     "scavGenericMaterialSeller": [
       "scavenger"
     ],
@@ -840,6 +843,10 @@
     ],
     "thiefGenericMedSeller": [
       "thief"
+    ],
+    "rm_scav": [
+      "scavenger",
+      "artisan_scrapper"
     ]
   }
 }

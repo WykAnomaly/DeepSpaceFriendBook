@@ -1,0 +1,182 @@
+{
+  "entries": [
+    {
+      "id": "ui.guide.index.title",
+      "zh": "玩法索引",
+      "en": "Gameplay Index"
+    },
+    {
+      "id": "ui.guide.index.intro",
+      "zh": "这本册子记的，皆是与熟客周旋的门道。夜色漫长，你若撞见了哪桩疑难，便可从中寻求教诲。",
+      "en": "Everything here is about getting along with your regulars. Find the matter at hand and turn to its page."
+    },
+    {
+      "id": "ui.guide.favor.title",
+      "zh": "好感",
+      "en": "Favor"
+    },
+    {
+      "id": "ui.guide.favor.intro",
+      "zh": "交情自有刻度。唯有迈过特定的门槛，某些门扉才会向你敞开。",
+      "en": "Many doors only open once favor is high enough."
+    },
+    {
+      "id": "ui.guide.favor.t30",
+      "zh": "30：对方会留下电话号码，允你相约夜游；其第一项“职业”特质，亦在此刻揭去面纱。",
+      "en": "30: They leave you a phone number and can be invited out at night; the first job trait appears too."
+    },
+    {
+      "id": "ui.guide.favor.t40",
+      "zh": "40：你将知晓对方经营着一份隐秘副业。",
+      "en": "40: You learn they have a side job."
+    },
+    {
+      "id": "ui.guide.favor.t50",
+      "zh": "50：你能够跨越对方住处的门扉。",
+      "en": "50: You can visit their home."
+    },
+    {
+      "id": "ui.guide.favor.t60",
+      "zh": "60：你将知晓对方于每一重历史中所铭记的、所经历的。",
+      "en": "60: You start hearing about their past experience."
+    },
+    {
+      "id": "ui.guide.favor.t80",
+      "zh": "80：你们已是朋友。无需施展无形之术，发出邀请便能拜请对方来店里坐坐。",
+      "en": "80: They become friends, and you can call them to the shop for a visit."
+    },
+    {
+      "id": "ui.guide.favor.note",
+      "zh": "至于委托，那是另一套规矩——只认单子上的条件，不按交情的深浅来算。",
+      "en": "Commissions have their own conditions; check the slip, not this list."
+    },
+    {
+      "id": "ui.guide.traits.title",
+      "zh": "特质与外出特质",
+      "en": "Traits and Outing Traits"
+    },
+    {
+      "id": "ui.guide.traits.p1",
+      "zh": "每位熟客身上最多藏着三项特质，分别源于其职业、副业与旧经历。职业特质在好感达 30 时便已明朗；其余两项，则要等你看清对方的底细后才会于雾霭中显露。",
+      "en": "A regular carries at most three traits, drawn from their job, side job, and experience. The job trait appears at favor 30; the other two wait until you learn what lies behind them."
+    },
+    {
+      "id": "ui.guide.traits.p2",
+      "zh": "特质最高为三级（III），须以经验擢升：自 I 升至 II 需 3 点经验，自 II 升至 III 则需 7 点。",
+      "en": "Traits reach level III and rise through experience: 3 points take I to II, and 7 take II to III."
+    },
+    {
+      "id": "ui.guide.traits.trading",
+      "zh": "交易特质不受地界拘束，只要谈及买卖，它便始终在场；即便同一条特质落在不同熟客身上，亦是各算各的筹码。",
+      "en": "Trading traits have no location requirement and are always active while you do business. If the same trait shows up on different regulars, each copy counts and they stack."
+    },
+    {
+      "id": "ui.guide.traits.outing",
+      "zh": "外出特质则唯有入夜后踏足正确的地点才派得上用场，经验亦由此积攒；若同行者带有同名特质，只有最娴熟之人才会有所助益。",
+      "en": "Outing traits come with a location. They only come into play when you go to the right place at night, which is also how they gain experience; duplicates count only at their highest level."
+    },
+    {
+      "id": "ui.guide.traits.p3",
+      "zh": "不系于地点的特质无法从夜间外出中汲取经验，但可用沙龙里所得的“特质点”加以补足：一点特质点，抵一点经验。沙龙馈赠的“重掷”与“自选”之机，可用来替某位熟客换去一项特质；特质能够拗转，而等级与经验皆会留存。",
+      "en": "Traits without a location gain no experience from outings, but you can fill the gap with trait points earned at the salon: one point buys one point of experience. Salon rerolls and picks can replace one of a regular's traits; the regular keeps the level and experience."
+    },
+    {
+      "id": "ui.guide.visits.title",
+      "zh": "串门",
+      "en": "Visit"
+    },
+    {
+      "id": "ui.guide.visits.p1",
+      "zh": "夜幕降临以后，可在“夜间外出”中择定“串门”。每晚最多登门三次；名册上只列着有处可寻的熟客：名下有店铺的，成了熟客便能去走动；若是去往私宅，则须等好感抵达 50 的门槛。倘若主人家今晚已应下了夜间邀请，你便只会扑个空。",
+      "en": "After dark, pick 'Visit' from the night outings. You can make up to three visits a day; the list only shows regulars with somewhere to go: once they are regulars, those with a shop can be visited there, while a home opens at favor 50. If the host already has a night invitation tonight, they will not be home."
+    },
+    {
+      "id": "ui.guide.visits.p2",
+      "zh": "铺子里宜谈买卖，私宅中更显静谧。两处皆可交割委托单；若时机与条件恰当，还能坐下来，将某些紧要的事谈开。",
+      "en": "A shop lets you trade; a home is quieter. Either place accepts a commission slip, and if the conditions suit, you can sit down and talk the matter over."
+    },
+    {
+      "id": "ui.guide.commissions.title",
+      "zh": "委托",
+      "en": "Commissions"
+    },
+    {
+      "id": "ui.guide.commissions.p1",
+      "zh": "委托总是由熟客亲手递来。发起人摸出单子时，接或是不接，全凭你心意。一旦应承下来，手头便只能专办这一桩；倘若单子遗失，这桩委托也随之忘却。",
+      "en": "A commission comes to you through a regular. When the issuer shows you the slip, you can take it or turn it down. Once accepted, only that commission is on your hands at a time; lose the slip and the matter is dropped."
+    },
+    {
+      "id": "ui.guide.commissions.p2",
+      "zh": "每桩委托对发起人与目标人皆有不同苛求，仔细阅读单子，便能发现奥秘。交单的路数不止一条：等目标人登门时，将单子搁上柜台；亲自拜访目标人的店铺或私宅；又或是步入库房会客室，将它摆上桌面。若此事谅必要当面说清，则须将发起人与目标人请到同一处居屋之下——目标人的私宅，或是你的库房会客室。",
+      "en": "Each commission has its own requirements for the issuer and the target, and the slip gives a hint. There are several ways to hand it in: leave it on the counter when the target comes to the shop, go to the target's shop or home, or set it on the table in the storeroom reception room. If the commission calls for a meeting, bring the issuer and target together at the target's home or in the storeroom reception room."
+    },
+    {
+      "id": "ui.guide.commissions.p3",
+      "zh": "事成之后，一切依约而行：有人会记下你的好，有人会添上一笔恩惠；偶尔，这也会令某个人就此换一份营生。",
+      "en": "When it is done, settle it by the commission's terms: someone remembers your kindness, someone adds a little Grace, and now and then someone changes their line of work."
+    },
+    {
+      "id": "ui.guide.salon.title",
+      "zh": "仓库沙龙",
+      "en": "Warehouse Salon"
+    },
+    {
+      "id": "ui.guide.salon.continued_title",
+      "zh": "仓库沙龙（续）",
+      "en": "Warehouse Salon (cont.)"
+    },
+    {
+      "id": "ui.guide.salon.setup",
+      "zh": "一场沙龙落幕后，直到下一次主日的晚钟敲响前，你都不能再次举办。座上宾须是你趁夜请入库房会客室的熟客，两位至三位；若不足两位赴约，席面自然无从谈起。待客人们落座，便将备好的餐食与饮品一一摆开，这意味着沙龙上应该有不少于访客数量的食物与饮品，且应当保证每名访客都能找到至少一份偏爱的食物与饮品；至于招待究竟是否得当，会客室面板总是给出回答。唯有摇响银铃，方算正式开宴。未曾摇铃，宴席便不会展开；但铃声既响，哪怕你中途离场，当晚也依旧产生回忆，在离席之刻——只要不是在闰时。",
+      "en": "After a salon ends, you cannot hold another until the evening bell of the next Lord's Day. The guests have to be regulars you invited to the reception room at night, at least two and up to three; with fewer than two, there can be no meal. Once they arrive, set out the food and drink; the reception room panel will tell you how much is needed. The salon begins only when you ring the bell. If you never ring it, it does not count as held; ring it and leave early, and it still counts, scored as it stands."
+    },
+    {
+      "id": "ui.guide.salon.table",
+      "zh": "另有几句忠告：",
+      "en": "Anything placed on the table is shared out when the meal begins. A few reminders:"
+    },
+    {
+      "id": "ui.guide.salon.hint1",
+      "zh": "1. 访客通常喜欢与身份相匹配的食物和饮品，但有些人会有额外的要求。",
+      "en": "1. Visitors usually favor food and drink that suit their station, but some have additional demands."
+    },
+    {
+      "id": "ui.guide.salon.hint2",
+      "zh": "2. 请小心，如果不想访客随便碰你的物品，就不要把物品随意放在会客室桌面上。",
+      "en": "2. Be careful: if you don't want visitors handling your things, don't leave items lying around on the reception room table."
+    },
+    {
+      "id": "ui.guide.salon.hint3",
+      "zh": "3. 你不能完全掌握访客们讨论的内容——这是聚会，不是审讯——但他们通常会就兴趣分享一些教诲。",
+      "en": "3. You cannot fully steer what guests discuss—this is a gathering, not an interrogation—but they usually share a few lessons on their interests."
+    },
+    {
+      "id": "ui.guide.salon.prefs",
+      "zh": "下层区的客人更喜欢能填饱肚子的，上层区的公子小姐偏爱上等佳肴，基础水于他们而言浑浊不堪；黑市及反抗军无酒不欢，而反抗军常年无零食得吃；治安部没有忌口，他们不喜欢发牢骚。"
+    },
+    {
+      "id": "ui.guide.salon.lore",
+      "zh": "空间站里狭小仓库中的秘密沙龙，令人想到白鸽、乌鸦、笑鸫、鸾鸢会聚集谈论的，蒙灰而瑰丽的秘密。第六只已然丧命于猫头鹰的利爪之下。"
+    },
+    {
+      "id": "ui.guide.salon.topics",
+      "zh": "席间若想让话匣子敞开，便把投其所好的物件摆上桌面；倘若眼下的话头你不愿接，亦可点选“下一话题”将其轻轻揭过。夜宴终局究竟走向何方，全看当晚的兴致，以及讨论是否热闹。",
+      "en": "To get the conversation going, set out something that fits the topic; if that thread does not suit you, choose 'Next Topic.' How the evening turns out depends on who is present, where they come from, and what holds their interest."
+    },
+    {
+      "id": "ui.guide.salon.rewards",
+      "zh": "宴席落幕时，客人们会依循这一夜的尽兴程度，留下回忆、教诲与好感。倘若度过了静谧的一晚，便能利用这份回忆拜请某位具名者，重掷某位熟人的特质；倘若度过了喧腾热闹的一晚，则允许你以今晚的教诲为墨水，亲手书写几重历史。",
+      "en": "When the evening ends, guests leave trait points and favor according to how it went. A quiet night earns the shop rerolls for traits; a lively night earns trait picks."
+    },
+    {
+      "id": "ui.guide.salon.traits",
+      "zh": "特质点记在对应的客人名下；重掷与自选，则归全店共用。",
+      "en": "Trait points belong to each guest; rerolls and picks are shared across the shop."
+    },
+    {
+      "id": "ui.guide.salon.gifts",
+      "zh": "好感逾越 50 的宾客，在散席离去时还会各自奉上两份食物或饮品，收入你的物品栏中；这些伴手礼不会摆上桌面，亦不会被席间的宾客分食。",
+      "en": "Guests whose favor is over 50 also bring two pieces of food or drink each when the salon breaks up. Those go straight to your inventory; they never touch the table and are not shared out at the meal."
+    }
+  ]
+}

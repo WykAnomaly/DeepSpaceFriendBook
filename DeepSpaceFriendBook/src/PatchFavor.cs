@@ -33,6 +33,11 @@ internal static class PatchFavorBuy
 	{
 		try
 		{
+			if (!Gifts.HasBuyMarkupFeature(gameItem))
+			{
+				Baselines[gameItem] = -2;
+				return;
+			}
 			Baselines[gameItem] = Gifts.EstimateBuyBaseline(gameItem);
 		}
 		catch
@@ -57,8 +62,11 @@ internal static class PatchFavorBuy
 			catch
 			{
 			}
-			int baseline;
-			Baselines.TryGetValue(gameItem, out baseline);
+			int baseline = -1;
+			if (Baselines.TryGetValue(gameItem, out int cached))
+			{
+				baseline = cached;
+			}
 			Baselines.Remove(gameItem);
 			Favor.OnDeal(client, cost, "买入");
 			Gifts.OnBuyMarkup(gameItem, client, cost, baseline);

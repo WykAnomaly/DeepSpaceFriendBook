@@ -11,7 +11,7 @@ internal static class PatchBreederPrice
 	{
 		try
 		{
-			if (__instance == null || __result <= 0)
+			if (__instance == null || __result <= 0 || !__instance.IsGameItemType("MODIFIED_SEED"))
 			{
 				return;
 			}
@@ -31,10 +31,6 @@ internal static class PatchBreederPrice
 				profile = Arrival.ProfileFromClient(client);
 			}
 			if (profile == null || profile.sideJobId != "side.breeder")
-			{
-				return;
-			}
-			if (!__instance.IsGameItemType("MODIFIED_SEED"))
 			{
 				return;
 			}

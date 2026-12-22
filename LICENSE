@@ -2,7 +2,7 @@ MIT License
 
 Copyright (c) 2026 WykAnomaly
 
-Scope of this license: This license applies only to the original source code under DeepSpaceFriendBook/src/, the original JSON configuration and localization data under DeepSpaceFriendBook/dist/, and the compiled DeepSpaceFriendBook.dll built from that source, in each case authored by WykAnomaly. It does not apply to documentation, the original Real regulars mod or its code or assets, the game or its assets, or third-party dependencies. The original Real regulars mod declares no open-source license; its code and assets remain the property of its author.
+Scope of this license: This license applies only to the original source code under DeepSpaceFriendBook/src/, the original JSON configuration and localization data under DeepSpaceFriendBook/dist/, and the compiled DeepSpaceFriendBook.dll built from that source, in each case authored by WykAnomaly. It does not apply to documentation, the original Real regulars mod or its code or assets, the game or its assets, or third-party dependencies. The original Real regulars mod declares no open-source license; its code and assets remain the property of its author. The PhoneDTMF/ directory is not covered by this MIT grant.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

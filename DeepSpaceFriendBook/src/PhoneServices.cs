@@ -13,6 +13,7 @@ internal static class PhoneServices
 		internal string Label;
 		internal Func<Profile, bool> Available;
 		internal Action<Profile, string> OnInput;
+		internal Func<Profile, bool> HandlesZero;
 	}
 
 	private static readonly List<Service> Services = new List<Service>();
@@ -66,6 +67,22 @@ internal static class PhoneServices
 			text += service.RootKey + " " + service.Label;
 		}
 		return text + L10n.T("phone.menu.hangup_suffix");
+	}
+
+	internal static bool ActiveHandlesZero(Profile profile)
+	{
+		if (profile == null || string.IsNullOrEmpty(profile.id) || !Active.TryGetValue(profile.id, out Service active) || active.HandlesZero == null)
+		{
+			return false;
+		}
+		try
+		{
+			return active.HandlesZero(profile);
+		}
+		catch
+		{
+			return false;
+		}
 	}
 
 	internal static bool Dispatch(Profile profile, string code)

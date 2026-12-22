@@ -60,9 +60,11 @@ internal static class Jobs
 
 	private static readonly Dictionary<string, JobDef> ById = BuildIndex();
 
-	private static readonly Dictionary<string, JobDef> ByPrototype = BuildPrototypeIndex();
-
 	private static readonly Dictionary<string, JobDef> ExternalById = new Dictionary<string, JobDef>(StringComparer.Ordinal);
+
+	private static readonly List<string> ExternalOrderIds = new List<string>();
+
+	private static Dictionary<string, int> _listOrder;
 
 	private static readonly Dictionary<string, string> ExternalFaction = new Dictionary<string, string>(StringComparer.Ordinal);
 
@@ -183,6 +185,30 @@ internal static class Jobs
 		return L10n.T("job." + jobId + ".name");
 	}
 
+	/// <summary>职业在职业原型列表中的顺序；未知职业排在最后。</summary>
+	internal static int ListOrder(string jobId)
+	{
+		if (string.IsNullOrEmpty(jobId))
+		{
+			return int.MaxValue;
+		}
+		EnsureExternal();
+		if (_listOrder == null)
+		{
+			Dictionary<string, int> order = new Dictionary<string, int>(StringComparer.Ordinal);
+			int index = 0;
+			foreach (JobDef def in AllJobs())
+			{
+				if (def != null && !string.IsNullOrEmpty(def.Id) && !order.ContainsKey(def.Id))
+				{
+					order[def.Id] = index++;
+				}
+			}
+			_listOrder = order;
+		}
+		return _listOrder.TryGetValue(jobId, out int value) ? value : int.MaxValue;
+	}
+
 	internal static void Assign(Profile p, StoreClient c)
 	{
 		if (p == null || c == null)
@@ -202,49 +228,6 @@ internal static class Jobs
 		string prototypeId = c.identifier ?? "";
 		if (AssignFromTable(p, prototypeId))
 		{
-			return;
-		}
-		if (prototypeId == "scavBarter" || prototypeId == "normalFoodBarter" || prototypeId == "addictBarter")
-		{
-			if (RNG.Roll(50))
-			{
-				p.jobId = "scavenger";
-				p.jobPrototypeId = "scavGeneral";
-			}
-			else
-			{
-				p.jobId = "poor";
-				p.jobPrototypeId = "scavBlood";
-			}
-			ApplyJobFaction(p);
-			return;
-		}
-		if (prototypeId == "scavWaterShopper" || prototypeId == "scavWaterMinor" || prototypeId == "waterScavenger")
-		{
-			p.jobId = "scavenger";
-			p.jobPrototypeId = "scavGeneral";
-			ApplyJobFaction(p);
-			return;
-		}
-		if (prototypeId == "iceMiner" || prototypeId == "material_surplus_client")
-		{
-			p.jobId = "miner";
-			p.jobPrototypeId = "miner";
-			ApplyJobFaction(p);
-			return;
-		}
-		if (prototypeId == "upperLevelServantHoboParty")
-		{
-			p.jobId = "rich";
-			p.jobPrototypeId = "upperLowerVisitorLuxury";
-			ApplyJobFaction(p);
-			return;
-		}
-		if (ByPrototype.TryGetValue(prototypeId, out var value))
-		{
-			p.jobId = value.Id;
-			p.jobPrototypeId = prototypeId;
-			ApplyJobFaction(p);
 			return;
 		}
 		if (IsNoJobFaction(p.faction))
@@ -267,6 +250,26 @@ internal static class Jobs
 		ApplyJobFaction(p);
 	}
 
+	/// <summary>委托结果更换职业：保留姓名/立绘/副业/经历，刷新对应主业与阵营。</summary>
+	internal static void ChangeJob(Profile p, string jobId)
+	{
+		if (p == null || string.IsNullOrEmpty(jobId))
+		{
+			return;
+		}
+		EnsureExternal();
+		string[] prototypes = Prototypes(jobId);
+		if (prototypes == null || prototypes.Length == 0)
+		{
+			prototypes = ReplacementPrototypes(jobId);
+		}
+		p.jobId = jobId;
+		p.jobPrototypeId = (prototypes != null && prototypes.Length > 0) ? prototypes[0] : "";
+		ApplyJobFaction(p);
+		Traits.AssignMissing();
+		Traits.Refresh(p);
+	}
+
 	internal static void EnsureJob(Profile p)
 	{
 		if (p == null || string.IsNullOrEmpty(p.prototypeId))
@@ -282,40 +285,6 @@ internal static class Jobs
 		if (AssignFromTable(p, p.prototypeId))
 		{
 			return;
-		}
-		JobDef value;
-		if (p.prototypeId == "scavBarter" || p.prototypeId == "normalFoodBarter" || p.prototypeId == "addictBarter")
-		{
-			if (RNG.Roll(50))
-			{
-				p.jobId = "scavenger";
-				p.jobPrototypeId = "scavGeneral";
-			}
-			else
-			{
-				p.jobId = "poor";
-				p.jobPrototypeId = "scavBlood";
-			}
-		}
-		else if (p.prototypeId == "scavWaterShopper" || p.prototypeId == "scavWaterMinor" || p.prototypeId == "waterScavenger")
-		{
-			p.jobId = "scavenger";
-			p.jobPrototypeId = "scavGeneral";
-		}
-		else if (p.prototypeId == "iceMiner" || p.prototypeId == "material_surplus_client")
-		{
-			p.jobId = "miner";
-			p.jobPrototypeId = "miner";
-		}
-		else if (p.prototypeId == "upperLevelServantHoboParty")
-		{
-			p.jobId = "rich";
-			p.jobPrototypeId = "upperLowerVisitorLuxury";
-		}
-		else if (ByPrototype.TryGetValue(p.prototypeId, out value))
-		{
-			p.jobId = value.Id;
-			p.jobPrototypeId = p.prototypeId;
 		}
 		ApplyJobFaction(p);
 	}
@@ -365,7 +334,7 @@ internal static class Jobs
 		ApplyJobFaction(p);
 		if (jobId == "unemployed")
 		{
-			Log.Msg("职业白名单：" + prototypeId + " → 无业");
+			Log.Msg("职业转化：" + prototypeId + " → 无业");
 			return true;
 		}
 		if (IsJobPrototype(jobId, prototypeId))
@@ -380,56 +349,8 @@ internal static class Jobs
 				p.jobPrototypeId = prototypes[RNG.GetRandomInt(0, prototypes.Length - 1)];
 			}
 		}
-		Log.Msg("职业白名单：" + prototypeId + " → " + Name(jobId) + "（" + p.jobPrototypeId + "）");
+		Log.Msg("职业转化：" + prototypeId + " → " + Name(jobId) + "（" + p.jobPrototypeId + "）");
 		return true;
-	}
-
-	internal static bool IsAnyJobPrototype(string prototypeId)
-	{
-		if (string.IsNullOrEmpty(prototypeId))
-		{
-			return false;
-		}
-		foreach (JobDef def in AllJobs())
-		{
-			if (Array.IndexOf(def.Prototypes, prototypeId) >= 0)
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-
-	internal static IEnumerable<string> AllPrototypes()
-	{
-		HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
-		foreach (JobDef def in AllJobs())
-		{
-			foreach (string prototype in Prototypes(def.Id))
-			{
-				if (!string.IsNullOrEmpty(prototype) && seen.Add(prototype))
-				{
-					yield return prototype;
-				}
-			}
-		}
-	}
-
-	internal static List<string> JobsForPrototype(string prototypeId)
-	{
-		List<string> jobs = new List<string>();
-		if (string.IsNullOrEmpty(prototypeId))
-		{
-			return jobs;
-		}
-		foreach (JobDef def in AllJobs())
-		{
-			if (Array.IndexOf(Prototypes(def.Id), prototypeId) >= 0 || Array.IndexOf(ReplacementPrototypes(def.Id), prototypeId) >= 0)
-			{
-				jobs.Add(def.Id);
-			}
-		}
-		return jobs;
 	}
 
 	private static JobDef Find(string jobId)
@@ -456,9 +377,12 @@ internal static class Jobs
 				yield return def;
 			}
 		}
-		foreach (JobDef value in ExternalById.Values)
+		foreach (string id in ExternalOrderIds)
 		{
-			yield return value;
+			if (ExternalById.TryGetValue(id, out JobDef value))
+			{
+				yield return value;
+			}
 		}
 	}
 
@@ -510,6 +434,10 @@ internal static class Jobs
 					ReplacementPrototypes = ReadStrings(token["replacementPrototypes"]),
 					CanActiveRefresh = token.Value<bool?>("canActiveRefresh") ?? true
 				};
+				if (!ExternalById.ContainsKey(id))
+				{
+					ExternalOrderIds.Add(id);
+				}
 				ExternalById[id] = def;
 				ExternalFaction[id] = faction;
 			}
@@ -592,16 +520,4 @@ internal static class Jobs
 		return dictionary;
 	}
 
-	private static Dictionary<string, JobDef> BuildPrototypeIndex()
-	{
-		Dictionary<string, JobDef> dictionary = new Dictionary<string, JobDef>(StringComparer.Ordinal);
-		foreach (JobDef def in Defs)
-		{
-			foreach (string prototype in def.Prototypes)
-			{
-				dictionary[prototype] = def;
-			}
-		}
-		return dictionary;
-	}
 }

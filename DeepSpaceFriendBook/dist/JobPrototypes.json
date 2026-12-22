@@ -96,20 +96,17 @@
         "scavenger",
         "waterSellerScav",
         "scavGenericFoodSeller",
+        "scavGenericHouseholdSeller",
         "scavGenericMaterialSeller",
-        "scavGenericMedSeller"
+        "scavGenericMedSeller",
+        "rm_scav"
       ],
       "replacementPrototypes": [
         "scavHaul",
         "scavAppraisal",
         "scavAppraisalRandom",
         "addictGeneralBarter",
-        "peatMinorClient",
-        "scavenger",
-        "waterSellerScav",
-        "scavGenericFoodSeller",
-        "scavGenericMaterialSeller",
-        "scavGenericMedSeller"
+        "peatMinorClient"
       ],
       "inherits": "lower_common"
     },
@@ -125,7 +122,6 @@
       "inherits": "lower_common",
       "replacementPrototypes": [
         "addictGeneralBarter",
-        "storyFoodBarter",
         "desperateAddict"
       ]
     },
@@ -137,7 +133,8 @@
       "prototypes": [
         "miner"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": []
     },
     {
       "id": "artisan_chemist",
@@ -176,8 +173,7 @@
       ],
       "replacementPrototypes": [
         "farmerMinor",
-        "panickedShopkeeperWeaponBuyer",
-        "farmerSeedBuyer"
+        "panickedShopkeeperWeaponBuyer"
       ],
       "inherits": "lower_common"
     },
@@ -189,7 +185,8 @@
       "prototypes": [
         "clinicNurse"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": []
     },
     {
       "id": "staff_doctor",
@@ -200,7 +197,8 @@
         "lowLevelDoctor",
         "nurseMinor2"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": []
     },
     {
       "id": "staff_pharmacist",
@@ -210,7 +208,8 @@
       "prototypes": [
         "pharmacist"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": []
     },
     {
       "id": "staff_foreman",
@@ -235,7 +234,8 @@
       "prototypes": [
         "expeditionSupplier"
       ],
-      "inherits": "lower_common"
+      "inherits": "lower_common",
+      "replacementPrototypes": []
     },
     {
       "id": "rich",
@@ -246,7 +246,8 @@
         "upperLowerVisitorLuxury",
         "upperLevelHedonist"
       ],
-      "inherits": "upper_common"
+      "inherits": "upper_common",
+      "replacementPrototypes": []
     },
     {
       "id": "corporate_buyer",
@@ -256,7 +257,8 @@
       "prototypes": [
         "corporateBuyer"
       ],
-      "inherits": "upper_common"
+      "inherits": "upper_common",
+      "replacementPrototypes": []
     },
     {
       "id": "corporate_hospital",
@@ -266,7 +268,8 @@
       "prototypes": [
         "hospitalAdmin"
       ],
-      "inherits": "upper_common"
+      "inherits": "upper_common",
+      "replacementPrototypes": []
     },
     {
       "id": "corporate_pharma",
@@ -276,7 +279,8 @@
       "prototypes": [
         "shadyPharma"
       ],
-      "inherits": "upper_common"
+      "inherits": "upper_common",
+      "replacementPrototypes": []
     },
     {
       "id": "corporate_chef",
@@ -286,7 +290,8 @@
       "prototypes": [
         "privateChef"
       ],
-      "inherits": "upper_common"
+      "inherits": "upper_common",
+      "replacementPrototypes": []
     },
     {
       "id": "thief",
@@ -328,11 +333,12 @@
       "nameZh": "治安部",
       "nameEn": "Security",
       "faction": "FACTION_SECURITY",
-      "prototypes": [],
+      "prototypes": [
+        "offDutyOfficerStoryTreat",
+        "offDutyOfficerStoryBeer"
+      ],
       "replacementPrototypes": [
         "patrolOfficer",
-        "offDutyOfficerStoryTreat",
-        "offDutyOfficerStoryBeer",
         "secRequisitionOfficer",
         "secSurplusMerchant"
       ]
@@ -455,9 +461,7 @@
         "upperMaid"
       ],
       "inherits": "upper_common",
-      "replacementPrototypes": [
-        "upperMaid"
-      ]
+      "replacementPrototypes": []
     },
     {
       "id": "mercenary",
@@ -470,7 +474,6 @@
       ],
       "inherits": "lower_common",
       "replacementPrototypes": [
-        "merc_gun_seller",
         "minorMerc"
       ]
     },
@@ -482,9 +485,7 @@
       "prototypes": [
         "lower_level_gunsmith"
       ],
-      "replacementPrototypes": [
-        "lower_level_gunsmith"
-      ],
+      "replacementPrototypes": [],
       "inherits": "lower_common"
     },
     {
@@ -494,12 +495,10 @@
       "faction": "FACTION_LOWER_LEVEL",
       "prototypes": [
         "brokenMachineIntro",
-        "scrap_byer"
+        "scrap_byer",
+        "rm_scav"
       ],
-      "replacementPrototypes": [
-        "brokenMachineIntro",
-        "scrap_byer"
-      ],
+      "replacementPrototypes": [],
       "inherits": "lower_common"
     },
     {
@@ -510,9 +509,7 @@
       "prototypes": [
         "spacerChef"
       ],
-      "replacementPrototypes": [
-        "spacerChef"
-      ],
+      "replacementPrototypes": [],
       "inherits": "lower_common"
     },
     {
@@ -524,10 +521,7 @@
         "lowerRepairman",
         "maintenanceWorker"
       ],
-      "replacementPrototypes": [
-        "lowerRepairman",
-        "maintenanceWorker"
-      ],
+      "replacementPrototypes": [],
       "inherits": "lower_common"
     },
     {

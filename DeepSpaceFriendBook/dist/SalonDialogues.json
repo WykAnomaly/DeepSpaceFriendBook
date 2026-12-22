@@ -1,0 +1,1941 @@
+{
+  "version": 1,
+  "topics": {
+    "arms": {
+      "branches": [
+        {
+          "id": "sec_and_rev",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "subject": "initiator",
+                    "field": "faction",
+                    "is": "FACTION_SECURITY"
+                  },
+                  {
+                    "subject": "passive",
+                    "field": "faction",
+                    "is": "FACTION_REVOLUTION"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "subject": "initiator",
+                    "field": "faction",
+                    "is": "FACTION_REVOLUTION"
+                  },
+                  {
+                    "subject": "passive",
+                    "field": "faction",
+                    "is": "FACTION_SECURITY"
+                  }
+                ]
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.arms.sec_and_rev.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.arms.sec_and_rev.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.arms.sec_and_rev.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.arms.sec_and_rev.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.arms.sec_and_rev.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "peer_gunsmith",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "artisan_gunsmith"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "retired_gunsmith"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.arms.peer_gunsmith.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.arms.peer_gunsmith.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.arms.peer_gunsmith.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.arms.peer_gunsmith.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.arms.peer_gunsmith.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.topic.arms.pre"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.arms.post"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.give_up"
+          }
+        ]
+      }
+    },
+    "farming": {
+      "branches": [
+        {
+          "id": "upper_guest",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_UPPER_LEVEL"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.farming.upper_guest.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.farming.upper_guest.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.farming.upper_guest.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.farming.upper_guest.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.farming.upper_guest.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "farmer_peers",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "artisan_farmer"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "retired_farmer"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "retired_aquafarmer"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.farming.farmer_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.farming.farmer_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.farming.farmer_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.farming.farmer_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.farming.farmer_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.topic.farming.pre"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.farming.post"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.give_up"
+          }
+        ]
+      }
+    },
+    "wine": {
+      "branches": [
+        {
+          "id": "drinker_critique",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_LOWER_LEVEL"
+              },
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_REVOLUTION"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.wine.drinker_critique.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.wine.drinker_critique.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.wine.drinker_critique.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.wine.drinker_critique.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.wine.drinker_critique.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "upper_peers",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_UPPER_LEVEL"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.wine.upper_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.wine.upper_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.wine.upper_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.wine.upper_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.wine.upper_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.topic.wine.pre"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.wine.post"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.give_up"
+          }
+        ]
+      }
+    },
+    "stealth": {
+      "branches": [
+        {
+          "id": "security_present",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_SECURITY"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.stealth.security_present.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.stealth.security_present.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.stealth.security_present.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.stealth.security_present.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.stealth.security_present.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "black_market_peers",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_BLACK_MARKET"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.stealth.black_market_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.stealth.black_market_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.stealth.black_market_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.stealth.black_market_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.stealth.black_market_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.topic.stealth.pre"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.stealth.post"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.give_up"
+          }
+        ]
+      }
+    },
+    "drinking": {
+      "branches": [
+        {
+          "id": "upper_guest",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_UPPER_LEVEL"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.drinking.upper_guest.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.drinking.upper_guest.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.drinking.upper_guest.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.drinking.upper_guest.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.drinking.upper_guest.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "lower_peers",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_LOWER_LEVEL"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.drinking.lower_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.drinking.lower_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.drinking.lower_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.drinking.lower_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.drinking.lower_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.topic.drinking.pre"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.drinking.post"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.give_up"
+          }
+        ]
+      }
+    },
+    "pharma": {
+      "branches": [
+        {
+          "id": "corp_expert",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "corporate_hospital"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "corporate_pharma"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.pharma.corp_expert.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.pharma.corp_expert.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.pharma.corp_expert.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.pharma.corp_expert.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.pharma.corp_expert.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "medical_peers",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "staff_doctor"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "staff_nurse"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "staff_pharmacist"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.pharma.medical_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.pharma.medical_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.pharma.medical_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.pharma.medical_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.pharma.medical_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.topic.pharma.pre"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.pharma.post"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.give_up"
+          }
+        ]
+      }
+    },
+    "appraisal": {
+      "branches": [
+        {
+          "id": "black_market_peer",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_BLACK_MARKET"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.appraisal.black_market_peer.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.appraisal.black_market_peer.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.appraisal.black_market_peer.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.appraisal.black_market_peer.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.appraisal.black_market_peer.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "scavenger_peers",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "scavenger"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "artisan_scrapper"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "retired_junker"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.appraisal.scavenger_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.appraisal.scavenger_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.appraisal.scavenger_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.appraisal.scavenger_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.appraisal.scavenger_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.topic.appraisal.pre"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.appraisal.post"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.give_up"
+          }
+        ]
+      }
+    },
+    "news": {
+      "branches": [
+        {
+          "id": "sec_and_rev",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "subject": "initiator",
+                    "field": "faction",
+                    "is": "FACTION_SECURITY"
+                  },
+                  {
+                    "subject": "passive",
+                    "field": "faction",
+                    "is": "FACTION_REVOLUTION"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "subject": "initiator",
+                    "field": "faction",
+                    "is": "FACTION_REVOLUTION"
+                  },
+                  {
+                    "subject": "passive",
+                    "field": "faction",
+                    "is": "FACTION_SECURITY"
+                  }
+                ]
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.news.sec_and_rev.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.news.sec_and_rev.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.news.sec_and_rev.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.news.sec_and_rev.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.news.sec_and_rev.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "same_faction",
+          "when": {
+            "all": [
+              {
+                "subject": "initiator",
+                "field": "faction",
+                "is": "passive"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.news.same_faction.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.news.same_faction.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.news.same_faction.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.news.same_faction.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.news.same_faction.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.topic.news.pre"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.news.post"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.topic.give_up"
+          }
+        ]
+      }
+    },
+    "lottery": {
+      "branches": [
+        {
+          "id": "upper_critique",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_UPPER_LEVEL"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.lottery.upper_critique.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.lottery.upper_critique.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.lottery.upper_critique.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.lottery.upper_critique.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.lottery.upper_critique.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "gambler_peers",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_BLACK_MARKET"
+              },
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_LOWER_LEVEL"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.lottery.gambler_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.lottery.gambler_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.lottery.gambler_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.lottery.gambler_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.lottery.gambler_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.lottery.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.lottery.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.lottery.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.lottery.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.lottery.default.failure.1"
+          }
+        ]
+      }
+    },
+    "cassette_music": {
+      "branches": [
+        {
+          "id": "security_check",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_SECURITY"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.cassette_music.security_check.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.cassette_music.security_check.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.cassette_music.security_check.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.cassette_music.security_check.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.cassette_music.security_check.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "music_fanatics",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "experience",
+                "is": "exp.music_lover"
+              },
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_BLACK_MARKET"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.cassette_music.music_fanatics.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.cassette_music.music_fanatics.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.cassette_music.music_fanatics.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.cassette_music.music_fanatics.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.cassette_music.music_fanatics.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.cassette_music.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.cassette_music.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.cassette_music.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.cassette_music.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.cassette_music.default.failure.1"
+          }
+        ]
+      }
+    },
+    "perfume_scent": {
+      "branches": [
+        {
+          "id": "lower_shock",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_LOWER_LEVEL"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "worker"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.perfume_scent.lower_shock.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.perfume_scent.lower_shock.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.perfume_scent.lower_shock.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.perfume_scent.lower_shock.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.perfume_scent.lower_shock.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "party_insiders",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "experience",
+                "is": "exp.party_animal"
+              },
+              {
+                "subject": "passive",
+                "field": "experience",
+                "is": "exp.playboy"
+              },
+              {
+                "subject": "passive",
+                "field": "sideJob",
+                "is": "side.celebrity"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.perfume_scent.party_insiders.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.perfume_scent.party_insiders.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.perfume_scent.party_insiders.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.perfume_scent.party_insiders.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.perfume_scent.party_insiders.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.perfume_scent.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.perfume_scent.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.perfume_scent.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.perfume_scent.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.perfume_scent.default.failure.1"
+          }
+        ]
+      }
+    },
+    "dream_scape": {
+      "branches": [
+        {
+          "id": "security_warning",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_SECURITY"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.dream_scape.security_warning.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.dream_scape.security_warning.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.dream_scape.security_warning.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.dream_scape.security_warning.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.dream_scape.security_warning.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "dream_sharers",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_LOWER_LEVEL"
+              },
+              {
+                "subject": "passive",
+                "field": "experience",
+                "is": "exp.addict"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.dream_scape.dream_sharers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.dream_scape.dream_sharers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.dream_scape.dream_sharers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.dream_scape.dream_sharers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.dream_scape.dream_sharers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.dream_scape.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.dream_scape.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.dream_scape.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.dream_scape.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.dream_scape.default.failure.1"
+          }
+        ]
+      }
+    },
+    "tobacco": {
+      "branches": [
+        {
+          "id": "security_patrol",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_SECURITY"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.tobacco.security_patrol.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tobacco.security_patrol.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tobacco.security_patrol.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.tobacco.security_patrol.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tobacco.security_patrol.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "same_faction",
+          "when": {
+            "all": [
+              {
+                "subject": "initiator",
+                "field": "faction",
+                "is": "passive"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.tobacco.same_faction.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tobacco.same_faction.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tobacco.same_faction.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.tobacco.same_faction.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tobacco.same_faction.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.tobacco.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.tobacco.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.tobacco.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.tobacco.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.tobacco.default.failure.1"
+          }
+        ]
+      }
+    },
+    "tools": {
+      "branches": [
+        {
+          "id": "gunsmith_peer",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "artisan_gunsmith"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "artisan_inventor"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "retired_gunsmith"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.tools.gunsmith_peer.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tools.gunsmith_peer.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tools.gunsmith_peer.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.tools.gunsmith_peer.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tools.gunsmith_peer.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "mechanic_peers",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "artisan_inventor"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "artisan_scrapper"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "worker"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.tools.mechanic_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tools.mechanic_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tools.mechanic_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.tools.mechanic_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.tools.mechanic_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.tools.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.tools.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.tools.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.tools.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.tools.default.failure.1"
+          }
+        ]
+      }
+    },
+    "rations": {
+      "branches": [
+        {
+          "id": "chef_critique",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "corporate_chef"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.rations.chef_critique.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.rations.chef_critique.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.rations.chef_critique.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.rations.chef_critique.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.rations.chef_critique.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "lower_peers",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_LOWER_LEVEL"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.rations.lower_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.rations.lower_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.rations.lower_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.rations.lower_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.rations.lower_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.rations.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.rations.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.rations.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.rations.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.rations.default.failure.1"
+          }
+        ]
+      }
+    },
+    "night_shift": {
+      "branches": [
+        {
+          "id": "security_worker_empathy",
+          "when": {
+            "any": [
+              {
+                "subject": "initiator",
+                "field": "faction",
+                "is": "FACTION_SECURITY"
+              },
+              {
+                "subject": "initiator",
+                "field": "job",
+                "is": [
+                  "miner",
+                  "worker"
+                ]
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.night_shift.security_worker_empathy.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.night_shift.security_worker_empathy.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.night_shift.security_worker_empathy.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.night_shift.security_worker_empathy.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.night_shift.security_worker_empathy.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "shift_peers",
+          "when": {
+            "any": [
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "worker"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "miner"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "staff_nurse"
+              },
+              {
+                "subject": "passive",
+                "field": "job",
+                "is": "staff_foreman"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.night_shift.shift_peers.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.night_shift.shift_peers.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.night_shift.shift_peers.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.night_shift.shift_peers.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.night_shift.shift_peers.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.night_shift.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.night_shift.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.night_shift.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.night_shift.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.night_shift.default.failure.1"
+          }
+        ]
+      }
+    },
+    "defense": {
+      "branches": [
+        {
+          "id": "security_inspection",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_SECURITY"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.defense.security_inspection.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.defense.security_inspection.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.defense.security_inspection.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.defense.security_inspection.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.defense.security_inspection.failure.1"
+            }
+          ]
+        },
+        {
+          "id": "lower_neighbors",
+          "when": {
+            "all": [
+              {
+                "subject": "passive",
+                "field": "faction",
+                "is": "FACTION_LOWER_LEVEL"
+              }
+            ]
+          },
+          "initiate": [
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.defense.lower_neighbors.initiate.1"
+            },
+            {
+              "speaker": "passive",
+              "key": "salon.talk.defense.lower_neighbors.initiate.2"
+            }
+          ],
+          "success": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.defense.lower_neighbors.success.1"
+            },
+            {
+              "speaker": "initiator",
+              "key": "salon.talk.defense.lower_neighbors.success.2"
+            }
+          ],
+          "failure": [
+            {
+              "speaker": "passive",
+              "key": "salon.talk.defense.lower_neighbors.failure.1"
+            }
+          ]
+        }
+      ],
+      "default": {
+        "initiate": [
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.defense.default.initiate.1"
+          },
+          {
+            "speaker": "passive",
+            "key": "salon.talk.defense.default.initiate.2"
+          }
+        ],
+        "success": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.defense.default.success.1"
+          },
+          {
+            "speaker": "initiator",
+            "key": "salon.talk.defense.default.success.2"
+          }
+        ],
+        "failure": [
+          {
+            "speaker": "passive",
+            "key": "salon.talk.defense.default.failure.1"
+          }
+        ]
+      }
+    }
+  }
+}

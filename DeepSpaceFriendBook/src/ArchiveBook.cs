@@ -7,8 +7,6 @@ internal static class ArchiveBook
 {
 	private const int RowsPerPage = 4;
 
-	private const float PageW = 314f;
-
 	private const string Ink = "#3b3327";
 
 	private const string Red = "#a8322a";
@@ -21,19 +19,49 @@ internal static class ArchiveBook
 
 	private const string CallPrefix = "rr_call_";
 
+	private const string FilePrefix = "rr_file_";
+
 	private const string UncallPrefix = "rr_uncall_";
 
 	private const string FilterPrefix = "rr_filter_";
 
-	private const string RulePrefix = "rr_rule_";
-
 	private const string TestPrefix = "rr_test_";
 
-	private const int RulesPerPage = 7;
+	private const string CommissionPrefix = "rr_comm_";
+
+	internal const string GotoPrefix = "rr_goto_";
+
+	private const string SortMetAction = "rr_sort_met";
+
+	private const string SortFavorAction = "rr_sort_favor";
+
+	private const string SortJobAction = "rr_sort_job";
+
+	private const string SortAscAction = "rr_sort_asc";
+
+	private const string SortDescAction = "rr_sort_desc";
+
+	private enum SortMode
+	{
+		MetTime,
+		Favor,
+		JobList
+	}
+
+	private sealed class OrderSectionLink
+	{
+		internal string Title;
+
+		internal int Page;
+	}
 
 	private static int _filter;
 
 	private static string _confirming;
+
+	private static SortMode _sortMode;
+
+	private static bool _sortDescending;
 
 	internal static void Fill(PaperBookData data)
 	{
@@ -49,6 +77,7 @@ internal static class ArchiveBook
 			{
 				Log.Msg("档案簿刷新：写入 " + list.Count + " 位熟客（注册表 " + Registry.Count + " 份）");
 			}
+			int rosterStart = data.pages.Count;
 			if (list.Count == 0)
 			{
 				AddEmptyPage(data);
@@ -67,10 +96,32 @@ internal static class ArchiveBook
 					data.pages.Add(paperPageData);
 				}
 			}
-			AddOrderCatalogPages(data);
+			List<OrderSectionLink> orderLinks = AddOrderCatalogPages(data);
+			int guideIndex = ArchiveGuide.AddPages(data);
+			int testPage = -1;
 			if (Settings.TestMode)
 			{
+				int beforeTest = data.pages.Count;
 				AddTestPage(data);
+				if (data.pages.Count > beforeTest)
+				{
+					testPage = beforeTest;
+				}
+			}
+			// 目录按钮与页码都按最终的双开页编号；单页内容先照常生成，最后再两页一拼。
+			int rosterPage = ArchiveSpreadLayout.ToSpreadPage(rosterStart + 1);
+			foreach (OrderSectionLink link in orderLinks)
+			{
+				link.Page = ArchiveSpreadLayout.ToSpreadPage(link.Page + 1);
+			}
+			int finalTestPage = testPage >= 0 ? ArchiveSpreadLayout.ToSpreadPage(testPage + 1) : -1;
+			int finalGuidePage = guideIndex >= 0 ? ArchiveSpreadLayout.ToSpreadPage(guideIndex + 1) : -1;
+			PaperPageData indexPage = BuildIndexPage(rosterPage, orderLinks, finalTestPage, finalGuidePage);
+			data.pages.Insert(0, indexPage);
+			ArchiveSpreadLayout.Pack(data);
+			for (int i = 1; i < data.pages.Count; i++)
+			{
+				data.pages[i].elements.Add(Button(GotoPrefix + "0", 4f, 14f, 38f, 16f, L10n.T("ui.archive.directory")));
 			}
 		}
 		catch (Exception ex)
@@ -89,17 +140,84 @@ internal static class ArchiveBook
 				list.Add(item);
 			}
 		}
-		list.Sort(delegate(Profile a, Profile b)
-		{
-			int num = ((a.metDay > 0) ? a.metDay : int.MaxValue);
-			int num2 = ((b.metDay > 0) ? b.metDay : int.MaxValue);
-			if (num != num2)
-			{
-				return num.CompareTo(num2);
-			}
-			return (a.favor != b.favor) ? b.favor.CompareTo(a.favor) : string.CompareOrdinal(a.displayName, b.displayName);
-		});
+		list.Sort(CompareProfiles);
 		return list;
+	}
+
+	private static int CompareProfiles(Profile a, Profile b)
+	{
+		int primary = 0;
+		switch (_sortMode)
+		{
+		case SortMode.Favor:
+			primary = a.favor.CompareTo(b.favor);
+			if (primary != 0)
+			{
+				return _sortDescending ? -primary : primary;
+			}
+			break;
+		case SortMode.JobList:
+			primary = CompareJobListOrder(a, b);
+			if (primary != 0)
+			{
+				return primary;
+			}
+			break;
+		default:
+			primary = CompareMetDayOrder(a, b);
+			if (primary != 0)
+			{
+				return primary;
+			}
+			break;
+		}
+		if (a.favor != b.favor)
+		{
+			return b.favor.CompareTo(a.favor);
+		}
+		int metOrder = CompareMetDayAscending(a, b);
+		if (metOrder != 0)
+		{
+			return metOrder;
+		}
+		return string.CompareOrdinal(a.displayName, b.displayName);
+	}
+
+	private static int CompareMetDayOrder(Profile a, Profile b)
+	{
+		bool knownA = a.metDay > 0;
+		bool knownB = b.metDay > 0;
+		if (knownA != knownB)
+		{
+			return knownA ? -1 : 1;
+		}
+		int order = a.metDay.CompareTo(b.metDay);
+		return _sortDescending ? -order : order;
+	}
+
+	private static int CompareMetDayAscending(Profile a, Profile b)
+	{
+		bool knownA = a.metDay > 0;
+		bool knownB = b.metDay > 0;
+		if (knownA != knownB)
+		{
+			return knownA ? -1 : 1;
+		}
+		return a.metDay.CompareTo(b.metDay);
+	}
+
+	private static int CompareJobListOrder(Profile a, Profile b)
+	{
+		int orderA = Jobs.ListOrder(a.jobId);
+		int orderB = Jobs.ListOrder(b.jobId);
+		bool knownA = orderA != int.MaxValue;
+		bool knownB = orderB != int.MaxValue;
+		if (knownA != knownB)
+		{
+			return knownA ? -1 : 1;
+		}
+		int order = orderA.CompareTo(orderB);
+		return _sortDescending ? -order : order;
 	}
 
 	private static void AddEmptyPage(PaperBookData data)
@@ -111,12 +229,180 @@ internal static class ArchiveBook
 		data.pages.Add(paperPageData);
 	}
 
-	private static void AddOrderCatalogPages(PaperBookData data)
+	private static PaperPageData BuildIndexPage(int rosterPage, List<OrderSectionLink> orderLinks, int testPage, int guidePage)
 	{
+		PaperPageData paperPageData = new PaperPageData();
+		paperPageData.name = "Index";
+		paperPageData.elements.Add(Text(16f, 14f, 254f, 26f, L10n.T("ui.archive.index_title"), "serif_title", "center", "#3b3327"));
+		paperPageData.elements.Add(Line(24f, 44f, 290f, 44f));
+		try
+		{
+			float y = 50f;
+			bool roomAvailable = PlayerStore.Instance != null && PlayerStore.Instance.isAfterhoursIntroduced && AfterhourLocation.Get("commission_room") != null && CommissionRoomUnlock.Unlocked;
+			if (roomAvailable)
+			{
+				paperPageData.elements.Add(Button("rr_room_enter", 50f, y, 214f, 24f, L10n.T("ui.commission.room_direct_enter")));
+				y += 30f;
+				paperPageData.elements.Add(Text(20f, y, 274f, 16f, L10n.T("ui.commission.room_hint"), "caption", "center", "#3b3327", 7f));
+				y += 17f;
+				paperPageData.elements.Add(Text(20f, y, 274f, 26f, L10n.T("ui.commission.room_direct_hint"), "caption", "center", "#8a7a63", 6.5f));
+				y += 30f;
+			}
+			paperPageData.elements.Add(Text(20f, y, 274f, 14f, SalonSystem.ArchiveSummary(), "caption", "left", "#8a7a63", 6.3f));
+			y += 16f;
+			AddSectionTitle(paperPageData, ref y, L10n.T("ui.archive.reservation_title"));
+			List<Profile> reservations = NightOuting.TodayReservations();
+			if (reservations.Count == 0)
+			{
+				paperPageData.elements.Add(Text(20f, y, 274f, 14f, L10n.T("ui.archive.reservation_empty"), "caption", "center", "#8a7a63", 7f));
+				y += 16f;
+			}
+			else
+			{
+				int count = Math.Min(3, reservations.Count);
+				for (int i = 0; i < count; i++)
+				{
+					Profile profile = reservations[i];
+					string location = "";
+					try
+					{
+						NightLocation nightLocation = NightOuting.FindLocation(profile.nightInviteLocation);
+						location = nightLocation?.Title ?? profile.nightInviteLocation ?? "";
+					}
+					catch
+					{
+					}
+					paperPageData.elements.Add(Text(24f, y, 266f, 14f, L10n.F("ui.archive.reservation_row", i + 1, profile.displayName, location), "body", "left", "#3b3327", 7.2f));
+					y += 15f;
+				}
+			}
+			y += 4f;
+			AddSectionTitle(paperPageData, ref y, L10n.T("ui.archive.jump_title"));
+			bool hasGuide = guidePage >= 0;
+			bool hasTest = testPage >= 0;
+			if (hasGuide && hasTest)
+			{
+				// 测试模式下这一行要放三个入口，缩小按钮和字号，避免把目录页挤出纸面。
+				paperPageData.elements.Add(Button(GotoPrefix + rosterPage, 20f, y, 86f, 16f, DirectoryPageLabel(L10n.T("ui.archive.directory.roster"), rosterPage), 6.5f));
+				paperPageData.elements.Add(Button(GotoPrefix + guidePage, 112f, y, 86f, 16f, DirectoryPageLabel(L10n.T("ui.guide.index.title"), guidePage), 6.5f));
+				paperPageData.elements.Add(Button(GotoPrefix + testPage, 204f, y, 86f, 16f, DirectoryPageLabel(L10n.T("ui.archive.directory.test"), testPage), 6.5f));
+			}
+			else
+			{
+				paperPageData.elements.Add(Button(GotoPrefix + rosterPage, 20f, y, 130f, 16f, DirectoryPageLabel(L10n.T("ui.archive.directory.roster"), rosterPage)));
+				if (hasGuide)
+				{
+					paperPageData.elements.Add(Button(GotoPrefix + guidePage, 164f, y, 130f, 16f, DirectoryPageLabel(L10n.T("ui.guide.index.title"), guidePage)));
+				}
+				else if (hasTest)
+				{
+					paperPageData.elements.Add(Button(GotoPrefix + testPage, 164f, y, 130f, 16f, DirectoryPageLabel(L10n.T("ui.archive.directory.test"), testPage)));
+				}
+			}
+			y += 20f;
+			if (orderLinks != null && orderLinks.Count > 0)
+			{
+				paperPageData.elements.Add(Text(20f, y, 274f, 12f, L10n.T("ui.archive.directory.orders"), "caption", "left", "#3b3327", 7.5f));
+				y += 14f;
+				for (int i = 0; i < orderLinks.Count; i++)
+				{
+					OrderSectionLink link = orderLinks[i];
+					int column = i % 2;
+					float x = ((column == 0) ? 20f : 164f);
+					paperPageData.elements.Add(Button(GotoPrefix + link.Page, x, y, 130f, 16f, DirectoryPageLabel(link.Title, link.Page)));
+					if (column == 1 || i == orderLinks.Count - 1)
+					{
+						y += 20f;
+					}
+				}
+				y += 2f;
+			}
+			else
+			{
+				y += 6f;
+			}
+			AddSectionTitle(paperPageData, ref y, L10n.T("ui.archive.sort.title"));
+			paperPageData.elements.Add(Button(SortMetAction, 20f, y, 88f, 16f, SortModeLabel(SortMode.MetTime)));
+			paperPageData.elements.Add(Button(SortFavorAction, 110f, y, 88f, 16f, SortModeLabel(SortMode.Favor)));
+			paperPageData.elements.Add(Button(SortJobAction, 200f, y, 88f, 16f, SortModeLabel(SortMode.JobList)));
+			y += 20f;
+			paperPageData.elements.Add(Button(SortAscAction, 20f, y, 88f, 16f, SortDirectionLabel(ascending: true)));
+			paperPageData.elements.Add(Button(SortDescAction, 110f, y, 88f, 16f, SortDirectionLabel(ascending: false)));
+			y += 20f;
+			try
+			{
+				TradeTraits.Summary trade = TradeTraits.Current();
+				if (!trade.HasAny)
+				{
+					PaperElementData tradeNone = Text(20f, y, 274f, 11f, L10n.T("ui.archive.trade.none"), "body", "left", "#3b3327", 6.3f);
+					tradeNone.wrap = false;
+					paperPageData.elements.Add(tradeNone);
+				}
+				else
+				{
+					PaperElementData tradeFavor = Text(20f, y, 274f, 11f, L10n.F("ui.archive.trade.favor", Favor.Format(trade.InitialFavor), Favor.Format(trade.VisitFavor), Favor.Format(trade.DealFavor), Favor.Format(trade.CrimeReductionPercent)), "body", "left", "#3b3327", 6.3f);
+					tradeFavor.wrap = false;
+					paperPageData.elements.Add(tradeFavor);
+					PaperElementData tradeBudget = Text(20f, y + 12f, 274f, 11f, L10n.F("ui.archive.trade.budget", Favor.Format(trade.LowerBudgetPercent), Favor.Format(trade.UpperBudgetPercent), Favor.Format(trade.BlackMarketBudgetPercent), Favor.Format(trade.SecurityBudgetPercent), Favor.Format(trade.RevolutionBudgetPercent)), "body", "left", "#3b3327", 6.3f);
+					tradeBudget.wrap = false;
+					paperPageData.elements.Add(tradeBudget);
+				}
+			}
+			catch (Exception ex)
+			{
+				Log.Warn("生成交易特质加成摘要失败：" + ex.Message);
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("生成档案目录页失败：" + ex.Message);
+		}
+		return paperPageData;
+	}
+
+	private static void AddSectionTitle(PaperPageData page, ref float y, string title)
+	{
+		page.elements.Add(Text(20f, y, 274f, 14f, title, "body", "left", "#3b3327", 9f));
+		y += 18f;
+	}
+
+	internal static string DirectoryPageLabel(string title, int pageIndex)
+	{
+		return L10n.F("ui.archive.directory.page", title, pageIndex + 1);
+	}
+
+	private static string SortModeLabel(SortMode mode)
+	{
+		string text;
+		switch (mode)
+		{
+		case SortMode.Favor:
+			text = L10n.T("ui.archive.sort.favor");
+			break;
+		case SortMode.JobList:
+			text = L10n.T("ui.archive.sort.job");
+			break;
+		default:
+			text = L10n.T("ui.archive.sort.met");
+			break;
+		}
+		return (_sortMode == mode) ? ("【" + text + "】") : text;
+	}
+
+	private static string SortDirectionLabel(bool ascending)
+	{
+		string text = L10n.T(ascending ? "ui.archive.sort.asc" : "ui.archive.sort.desc");
+		return (_sortDescending == !ascending) ? ("【" + text + "】") : text;
+	}
+
+	private static List<OrderSectionLink> AddOrderCatalogPages(PaperBookData data)
+	{
+		List<OrderSectionLink> links = new List<OrderSectionLink>();
 		try
 		{
 			foreach (SideJobTemplates.CatalogSection section in SideJobTemplates.Catalog())
 			{
+				int firstPage = data.pages.Count;
 				int pages = Math.Max(1, (section.Lines.Count + 8) / 9);
 				for (int pageIndex = 0; pageIndex < pages; pageIndex++)
 				{
@@ -139,38 +425,60 @@ internal static class ArchiveBook
 					}
 					data.pages.Add(paperPageData);
 				}
+				links.Add(new OrderSectionLink
+				{
+					Title = section.Title,
+					Page = firstPage
+				});
 			}
 		}
 		catch (Exception ex)
 		{
 			Log.Error("生成电话订货表失败", ex);
 		}
+		return links;
 	}
 
 	private static void AddTestPage(PaperBookData data)
 	{
 		try
 		{
-			PaperPageData paperPageData = new PaperPageData();
-			paperPageData.name = "Test";
-			paperPageData.elements.Add(Text(16f, 14f, 254f, 26f, L10n.T("ui.8af5f84d2013"), "serif_title", "center", "#3b3327"));
-			paperPageData.elements.Add(Line(24f, 44f, 290f, 44f));
-			paperPageData.elements.Add(Text(20f, 50f, 274f, 22f, L10n.T("ui.271216434555"), "caption", "center", "#8a7a63", 6.5f));
+			AddTestPage(data, 1);
+			AddTestPage(data, 2);
+		}
+		catch (Exception ex)
+		{
+			Log.Error("生成快速测试页失败", ex);
+		}
+	}
+
+	private static void AddTestPage(PaperBookData data, int part)
+	{
+		bool second = part == 2;
+		PaperPageData paperPageData = new PaperPageData();
+		paperPageData.name = second ? "Test 2" : "Test";
+		paperPageData.elements.Add(Text(16f, 14f, 254f, 26f, L10n.T(second ? "ui.test.page2_title" : "ui.8af5f84d2013"), "serif_title", "center", "#3b3327"));
+		paperPageData.elements.Add(Line(24f, 44f, 290f, 44f));
+		paperPageData.elements.Add(Text(20f, 50f, 274f, 22f, L10n.T(second ? "ui.test.page2_hint" : "ui.271216434555"), "caption", "center", "#8a7a63", 6.5f));
+		if (!second)
+		{
 			AddTestButton(paperPageData, "rr_test_sidejob", 78f, L10n.F("ui.4c7c7cde7800", QuickTest.SideJobLabel()));
 			AddTestButton(paperPageData, "rr_test_experience", 108f, L10n.F("ui.cd6a20986afa", QuickTest.ExperienceLabel()));
 			AddTestButton(paperPageData, "rr_test_spawn", 138f, L10n.T("ui.c046d95eb20d"));
 			AddTestButton(paperPageData, "rr_test_favor", 168f, L10n.T("ui.c428af575b37"));
 			AddTestButton(paperPageData, "rr_test_side", 198f, L10n.T("ui.0064e5101012"));
 			AddTestButton(paperPageData, "rr_test_exp", 228f, L10n.T("ui.4109d8a7e06c"));
-			AddTestButton(paperPageData, "rr_test_book", 258f, L10n.T("ui.14b919123fc9"));
-			AddTestButton(paperPageData, "rr_test_export", 288f, L10n.T("ui.b966d40cb75d"));
-			AddTestButton(paperPageData, "rr_test_invite", 318f, L10n.T("ui.25b535739caa"));
-			data.pages.Add(paperPageData);
 		}
-		catch (Exception ex)
+		else
 		{
-			Log.Error("生成快速测试页失败", ex);
+			AddTestButton(paperPageData, "rr_test_book", 78f, L10n.T("ui.14b919123fc9"));
+			AddTestButton(paperPageData, "rr_test_export", 108f, L10n.T("ui.b966d40cb75d"));
+			AddTestButton(paperPageData, "rr_test_invite", 138f, L10n.T("ui.25b535739caa"));
+			AddTestButton(paperPageData, "rr_test_commission", 168f, L10n.T("ui.test.commission_start"));
+			AddTestButton(paperPageData, "rr_test_commission_target", 198f, L10n.T("ui.test.commission_target"));
+			AddTestButton(paperPageData, "rr_test_reroll_traits", 228f, L10n.T("ui.test.reroll_all_traits"));
 		}
+		data.pages.Add(paperPageData);
 	}
 
 	private static void AddTestButton(PaperPageData page, string action, float y, string label)
@@ -189,51 +497,7 @@ internal static class ArchiveBook
 		});
 	}
 
-	private static void AddRulePages(PaperBookData data)
-	{
-		try
-		{
-			RegularRules.EnsureReady();
-			List<KeyValuePair<string, string>> list = RegularRules.Catalog();
-			if (list.Count == 0)
-			{
-				return;
-			}
-			int num = 0;
-			foreach (KeyValuePair<string, string> item in list)
-			{
-				if (RegularRules.IsAllowed(item.Key))
-				{
-					num++;
-				}
-			}
-			for (int i = 0; i < list.Count; i += RulesPerPage)
-			{
-				PaperPageData paperPageData = new PaperPageData();
-				paperPageData.name = "Rules " + (data.pages.Count + 1);
-				paperPageData.elements.Add(Text(16f, 14f, 254f, 26f, L10n.T("ui.96150ed5a7d9"), "serif_title", "center", "#3b3327"));
-				paperPageData.elements.Add(Line(24f, 44f, 290f, 44f));
-				paperPageData.elements.Add(Text(20f, 50f, 274f, 22f, L10n.T("ui.cf3bc11f86bf"), "caption", "center", "#8a7a63", 6.5f));
-				paperPageData.elements.Add(Text(20f, 68f, 274f, 12f, L10n.F("ui.6859f248712a", num, list.Count), "caption", "center", "#3b3327", 6.5f));
-				for (int j = 0; j < RulesPerPage && i + j < list.Count; j++)
-				{
-					KeyValuePair<string, string> keyValuePair = list[i + j];
-					float num2 = 84f + (float)j * 30f;
-					bool flag = RegularRules.IsAllowed(keyValuePair.Key);
-					paperPageData.elements.Add(Text(20f, num2, 196f, 13f, keyValuePair.Value, "body", "left", flag ? "#2f5d3a" : "#6d6156", 8f));
-					paperPageData.elements.Add(Text(20f, num2 + 13f, 196f, 10f, keyValuePair.Key, "caption", "left", "#8a7a63", 5.5f));
-					paperPageData.elements.Add(Button(RulePrefix + keyValuePair.Key, 218f, num2, 76f, 17f, flag ? L10n.T("ui.9357a0c56c38") : L10n.T("ui.5d5c706bafa9")));
-				}
-				data.pages.Add(paperPageData);
-			}
-		}
-		catch (Exception ex)
-		{
-			Log.Error("生成顾客规则页失败", ex);
-		}
-	}
-
-	private static void AddHeader(PaperPageData page)	{
+	internal static void AddHeader(PaperPageData page)	{
 		page.elements.Add(Text(16f, 14f, 254f, 26f, L10n.T("ui.ad15ebc1cf23"), "serif_title", "center", "#3b3327"));
 		page.elements.Add(Line(24f, 44f, 290f, 44f));
 		float num = 20f;
@@ -300,7 +564,7 @@ internal static class ArchiveBook
 		string color = "#3b3327";
 		float fontSize = ((p.displayName.Length > 10) ? 8f : ((p.displayName.Length > 7) ? 10f : 12f));
 		page.elements.Add(Text(24f, num, 196f, 18f, p.displayName, "handwritten", "left", color, fontSize));
-		string text = Names.FactionDisplayName(p.faction) + "・" + Jobs.Name(p.jobId) + "\u3000" + L10n.T("ui.eb6af1eb0d5a") + " " + p.favor + "\u3000" + StatusText(p);
+		string text = Names.FactionDisplayName(p.faction) + "・" + Jobs.Name(p.jobId) + "\u3000" + L10n.T("ui.eb6af1eb0d5a") + " " + Favor.Format(p.favor) + "\u3000" + StatusText(p);
 		page.elements.Add(Text(24f, num + 19f, 198f, 13f, text, "caption", "left", color, 7f));
 		string text2 = L10n.T("ui.a990159868ff") + " " + p.visits + "\u3000" + L10n.T("ui.6d8d1d738a57") + " " + p.trades + ("\u3000" + L10n.T("ui.91efa1dbba71") + " " + p.gracePoints) + ((p.phoneNumber > 0) ? ("\u3000" + L10n.T("ui.53e8684fa21e") + " " + p.phoneNumber) : "");
 		page.elements.Add(Text(24f, num + 33f, 198f, 13f, text2, "caption", "left", color, 7f));
@@ -317,6 +581,11 @@ internal static class ArchiveBook
 			page.elements.Add(Button("rr_exp_" + p.id, 262f, num + 60f, 17f, 11f, L10n.T("ui.7fc49618df51")));
 			page.elements.Add(Button("rr_invite_" + p.id, 281f, num + 60f, 17f, 11f, L10n.T("ui.test_invite")));
 		}
+		if (Settings.TestMode && CommissionSystem.IsTargetCandidate(p))
+		{
+			page.elements.Add(Button(CommissionPrefix + p.id, 236f, num + 38f, 52f, 15f, L10n.T("ui.commission.show")));
+		}
+		page.elements.Add(Button(FilePrefix + p.id, 236f, num + 20f, 52f, 17f, L10n.T("ui.dossier.button")));
 		bool num3 = _confirming == p.id;
 		if (num3)
 		{
@@ -345,7 +614,7 @@ internal static class ArchiveBook
 		return false;
 	}
 
-	private static PaperElementData Button(string action, float x, float y, float w, float h, string text)
+	private static PaperElementData Button(string action, float x, float y, float w, float h, string text, float fontSize = 8f)
 	{
 		return new PaperElementData
 		{
@@ -356,7 +625,7 @@ internal static class ArchiveBook
 			w = w,
 			h = h,
 			style = "button",
-			fontSize = 8f,
+			fontSize = fontSize,
 			text = text
 		};
 	}
@@ -415,6 +684,34 @@ internal static class ArchiveBook
 		}
 		try
 		{
+			for (int i = 0; i < ui.PageCount; i++)
+			{
+				int page = i;
+				ui.OnAction(GotoPrefix + i, delegate
+				{
+					ui.FlipTo(page);
+				});
+			}
+			ui.OnAction(SortMetAction, delegate
+			{
+				OnSortClicked(SortMode.MetTime);
+			});
+			ui.OnAction(SortFavorAction, delegate
+			{
+				OnSortClicked(SortMode.Favor);
+			});
+			ui.OnAction(SortJobAction, delegate
+			{
+				OnSortClicked(SortMode.JobList);
+			});
+			ui.OnAction(SortAscAction, delegate
+			{
+				OnSortDirection(false);
+			});
+			ui.OnAction(SortDescAction, delegate
+			{
+				OnSortDirection(true);
+			});
 			foreach (Profile item in Registry.All)
 			{
 				if (item != null && !string.IsNullOrEmpty(item.id))
@@ -436,6 +733,18 @@ internal static class ArchiveBook
 					{
 						OnUncallClicked(id);
 					});
+					ui.OnAction(CommissionPrefix + id, delegate
+					{
+						if (!Settings.TestMode)
+						{
+							return;
+						}
+						CommissionSystem.ShowSlip(Registry.Get(id));
+					});
+					ui.OnAction(FilePrefix + id, delegate
+					{
+						ProfileDossier.Open(id);
+					});
 				}
 			}
 			for (int i = 0; i < 6; i++)
@@ -446,15 +755,19 @@ internal static class ArchiveBook
 					OnFilterClicked(v);
 				});
 			}
+			ui.OnAction("rr_room_enter", delegate
+			{
+				CommissionSystem.TryEnterMeetingRoomDirect();
+			});
 			ui.OnAction("rr_test_sidejob", delegate
 			{
 				QuickTest.CycleSideJob();
-				Notebook.RefreshBook();
+				Notebook.RefreshBookNow();
 			});
 			ui.OnAction("rr_test_experience", delegate
 			{
 				QuickTest.CycleExperience();
-				Notebook.RefreshBook();
+				Notebook.RefreshBookNow();
 			});
 			ui.OnAction("rr_test_exp", delegate
 			{
@@ -484,6 +797,18 @@ internal static class ArchiveBook
 			{
 				QuickTest.TestInvite();
 			});
+			ui.OnAction("rr_test_commission", delegate
+			{
+				QuickTest.ForceCommission();
+			});
+			ui.OnAction("rr_test_commission_target", delegate
+			{
+				QuickTest.ForceCommissionTarget();
+			});
+			ui.OnAction("rr_test_reroll_traits", delegate
+			{
+				QuickTest.RerollAllTraits();
+			});
 			foreach (Profile item in Registry.All)
 			{
 				if (item != null && !string.IsNullOrEmpty(item.id))
@@ -511,14 +836,6 @@ internal static class ArchiveBook
 					});
 				}
 			}
-			foreach (KeyValuePair<string, string> item2 in RegularRules.Catalog())
-			{
-				string id = item2.Key;
-				ui.OnAction(RulePrefix + id, delegate
-				{
-					OnRuleClicked(id);
-				});
-			}
 		}
 		catch (Exception ex)
 		{
@@ -545,7 +862,7 @@ internal static class ArchiveBook
 			{
 				_confirming = id;
 			}
-			Notebook.RefreshBook();
+			Notebook.RefreshBookNow();
 		}
 		catch (Exception ex)
 		{
@@ -561,7 +878,7 @@ internal static class ArchiveBook
 			{
 				_confirming = null;
 				Log.Msg("已取消删除");
-				Notebook.RefreshBook();
+				Notebook.RefreshBookNow();
 			}
 		}
 		catch (Exception ex)
@@ -583,7 +900,7 @@ internal static class ArchiveBook
 			if (Booked(profile))
 			{
 				StoreUIManager.Instance.Notify(L10n.F("ui.061db5c78057", profile.displayName));
-				Notebook.RefreshBook();
+				Notebook.RefreshBookNow();
 				return;
 			}
 			if (Settings.PhoneBookingsPerDay > 0)
@@ -599,7 +916,7 @@ internal static class ArchiveBook
 				if (num2 >= Settings.PhoneBookingsPerDay)
 				{
 					StoreUIManager.Instance.Notify(L10n.T("ui.5bab7c56a5e4"));
-					Notebook.RefreshBook();
+					Notebook.RefreshBookNow();
 					return;
 				}
 			}
@@ -613,7 +930,7 @@ internal static class ArchiveBook
 			catch
 			{
 			}
-			Notebook.RefreshBook();
+			Notebook.RefreshBookNow();
 		}
 		catch (Exception ex)
 		{
@@ -632,7 +949,7 @@ internal static class ArchiveBook
 			}
 			if (!Booked(p))
 			{
-				Notebook.RefreshBook();
+				Notebook.RefreshBookNow();
 				return;
 			}
 			p.summonedDay = 0;
@@ -665,7 +982,7 @@ internal static class ArchiveBook
 			catch
 			{
 			}
-			Notebook.RefreshBook();
+			Notebook.RefreshBookNow();
 		}
 		catch (Exception ex2)
 		{
@@ -682,7 +999,7 @@ internal static class ArchiveBook
 				_filter = f;
 				_confirming = null;
 				Log.Msg("档案簿筛选：" + FilterLabel(f));
-				Notebook.RefreshBook();
+				Notebook.RefreshBookNow();
 			}
 		}
 		catch (Exception ex)
@@ -691,21 +1008,45 @@ internal static class ArchiveBook
 		}
 	}
 
+	private static void OnSortClicked(SortMode mode)
+	{
+		try
+		{
+			if (_sortMode != mode)
+			{
+				_sortMode = mode;
+				_confirming = null;
+				Log.Msg("档案簿排序：" + SortModeLabel(mode) + " / " + (_sortDescending ? "倒序" : "正序"));
+				Notebook.RefreshBookNow();
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("切换排序失败：" + ex.Message);
+		}
+	}
+
+	private static void OnSortDirection(bool descending)
+	{
+		try
+		{
+			if (_sortDescending != descending)
+			{
+				_sortDescending = descending;
+				_confirming = null;
+				Log.Msg("档案簿排序方向：" + (descending ? "倒序" : "正序"));
+				Notebook.RefreshBookNow();
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("切换排序方向失败：" + ex.Message);
+		}
+	}
+
 	internal static void ResetConfirm()
 	{
 		_confirming = null;
 	}
 
-	private static void OnRuleClicked(string id)
-	{
-		try
-		{
-			RegularRules.SetAllowed(id, !RegularRules.IsAllowed(id));
-			Notebook.RefreshBook();
-		}
-		catch (Exception ex)
-		{
-			Log.Error("切换顾客规则失败", ex);
-		}
-	}
 }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using Newtonsoft.Json.Linq;
-using UnityEngine;
 
 namespace DeepSpaceFriendBook;
 
@@ -24,16 +23,24 @@ internal static class Localization
 
 	private static readonly Dictionary<string, Entry> Entries = new Dictionary<string, Entry>(StringComparer.Ordinal);
 
+	private static readonly Dictionary<string, Entry> RuntimeEntries = new Dictionary<string, Entry>(StringComparer.Ordinal);
+
 	private static bool _loaded;
 
 	private static long _stamp;
 
-	private static float _nextCheck;
-
 	internal static string Get(string id)
 	{
 		Ensure();
-		if (string.IsNullOrEmpty(id) || !Entries.TryGetValue(id, out var entry) || entry.Values.Count == 0)
+		if (string.IsNullOrEmpty(id))
+		{
+			return id;
+		}
+		if (!RuntimeEntries.TryGetValue(id, out var entry) && !Entries.TryGetValue(id, out entry))
+		{
+			return id;
+		}
+		if (entry.Values.Count == 0)
 		{
 			return id;
 		}
@@ -117,7 +124,20 @@ internal static class Localization
 	internal static bool Has(string id)
 	{
 		Ensure();
-		return !string.IsNullOrEmpty(id) && Entries.ContainsKey(id);
+		return !string.IsNullOrEmpty(id) && (RuntimeEntries.ContainsKey(id) || Entries.ContainsKey(id));
+	}
+
+	/// <summary>子模组在运行时注册文本；不会被主模组读档时的本地化重载清掉。</summary>
+	internal static void Register(string id, string zh, string en)
+	{
+		if (string.IsNullOrEmpty(id))
+		{
+			return;
+		}
+		Entry entry = new Entry { Id = id };
+		entry.Values.Add(new KeyValuePair<string, string>("zh", zh ?? ""));
+		entry.Values.Add(new KeyValuePair<string, string>("en", en ?? zh ?? ""));
+		RuntimeEntries[id] = entry;
 	}
 
 	internal static string LanguageKey()
@@ -145,23 +165,33 @@ internal static class Localization
 
 	private static void Ensure()
 	{
-		string folder = FolderPath();
 		if (_loaded)
 		{
-			if (Time.realtimeSinceStartup < _nextCheck)
-			{
-				return;
-			}
-			_nextCheck = Time.realtimeSinceStartup + 1f;
-			if (Stamp(folder) == _stamp)
-			{
-				return;
-			}
+			return;
 		}
 		_loaded = true;
+		string folder = FolderPath();
 		_stamp = Stamp(folder);
-		_nextCheck = Time.realtimeSinceStartup + 1f;
+		LoadFolder(folder);
+	}
+
+	/// <summary>读档时检查一次磁盘上的本地化文件；运行期间不再定时扫描。</summary>
+	internal static void ReloadAtLoad()
+	{
+		string folder = FolderPath();
+		long stamp = Stamp(folder);
+		if (_loaded && stamp == _stamp)
+		{
+			return;
+		}
+		_loaded = true;
+		_stamp = stamp;
 		Entries.Clear();
+		LoadFolder(folder);
+	}
+
+	private static void LoadFolder(string folder)
+	{
 		try
 		{
 			if (!System.IO.Directory.Exists(folder))

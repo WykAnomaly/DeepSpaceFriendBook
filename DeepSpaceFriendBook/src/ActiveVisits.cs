@@ -11,6 +11,8 @@ internal static class ActiveVisits
 		if (client != null && p != null)
 		{
 			Map[client] = p;
+			// 词条到店（如副业/经历）没有走 Adopt，也必须挂上委托单柜台回调。
+			CommissionSystem.AttachCounterHandler(client, p);
 		}
 	}
 

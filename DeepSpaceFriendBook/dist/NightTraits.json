@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "traits": [
+    {
+      "id": "night.cautious",
+      "name": "nighttrait.cautious.name",
+      "description": "nighttrait.cautious.desc",
+      "jobs": [
+        "scavenger"
+      ],
+      "locations": [
+        "dumping_ground"
+      ],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.quick",
+      "name": "nighttrait.quick.name",
+      "description": "nighttrait.quick.desc",
+      "jobs": [
+        "scavenger"
+      ],
+      "locations": [
+        "dumping_ground"
+      ],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.scrap_gold",
+      "name": "nighttrait.scrap_gold.name",
+      "description": "nighttrait.scrap_gold.desc",
+      "jobs": [
+        "scavenger"
+      ],
+      "locations": [
+        "dumping_ground"
+      ],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.scrapper_machine",
+      "name": "nighttrait.scrapper_machine.name",
+      "description": "nighttrait.scrapper_machine.desc",
+      "jobs": [
+        "artisan_scrapper"
+      ],
+      "locations": [
+        "dumping_ground"
+      ],
+      "cooldownDays": 3
+    },
+    {
+      "id": "night.scav_master_side",
+      "name": "nighttrait.scav_master_side.name",
+      "description": "nighttrait.scav_master_side.desc",
+      "sideJobs": [
+        "side.scrap_master"
+      ],
+      "locations": [
+        "dumping_ground"
+      ],
+      "cooldownDays": 5
+    },
+    {
+      "id": "night.module_hunter",
+      "name": "nighttrait.module_hunter.name",
+      "description": "nighttrait.module_hunter.desc",
+      "sideJobs": [
+        "side.mod_enthusiast"
+      ],
+      "locations": [
+        "dumping_ground"
+      ],
+      "cooldownDays": 3
+    },
+    {
+      "id": "night.junk_cash",
+      "name": "nighttrait.junk_cash.name",
+      "description": "nighttrait.junk_cash.desc",
+      "sideJobs": [
+        "side.junk_collector"
+      ],
+      "locations": [
+        "dumping_ground"
+      ],
+      "cooldownDays": 3
+    },
+    {
+      "id": "night.shadow_hand",
+      "name": "nighttrait.shadow_hand.name",
+      "description": "nighttrait.shadow_hand.desc",
+      "jobs": [
+        "thief",
+        "pickpocket"
+      ],
+      "locations": [
+        "zero_dollar_mall"
+      ],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.great_thief",
+      "name": "nighttrait.great_thief.name",
+      "description": "nighttrait.great_thief.desc",
+      "jobs": [
+        "thief",
+        "pickpocket"
+      ],
+      "locations": [
+        "zero_dollar_mall"
+      ],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.fixer",
+      "name": "nighttrait.fixer.name",
+      "description": "nighttrait.fixer.desc",
+      "jobs": [
+        "thief",
+        "pickpocket"
+      ],
+      "locations": [
+        "zero_dollar_mall"
+      ],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.habitual",
+      "name": "nighttrait.habitual.name",
+      "description": "nighttrait.habitual.desc",
+      "jobs": [
+        "thief",
+        "pickpocket"
+      ],
+      "locations": [
+        "zero_dollar_mall"
+      ],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.music_lover",
+      "name": "nighttrait.music_lover.name",
+      "description": "nighttrait.music_lover.desc",
+      "experiences": [
+        "exp.music_lover"
+      ],
+      "locations": [
+        "zero_dollar_mall"
+      ],
+      "cooldownDays": 3
+    },
+    {
+      "id": "night.master_thief",
+      "name": "nighttrait.master_thief.name",
+      "description": "nighttrait.master_thief.desc",
+      "sideJobs": [
+        "side.master_thief"
+      ],
+      "locations": [
+        "zero_dollar_mall"
+      ],
+      "cooldownDays": 5
+    },
+    {
+      "id": "night.good_impression",
+      "name": "nighttrait.good_impression.name",
+      "description": "nighttrait.good_impression.desc",
+      "factions": [
+        "FACTION_LOWER_LEVEL"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.hospitality",
+      "name": "nighttrait.hospitality.name",
+      "description": "nighttrait.hospitality.desc",
+      "factions": [
+        "FACTION_LOWER_LEVEL"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.connections_lower",
+      "name": "nighttrait.connections_lower.name",
+      "description": "nighttrait.connections_lower.desc",
+      "factions": [
+        "FACTION_LOWER_LEVEL"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.salesmanship",
+      "name": "nighttrait.salesmanship.name",
+      "description": "nighttrait.salesmanship.desc",
+      "factions": [
+        "FACTION_UPPER_LEVEL"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.loyal_customer",
+      "name": "nighttrait.loyal_customer.name",
+      "description": "nighttrait.loyal_customer.desc",
+      "factions": [
+        "FACTION_UPPER_LEVEL"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.connections_upper",
+      "name": "nighttrait.connections_upper.name",
+      "description": "nighttrait.connections_upper.desc",
+      "factions": [
+        "FACTION_UPPER_LEVEL"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.connections_black_market",
+      "name": "nighttrait.connections_black_market.name",
+      "description": "nighttrait.connections_black_market.desc",
+      "factions": [
+        "FACTION_BLACK_MARKET"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.connections_security",
+      "name": "nighttrait.connections_security.name",
+      "description": "nighttrait.connections_security.desc",
+      "factions": [
+        "FACTION_SECURITY"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.evidence_cleaner",
+      "name": "nighttrait.evidence_cleaner.name",
+      "description": "nighttrait.evidence_cleaner.desc",
+      "factions": [
+        "FACTION_SECURITY"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.connections_revolution",
+      "name": "nighttrait.connections_revolution.name",
+      "description": "nighttrait.connections_revolution.desc",
+      "factions": [
+        "FACTION_REVOLUTION"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    }
+  ]
+}

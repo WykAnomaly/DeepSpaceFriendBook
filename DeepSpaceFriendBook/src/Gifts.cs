@@ -12,6 +12,10 @@ internal static class Gifts
 
 	private static readonly Dictionary<int, int> SaleAppraised = new Dictionary<int, int>();
 
+	private static readonly string[] SaleDiscountCategories = new string[6] { "discount", "bargainDiscount", "CATEGORY_FREE", "bribeDonation", "confrontSucessDiscount", "bargainBuyingDiscount" };
+
+	private static readonly string[] BuyMarkupCategories = new string[1] { "bargainBuyingMarkup" };
+
 	internal static void CaptureAppraised(GameItem item)
 	{
 		if (item == null)
@@ -61,11 +65,15 @@ internal static class Gifts
 				}
 				return;
 			}
-			profile.gracePoints += value;
-			Registry.SaveMain();
-			Notebook.RefreshBook();
-			Log.Msg("恩惠入账：" + profile.displayName + " +" + value + "（累计 " + profile.gracePoints + "）");
-			// Notify(Lines.GetFormat("grace.gained", value, profile.gracePoints));
+			int grace = GraceFromSavedCredits(value);
+			if (grace <= 0)
+			{
+				return;
+			}
+			profile.gracePoints += grace;
+			DeferredCommit.MarkPersistenceChanged();
+			Log.Msg("恩惠入账：" + profile.displayName + " +" + grace + "（累计 " + profile.gracePoints + "）");
+			// Notify(Lines.GetFormat("grace.gained", grace, profile.gracePoints));
 		}
 		catch (Exception ex)
 		{
@@ -73,9 +81,40 @@ internal static class Gifts
 		}
 	}
 
+	internal static int GraceFromSavedCredits(int savedCredits)
+	{
+		if (savedCredits <= 0)
+		{
+			return 0;
+		}
+		return (int)(savedCredits * Settings.GraceConversionRate);
+	}
+
+	internal static bool HasBuyMarkupFeature(GameItem item)
+	{
+		if (item == null || item.itemFeatures == null)
+		{
+			return false;
+		}
+		foreach (ItemFeature feature in item.itemFeatures)
+		{
+			if (feature == null || feature.isDisabled)
+			{
+				continue;
+			}
+			string category = feature.category ?? "";
+			string id = feature.identifier ?? "";
+			if (category == "bargainBuyingMarkup" || id == "bargainBuyingMarkup")
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	internal static int EstimateBuyBaseline(GameItem item)
 	{
-		return EstimateWithDisabled(item, new string[1] { "bargainBuyingMarkup" });
+		return EstimateWithDisabled(item, BuyMarkupCategories);
 	}
 
 	internal static void OnBuyMarkup(GameItem item, StoreClient client, int paid, int baseline = -1)
@@ -91,20 +130,23 @@ internal static class Gifts
 			{
 				return;
 			}
+			if (baseline == -2 || !HasBuyMarkupFeature(item))
+			{
+				return;
+			}
 			Profile profile = ActiveVisits.Get(client) ?? Arrival.ProfileFromClient(client);
 			if (profile == null)
 			{
 				return;
 			}
-			int appraised = ((baseline >= 0) ? baseline : EstimateWithDisabled(item, new string[1] { "bargainBuyingMarkup" }));
+			int appraised = ((baseline >= 0) ? baseline : EstimateWithDisabled(item, BuyMarkupCategories));
 			int extra = Math.Max(0, paid - appraised);
 			if (extra <= 0)
 			{
 				return;
 			}
 			profile.gracePoints += extra;
-			Registry.SaveMain();
-			Notebook.RefreshBook();
+			DeferredCommit.MarkPersistenceChanged();
 			Notify(Lines.GetFormat("grace.buy_markup", extra, profile.gracePoints));
 			Log.Msg("收购加价恩惠：" + profile.displayName + " +" + extra + "（累计 " + profile.gracePoints + "）");
 		}
@@ -116,7 +158,7 @@ internal static class Gifts
 
 	private static int EstimateAppraised(GameItem item)
 	{
-		return EstimateWithDisabled(item, new string[6] { "discount", "bargainDiscount", "CATEGORY_FREE", "bribeDonation", "confrontSucessDiscount", "bargainBuyingDiscount" });
+		return EstimateWithDisabled(item, SaleDiscountCategories);
 	}
 
 	private static int EstimateWithDisabled(GameItem item, string[] categories)
@@ -180,7 +222,6 @@ internal static class Gifts
 				Favor.OnVisit(profile);
 				profile.gracePoints = 0;
 				profile.lastVisitDay = day;
-				Registry.SaveMain();
 				Log.Msg("回礼到店：" + profile.displayName + "（恩惠目标 " + plan.Target + "）");
 			}
 		}
@@ -213,7 +254,6 @@ internal static class Gifts
 					}
 					Favor.OnVisit(profile);
 					profile.invitePending = false;
-					Registry.SaveMain();
 					Log.Msg("邀请到店：" + profile.displayName);
 				}
 			}
@@ -296,7 +336,7 @@ internal static class Gifts
 			{
 				if (!shared)
 				{
-					profile.favor = Math.Max(0, profile.favor - 5);
+					profile.favor = Mathf.Max(0f, profile.favor - 5f);
 					Notify(Lines.Get("invite.no_share"));
 				}
 				int alcoholCount = 0;
@@ -469,7 +509,7 @@ internal static class Gifts
 			}
 			if (explicitProfile == null)
 			{
-				profile.favor = Math.Max(profile.favor, 90);
+				profile.favor = Mathf.Max(profile.favor, 90f);
 				profile.friend = true;
 				profile.inviteDay = Registry.Day();
 				profile.invitePending = true;

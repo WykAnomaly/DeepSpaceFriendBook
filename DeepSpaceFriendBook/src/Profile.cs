@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Globalization;
 using System.Text;
 
 namespace DeepSpaceFriendBook;
@@ -17,7 +18,28 @@ internal class Profile
 
 	public string initialFaction;
 
-	public int favor;
+	private float _favor;
+
+	// 好感度上升时尝试补第 1 槽；读档直接写 _favor，不触发解锁。
+	public float favor
+	{
+		get
+		{
+			return _favor;
+		}
+		set
+		{
+			if (value > _favor)
+			{
+				_favor = value;
+				NightTraits.TryUnlockJobTrait(this);
+			}
+			else
+			{
+				_favor = value;
+			}
+		}
+	}
 
 	public int favorVisitSerial;
 
@@ -108,6 +130,25 @@ internal class Profile
 	public string favoriteSongId;
 
 	public bool favoriteSongKnown;
+
+	public string nightJobTraitId;
+	public int nightJobTraitLevel;
+	public int nightJobTraitExp;
+	public string nightJobTraitSource;
+	public string nightSideTraitId;
+	public int nightSideTraitLevel;
+	public int nightSideTraitExp;
+	public string nightSideTraitSource;
+	public string nightExpTraitId;
+	public int nightExpTraitLevel;
+	public int nightExpTraitExp;
+	public string nightExpTraitSource;
+	public int nightInviteDay;
+	public string nightInviteLocation;
+	public bool nightInviteActive;
+	public int nightInviteOrder;
+	public int nightCooldownUntil;
+	public int salonTraitPoints;
 
 	private bool DerivedFemale
 	{
@@ -248,7 +289,7 @@ internal class Profile
 		stringBuilder.Append(',');
 		Append(stringBuilder, "initialFaction", initialFaction ?? faction ?? "");
 		stringBuilder.Append(',');
-		stringBuilder.Append("\"favor\":").Append(favor).Append(',');
+		stringBuilder.Append("\"favor\":").Append(favor.ToString("R", CultureInfo.InvariantCulture)).Append(',');
 		stringBuilder.Append("\"favorVisitSerial\":").Append(favorVisitSerial).Append(',');
 		stringBuilder.Append("\"lastTradeFavorVisit\":").Append(lastTradeFavorVisit).Append(',');
 		stringBuilder.Append("\"persona\":").Append(persona).Append(',');
@@ -294,7 +335,32 @@ internal class Profile
 		stringBuilder.Append("\"invitePending\":").Append(invitePending ? 1 : 0).Append(',');
 		Append(stringBuilder, "favoriteSongId", favoriteSongId ?? "");
 		stringBuilder.Append(',');
-		stringBuilder.Append("\"favoriteSongKnown\":").Append(favoriteSongKnown ? 1 : 0);
+		stringBuilder.Append("\"favoriteSongKnown\":").Append(favoriteSongKnown ? 1 : 0).Append(',');
+		Append(stringBuilder, "nightJobTraitId", nightJobTraitId ?? "");
+		stringBuilder.Append(',');
+		stringBuilder.Append("\"nightJobTraitLevel\":").Append(nightJobTraitLevel).Append(',');
+		stringBuilder.Append("\"nightJobTraitExp\":").Append(nightJobTraitExp).Append(',');
+		Append(stringBuilder, "nightJobTraitSource", nightJobTraitSource ?? "");
+		stringBuilder.Append(',');
+		Append(stringBuilder, "nightSideTraitId", nightSideTraitId ?? "");
+		stringBuilder.Append(',');
+		stringBuilder.Append("\"nightSideTraitLevel\":").Append(nightSideTraitLevel).Append(',');
+		stringBuilder.Append("\"nightSideTraitExp\":").Append(nightSideTraitExp).Append(',');
+		Append(stringBuilder, "nightSideTraitSource", nightSideTraitSource ?? "");
+		stringBuilder.Append(',');
+		Append(stringBuilder, "nightExpTraitId", nightExpTraitId ?? "");
+		stringBuilder.Append(',');
+		stringBuilder.Append("\"nightExpTraitLevel\":").Append(nightExpTraitLevel).Append(',');
+		stringBuilder.Append("\"nightExpTraitExp\":").Append(nightExpTraitExp).Append(',');
+		Append(stringBuilder, "nightExpTraitSource", nightExpTraitSource ?? "");
+		stringBuilder.Append(',');
+		stringBuilder.Append("\"nightInviteDay\":").Append(nightInviteDay).Append(',');
+		Append(stringBuilder, "nightInviteLocation", nightInviteLocation ?? "");
+		stringBuilder.Append(',');
+		stringBuilder.Append("\"nightInviteActive\":").Append(nightInviteActive ? 1 : 0).Append(',');
+		stringBuilder.Append("\"nightInviteOrder\":").Append(nightInviteOrder).Append(',');
+		stringBuilder.Append("\"nightCooldownUntil\":").Append(nightCooldownUntil).Append(',');
+		stringBuilder.Append("\"salonTraitPoints\":").Append(salonTraitPoints);
 		stringBuilder.Append('}');
 		return stringBuilder.ToString();
 	}
@@ -312,7 +378,7 @@ internal class Profile
 		profile.female = GetBool(json, "female");
 		profile.faction = GetStr(json, "faction");
 		profile.initialFaction = json.Contains("\"initialFaction\"") ? GetStr(json, "initialFaction") : profile.faction;
-		profile.favor = GetInt(json, "favor");
+		profile._favor = GetFloat(json, "favor");
 		profile.favorVisitSerial = GetInt(json, "favorVisitSerial");
 		profile.lastTradeFavorVisit = (json.Contains("\"lastTradeFavorVisit\"") ? GetInt(json, "lastTradeFavorVisit") : -1);
 		profile.persona = GetInt(json, "persona");
@@ -350,6 +416,24 @@ internal class Profile
 		profile.invitePending = GetInt(json, "invitePending") != 0;
 		profile.favoriteSongId = GetStr(json, "favoriteSongId");
 		profile.favoriteSongKnown = GetInt(json, "favoriteSongKnown") != 0;
+		profile.nightJobTraitId = GetStr(json, "nightJobTraitId");
+		profile.nightJobTraitLevel = GetInt(json, "nightJobTraitLevel");
+		profile.nightJobTraitExp = GetInt(json, "nightJobTraitExp");
+		profile.nightJobTraitSource = GetStr(json, "nightJobTraitSource");
+		profile.nightSideTraitId = GetStr(json, "nightSideTraitId");
+		profile.nightSideTraitLevel = GetInt(json, "nightSideTraitLevel");
+		profile.nightSideTraitExp = GetInt(json, "nightSideTraitExp");
+		profile.nightSideTraitSource = GetStr(json, "nightSideTraitSource");
+		profile.nightExpTraitId = GetStr(json, "nightExpTraitId");
+		profile.nightExpTraitLevel = GetInt(json, "nightExpTraitLevel");
+		profile.nightExpTraitExp = GetInt(json, "nightExpTraitExp");
+		profile.nightExpTraitSource = GetStr(json, "nightExpTraitSource");
+		profile.nightInviteDay = GetInt(json, "nightInviteDay");
+		profile.nightInviteLocation = GetStr(json, "nightInviteLocation");
+		profile.nightInviteActive = GetInt(json, "nightInviteActive") != 0;
+		profile.nightInviteOrder = GetInt(json, "nightInviteOrder");
+		profile.nightCooldownUntil = GetInt(json, "nightCooldownUntil");
+		profile.salonTraitPoints = json.Contains("\"salonTraitPoints\"") ? GetInt(json, "salonTraitPoints") : 0;
 		if (profile.metDay <= 0 && profile.trades > 0)
 		{
 			profile.metDay = profile.lastTradeDay;
@@ -413,6 +497,41 @@ internal class Profile
 			}
 		}
 		return stringBuilder.ToString();
+	}
+
+	private static float GetFloat(string json, string key)
+	{
+		int num = json.IndexOf("\"" + key + "\"", StringComparison.Ordinal);
+		if (num < 0)
+		{
+			return 0f;
+		}
+		num = json.IndexOf(':', num + key.Length + 2);
+		if (num < 0)
+		{
+			return 0f;
+		}
+		int start = num + 1;
+		while (start < json.Length && char.IsWhiteSpace(json[start]))
+		{
+			start++;
+		}
+		int end = start;
+		while (end < json.Length)
+		{
+			char c = json[end];
+			if (c == ',' || c == '}' || char.IsWhiteSpace(c))
+			{
+				break;
+			}
+			end++;
+		}
+		if (end <= start)
+		{
+			return 0f;
+		}
+		string text = json.Substring(start, end - start);
+		return float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ? value : 0f;
 	}
 
 	private static int GetInt(string json, string key)

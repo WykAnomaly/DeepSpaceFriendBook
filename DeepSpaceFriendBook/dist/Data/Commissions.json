@@ -1,0 +1,2485 @@
+{
+  "version": 1,
+  "commissions": [
+    {
+      "id": "hard_case",
+      "nameKey": "commission.hard_case.name",
+      "descKey": "commission.hard_case.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_LOWER_LEVEL"
+          },
+          {
+            "favor": {
+              ">=": 30
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "job": "corporate_hospital"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.hard_case.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.hard_case.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.hard_case.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.hard_case.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.hard_case.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.hard_case.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.hard_case.meet.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "job_hunt",
+      "nameKey": "commission.job_hunt.name",
+      "descKey": "commission.job_hunt.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "favor": {
+              ">=": 40
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "scavenger"
+              },
+              {
+                "job": "poor"
+              }
+            ]
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 60
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "rich"
+              },
+              {
+                "job": "corporate_buyer"
+              },
+              {
+                "job": "corporate_hospital"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.job_hunt.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "when": {
+              "all": [
+                {
+                  "subject": "principal",
+                  "field": "job",
+                  "is": "scavenger"
+                },
+                {
+                  "subject": "trustee",
+                  "field": "experience",
+                  "is": "exp.music_lover"
+                }
+              ]
+            },
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.job_hunt.handover.pronoun"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.job_hunt.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.job_hunt.meet.2"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.job_hunt.meet.1"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.job_hunt.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.job_hunt.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.job_hunt.meet.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.job_hunt.meet.6"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.job_hunt.meet.7"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.job_hunt.meet.8"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.job_hunt.meet.9"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ],
+        "one": [
+          {
+            "effect": "job",
+            "target": "principal",
+            "jobs": [
+              "corporate_stockpiler",
+              "corporate_chef"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bully",
+      "nameKey": "commission.bully.name",
+      "descKey": "commission.bully.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "favor": {
+              ">=": 30
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "artisan_chemist"
+              },
+              {
+                "job": "artisan_inventor"
+              },
+              {
+                "job": "artisan_farmer"
+              },
+              {
+                "job": "artisan_scrapper"
+              },
+              {
+                "job": "artisan_food_stall"
+              }
+            ]
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 30
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "mercenary"
+              },
+              {
+                "job": "corporate_security"
+              },
+              {
+                "faction": "FACTION_SECURITY"
+              },
+              {
+                "faction": "FACTION_REVOLUTION"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.bully.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "when": {
+              "subject": "trustee",
+              "field": "faction",
+              "is": "FACTION_SECURITY"
+            },
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.handover.1"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.handover.2"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "when": {
+              "subject": "trustee",
+              "field": "faction",
+              "is": "FACTION_SECURITY"
+            },
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.3"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bully.meet.4"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.5"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bully.meet.6"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.7"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bully.meet.8"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.9"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bully.meet.10"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.11"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bully.meet.12"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.1"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bully.meet.13"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.14"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bully.meet.15"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.16"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bully.meet.17"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bully.meet.18"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "food_faith",
+      "nameKey": "commission.food_faith.name",
+      "descKey": "commission.food_faith.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "job": "artisan_food_stall"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "job": "corporate_chef"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.food_faith.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.food_faith.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.food_faith.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.meet.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.food_faith.meet.6"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.meet.7"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.food_faith.meet.8"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.meet.9"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.food_faith.meet.10"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.meet.11"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.food_faith.meet.12"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.meet.13"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.food_faith.meet.14"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.food_faith.meet.15"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "relic",
+      "nameKey": "commission.relic.name",
+      "descKey": "commission.relic.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "favor": {
+              ">=": 30
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "miner"
+              },
+              {
+                "job": "staff_expedition"
+              }
+            ]
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "faction": "FACTION_BLACK_MARKET"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.relic.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.relic.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.relic.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.relic.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.relic.meet.4"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.relic.meet.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "hot_potato",
+      "nameKey": "commission.hot_potato.name",
+      "descKey": "commission.hot_potato.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "job": "artisan_farmer"
+          },
+          {
+            "favor": {
+              ">=": 40
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 30
+            }
+          },
+          {
+            "any": [
+              {
+                "faction": "FACTION_BLACK_MARKET"
+              },
+              {
+                "job": "artisan_chemist"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.hot_potato.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "when": {
+              "subject": "trustee",
+              "field": "faction",
+              "is": "FACTION_BLACK_MARKET"
+            },
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.hot_potato.meet.bm.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.hot_potato.meet.bm.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.hot_potato.meet.bm.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.hot_potato.meet.bm.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.hot_potato.meet.bm.5"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.hot_potato.meet.default.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.hot_potato.meet.default.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.hot_potato.meet.default.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.hot_potato.meet.default.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.hot_potato.meet.default.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "pied_piper",
+      "nameKey": "commission.pied_piper.name",
+      "descKey": "commission.pied_piper.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_LOWER_LEVEL"
+          },
+          {
+            "favor": {
+              ">=": 30
+            }
+          },
+          {
+            "none": [
+              {
+                "job": "artisan_chemist"
+              },
+              {
+                "job": "artisan_inventor"
+              },
+              {
+                "job": "retired_chemist"
+              },
+              {
+                "job": "retired_rancher"
+              }
+            ]
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 40
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "artisan_chemist"
+              },
+              {
+                "job": "artisan_inventor"
+              },
+              {
+                "job": "retired_chemist"
+              },
+              {
+                "job": "retired_rancher"
+              },
+              {
+                "experience": "exp.music_lover"
+              }
+            ]
+          }
+        ]
+      },
+      "special": "pied_piper",
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.pied_piper.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.pied_piper.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "when": {
+              "subject": "trustee",
+              "field": "experience",
+              "is": "exp.music_lover"
+            },
+            "action": "pied_piper",
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.pied_piper.meet.music.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.pied_piper.meet.music.2"
+              },
+              {
+                "speaker": "player",
+                "key": "commission.pied_piper.meet.music.3"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.pied_piper.meet.music.4"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.pied_piper.meet.music.5"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.pied_piper.meet.default.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.pied_piper.meet.default.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.pied_piper.meet.default.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.pied_piper.meet.default.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.pied_piper.meet.default.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "lost_item",
+      "nameKey": "commission.lost_item.name",
+      "descKey": "commission.lost_item.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "job": "corporate_stockpiler"
+          },
+          {
+            "favor": {
+              ">=": 30
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "job": "scavenger"
+          },
+          {
+            "favor": {
+              ">=": 30
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.lost_item.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.lost_item.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.lost_item.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.lost_item.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.lost_item.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.lost_item.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.lost_item.meet.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "memory",
+      "nameKey": "commission.memory.name",
+      "descKey": "commission.memory.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_UPPER_LEVEL"
+          },
+          {
+            "favor": {
+              ">=": 30
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 30
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "artisan_inventor"
+              },
+              {
+                "job": "artisan_gunsmith"
+              },
+              {
+                "job": "artisan_scrapper"
+              },
+              {
+                "job": "retired_gunsmith"
+              },
+              {
+                "job": "retired_junker"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.memory.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.memory.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.memory.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.memory.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.memory.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.memory.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.memory.meet.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "butler",
+      "nameKey": "commission.butler.name",
+      "descKey": "commission.butler.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_UPPER_LEVEL"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          },
+          {
+            "none": [
+              {
+                "job": "corporate_stockpiler"
+              },
+              {
+                "job": "corporate_security"
+              }
+            ]
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 50
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "scavenger"
+              },
+              {
+                "job": "poor"
+              },
+              {
+                "job": "miner"
+              },
+              {
+                "job": "unemployed"
+              },
+              {
+                "job": "retired_gunsmith"
+              },
+              {
+                "job": "retired_farmer"
+              },
+              {
+                "job": "retired_rancher"
+              },
+              {
+                "job": "retired_aquafarmer"
+              },
+              {
+                "job": "retired_water_merchant"
+              },
+              {
+                "job": "retired_junker"
+              },
+              {
+                "job": "retired_winemaker"
+              },
+              {
+                "job": "retired_chemist"
+              },
+              {
+                "job": "worker"
+              }
+            ]
+          },
+          {
+            "none": [
+              {
+                "sideJob": "side.righteous_thief"
+              },
+              {
+                "experience": "exp.addict"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ],
+        "one": [
+          {
+            "effect": "job",
+            "target": "trustee",
+            "jobs": [
+              "corporate_stockpiler"
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.butler.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.butler.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.butler.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.butler.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.butler.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.butler.meet.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.butler.meet.6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bodyguard",
+      "nameKey": "commission.bodyguard.name",
+      "descKey": "commission.bodyguard.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "favor": {
+              ">=": 30
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "rich"
+              },
+              {
+                "job": "corporate_buyer"
+              },
+              {
+                "job": "corporate_hospital"
+              },
+              {
+                "job": "corporate_pharma"
+              }
+            ]
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 50
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "mercenary"
+              },
+              {
+                "faction": "FACTION_REVOLUTION"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ],
+        "one": [
+          {
+            "effect": "job",
+            "target": "trustee",
+            "jobs": [
+              "corporate_security",
+              "corporate_stockpiler"
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.bodyguard.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "when": {
+              "subject": "trustee",
+              "field": "faction",
+              "is": "FACTION_REVOLUTION"
+            },
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.bodyguard.meet.rev.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bodyguard.meet.rev.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bodyguard.meet.rev.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bodyguard.meet.rev.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bodyguard.meet.rev.5"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.bodyguard.meet.default.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bodyguard.meet.default.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bodyguard.meet.default.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.bodyguard.meet.default.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.bodyguard.meet.default.5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wine",
+      "nameKey": "commission.wine.name",
+      "descKey": "commission.wine.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "job": "rich"
+          },
+          {
+            "favor": {
+              ">=": 40
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 50
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "artisan_chemist"
+              },
+              {
+                "job": "retired_winemaker"
+              },
+              {
+                "job": "retired_chemist"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.wine.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "when": {
+              "subject": "trustee",
+              "field": "job",
+              "is": "retired_winemaker"
+            },
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.wine.meet.wm.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.wine.meet.wm.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.wine.meet.wm.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.wine.meet.wm.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.wine.meet.wm.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.wine.meet.1"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.wine.meet.2"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.wine.meet.default.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.wine.meet.default.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.wine.meet.default.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.wine.meet.default.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.wine.meet.default.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "secret",
+      "nameKey": "commission.secret.name",
+      "descKey": "commission.secret.desc",
+      "forms": [
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "job": "corporate_buyer"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "faction": "FACTION_BLACK_MARKET"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.secret.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.secret.handover.default"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "nameKey": "commission.trust.name",
+      "descKey": "commission.trust.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "favor": {
+              ">=": 40
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "corporate_hospital"
+              },
+              {
+                "job": "corporate_pharma"
+              }
+            ]
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 50
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "staff_nurse"
+              },
+              {
+                "job": "staff_doctor"
+              },
+              {
+                "job": "staff_pharmacist"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.trust.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.trust.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.trust.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.trust.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.trust.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.trust.meet.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.trust.meet.6"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.trust.meet.7"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "wolf",
+      "nameKey": "commission.wolf.name",
+      "descKey": "commission.wolf.desc",
+      "forms": [
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_BLACK_MARKET"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "faction": "FACTION_SECURITY"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.wolf.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.wolf.handover.default"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "innocent",
+      "nameKey": "commission.innocent.name",
+      "descKey": "commission.innocent.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_BLACK_MARKET"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "job": "corporate_buyer"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.innocent.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.innocent.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.innocent.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.innocent.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.innocent.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.innocent.meet.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.innocent.meet.6"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.innocent.meet.7"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "fight",
+      "nameKey": "commission.fight.name",
+      "descKey": "commission.fight.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_BLACK_MARKET"
+          },
+          {
+            "favor": {
+              ">=": 40
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 30
+            }
+          },
+          {
+            "any": [
+              {
+                "faction": "FACTION_REVOLUTION"
+              },
+              {
+                "job": "mercenary"
+              },
+              {
+                "job": "corporate_security"
+              }
+            ]
+          },
+          {
+            "none": [
+              {
+                "faction": "FACTION_SECURITY"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.fight.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.6"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.7"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.8"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.9"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.10"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.11"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.12"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.13"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.14"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.15"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.16"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.17"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.18"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.19"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.20"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.21"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.22"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.fight.meet.23"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.fight.meet.24"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "private",
+      "nameKey": "commission.private.name",
+      "descKey": "commission.private.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_SECURITY"
+          },
+          {
+            "favor": {
+              ">=": 40
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "faction": "FACTION_BLACK_MARKET"
+          },
+          {
+            "favor": {
+              ">=": 70
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.private.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.private.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.private.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.private.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.private.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.private.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.private.meet.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "know",
+      "nameKey": "commission.know.name",
+      "descKey": "commission.know.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_SECURITY"
+          },
+          {
+            "favor": {
+              ">=": 70
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "faction": "FACTION_REVOLUTION"
+          },
+          {
+            "favor": {
+              ">=": 80
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.know.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.know.meet.7"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.know.meet.8"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.know.meet.9"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.know.meet.10"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.know.meet.11"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.know.meet.12"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.know.meet.13"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.know.meet.14"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.know.meet.15"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "letter",
+      "nameKey": "commission.letter.name",
+      "descKey": "commission.letter.desc",
+      "forms": [
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_REVOLUTION"
+          },
+          {
+            "favor": {
+              ">=": 40
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "faction": "FACTION_SECURITY"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.letter.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.letter.handover.default"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "extreme",
+      "nameKey": "commission.extreme.name",
+      "descKey": "commission.extreme.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_REVOLUTION"
+          },
+          {
+            "favor": {
+              ">=": 70
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 80
+            }
+          },
+          {
+            "any": [
+              {
+                "faction": "FACTION_UPPER_LEVEL"
+              },
+              {
+                "faction": "FACTION_SECURITY"
+              }
+            ]
+          },
+          {
+            "none": [
+              {
+                "job": "corporate_chef"
+              },
+              {
+                "job": "corporate_stockpiler"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.extreme.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.extreme.handover.default"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "when": {
+              "subject": "trustee",
+              "field": "faction",
+              "is": "FACTION_SECURITY"
+            },
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.extreme.meet.sec.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.extreme.meet.sec.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.extreme.meet.sec.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.extreme.meet.sec.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.extreme.meet.sec.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.extreme.meet.1"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.extreme.meet.default.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.extreme.meet.default.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.extreme.meet.default.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.extreme.meet.default.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.extreme.meet.default.5"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
+    }
+  ]
+}
