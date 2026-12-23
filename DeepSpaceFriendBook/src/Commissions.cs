@@ -299,6 +299,7 @@ internal static class CommissionSystem
 	private static int _lastStartDay = -1;
 	private static StoreClientInstance _homeCounterClient;
 	private static StoreClientInstance _homeCounterPreviousClient;
+	private static GameGridInventory _homeCounterStash;
 	private static readonly HashSet<StoreClient> CounterHandledClients = new HashSet<StoreClient>();
 
 	internal static bool HasActive => !string.IsNullOrEmpty(_activeId);
@@ -1161,6 +1162,49 @@ internal static class CommissionSystem
 		return CanShowSlip(target);
 	}
 
+	/// <summary>住宅里的在场者：住宅主人加上本次同行的客人。</summary>
+	private static List<Profile> HomeParticipants(Profile host)
+	{
+		List<Profile> present = new List<Profile>();
+		if (host != null)
+		{
+			present.Add(host);
+		}
+		List<Profile> arrived = NightOuting.ArrivedAt("visit");
+		if (arrived != null)
+		{
+			for (int i = 0; i < arrived.Count; i++)
+			{
+				Profile profile = arrived[i];
+				if (profile != null && !Contains(present, profile.id))
+				{
+					present.Add(profile);
+				}
+			}
+		}
+		return present;
+	}
+
+	/// <summary>住宅拜访时从在场者里找可接委托单的目标，不限主客方向；与会客室识别口径一致。</summary>
+	internal static Profile HomeCounterTarget(Profile host)
+	{
+		List<Profile> present = HomeParticipants(host);
+		Profile target = ActiveTrustee;
+		if (target == null || !Contains(present, target.id) || !CanShowSlip(target))
+		{
+			target = null;
+			for (int i = 0; i < present.Count; i++)
+			{
+				if (CanShowSlip(present[i]))
+				{
+					target = present[i];
+					break;
+				}
+			}
+		}
+		return target;
+	}
+
 	/// <summary>
 	/// 把委托单检测挂到原版 StoreClient 的加物品回调上。
 	/// 到店顾客、熟客店铺和家中的“柜台”都复用这套回调。
@@ -1201,9 +1245,15 @@ internal static class CommissionSystem
 			}
 			bool inVisit = MapUIManager.Instance != null && MapUIManager.Instance.Current != null && MapUIManager.Instance.Current.Id == "visit";
 			bool inRoom = MapUIManager.Instance != null && MapUIManager.Instance.Current != null && MapUIManager.Instance.Current.Id == "commission_room";
-			List<Profile> arrived = (inVisit ? NightOuting.ArrivedAt("visit") : (inRoom ? NightOuting.ArrivedAt("commission_room") : null));
-			bool principalPresent = arrived != null && Contains(arrived, _principalId);
+			List<Profile> arrived = inRoom ? NightOuting.ArrivedAt("commission_room") : null;
+			List<Profile> homePresent = inVisit ? HomeParticipants(VisitSystem.Target) : null;
+			bool principalPresent = (arrived != null && Contains(arrived, _principalId))
+				|| (homePresent != null && Contains(homePresent, _principalId));
 			if (inRoom && (arrived == null || !Contains(arrived, target.id)))
+			{
+				return;
+			}
+			if (inVisit && (homePresent == null || !Contains(homePresent, target.id)))
 			{
 				return;
 			}
@@ -1326,6 +1376,101 @@ internal static class CommissionSystem
 		}
 	}
 
+	/// <summary>把原版后柜台里已有的物品暂存到独立库存；失败会原样放回，不会销毁。</summary>
+	private static bool TryStashBackCounter(EmporiumEntry emporium)
+	{
+		_homeCounterStash = null;
+		if (emporium == null || emporium.backInvinvElement == null)
+		{
+			return false;
+		}
+		GameGridInventory source = emporium.backInvinvElement;
+		List<GameItem> items = new List<GameItem>(source.childItems);
+		if (items.Count == 0)
+		{
+			return true;
+		}
+		// 足够宽裕的独立库存，只做保存，不挂 UI。
+		GameGridInventory stash = new GameGridInventory(Math.Max(36, source.inventoryShape.width * 2), Math.Max(8, source.inventoryShape.height * 2));
+		foreach (GameItem item in items)
+		{
+			if (item == null)
+			{
+				continue;
+			}
+			source.Expel(item);
+			int remaining;
+			try
+			{
+				remaining = GraphUtils.TryAcceptAll(stash, item);
+			}
+			catch (Exception ex)
+			{
+				Log.Warn("家中委托柜台暂存原后柜台物品异常：" + ex.Message);
+				remaining = item.unitCount;
+			}
+			if (remaining > 0)
+			{
+				Log.Warn("家中委托柜台暂存原后柜台物品失败：" + item.name);
+				GraphUtils.TryAcceptAll(source, item);
+				RestoreStashedItems(emporium, stash);
+				if (item.parentInventory == null)
+				{
+					Drop.IntoStore(item);
+				}
+				return false;
+			}
+		}
+		if (source.childItems.Count > 0)
+		{
+			Log.Warn("家中委托柜台暂存原后柜台物品后仍有残留，取消打开。");
+			RestoreStashedItems(emporium, stash);
+			return false;
+		}
+		_homeCounterStash = stash;
+		return true;
+	}
+
+	private static void RestoreStashedItems(EmporiumEntry emporium, GameGridInventory stash)
+	{
+		if (emporium == null || stash == null)
+		{
+			return;
+		}
+		GameGridInventory target = emporium.backInvinvElement;
+		foreach (GameItem item in new List<GameItem>(stash.childItems))
+		{
+			if (item == null)
+			{
+				continue;
+			}
+			try
+			{
+				stash.Expel(item);
+				int remaining = target != null ? GraphUtils.TryAcceptAll(target, item) : item.unitCount;
+				if (remaining > 0)
+				{
+					Log.Warn("家中委托柜台恢复原后柜台物品失败，转入备用位置：" + item.name);
+					if (emporium.afterhourInventory == null || GraphUtils.TryAcceptAll(emporium.afterhourInventory, item) > 0)
+					{
+						if (!Drop.IntoStore(item))
+						{
+							Log.Warn("家中委托柜台暂存物品无法安放：" + item.name);
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				Log.Warn("家中委托柜台恢复原后柜台物品异常：" + ex.Message);
+				if (item.parentInventory == null)
+				{
+					Drop.IntoStore(item);
+				}
+			}
+		}
+	}
+
 	internal static bool OpenHomeCounter(Profile target)
 	{
 		if (!CanShowSlip(target))
@@ -1337,6 +1482,10 @@ internal static class CommissionSystem
 			if (PlayerStore.Instance == null || EmporiumEntry.Instance == null || EmporiumEntry.Instance.backInvWindow == null)
 			{
 				return false;
+			}
+			if (_homeCounterClient != null || _homeCounterStash != null)
+			{
+				CloseHomeCounter();
 			}
 			StoreClient client = new StoreClient();
 			client.displayName = target.displayName;
@@ -1353,9 +1502,13 @@ internal static class CommissionSystem
 			client.mainDialogue = null;
 			AttachCounterHandler(client, target);
 			_homeCounterPreviousClient = PlayerStore.Instance.currentClientInstance;
+			if (!TryStashBackCounter(EmporiumEntry.Instance))
+			{
+				_homeCounterPreviousClient = null;
+				return false;
+			}
 			_homeCounterClient = StoreClientInstance.CreateClientInstance(client);
 			PlayerStore.Instance.currentClientInstance = _homeCounterClient;
-			EmporiumEntry.Instance.ClearBackInv();
 			EmporiumEntry.Instance.backInvWindow.Show();
 			EmporiumEntry.Instance.Validate();
 			return true;
@@ -1370,13 +1523,13 @@ internal static class CommissionSystem
 
 	internal static void CloseHomeCounter()
 	{
-		if (_homeCounterClient == null)
+		if (_homeCounterClient == null && _homeCounterStash == null)
 		{
 			return;
 		}
+		EmporiumEntry emporium = EmporiumEntry.Instance;
 		try
 		{
-			EmporiumEntry emporium = EmporiumEntry.Instance;
 			if (emporium != null)
 			{
 				if (emporium.backInvinvElement != null)
@@ -1392,10 +1545,13 @@ internal static class CommissionSystem
 				}
 				if (emporium.backInvWindow != null)
 				{
-					emporium.backInvWindow.Hide();
+					// 夜间外出的原版窗口在 OnLeaveStore 中是直接 SetActive(false)，回店时由 OnArriveStore
+					// 统一重新激活，登记和浮层归属保持不变。这里若用 Hide() 会把后柜台从 WindowsHandler
+					// 和抬升画布移除，回店后只被重新激活却不再登记，导致无法框选多个物品。
+					emporium.backInvWindow.rectTransform.gameObject.SetActive(false);
 				}
 			}
-			if (PlayerStore.Instance != null && PlayerStore.Instance.currentClientInstance == _homeCounterClient)
+			if (PlayerStore.Instance != null && _homeCounterClient != null && PlayerStore.Instance.currentClientInstance == _homeCounterClient)
 			{
 				PlayerStore.Instance.currentClientInstance = _homeCounterPreviousClient;
 			}
@@ -1403,6 +1559,26 @@ internal static class CommissionSystem
 		catch (Exception ex)
 		{
 			Log.Warn("关闭家中委托柜台失败：" + ex.Message);
+		}
+		try
+		{
+			if (_homeCounterStash != null)
+			{
+				if (emporium != null)
+				{
+					// 在恢复原版当前顾客之后再放回，避免暂存物再次触发家中柜台的委托单回调。
+					RestoreStashedItems(emporium, _homeCounterStash);
+					_homeCounterStash = null;
+				}
+				else
+				{
+					Log.Warn("家中委托柜台暂存物品未能恢复：EmporiumEntry 不可用。");
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("恢复家中委托柜台暂存物品失败：" + ex.Message);
 		}
 		_homeCounterClient = null;
 		_homeCounterPreviousClient = null;
@@ -1514,18 +1690,18 @@ internal static class CommissionSystem
 		Notify(L10n.F("ui.commission.meet_instruction", target.displayName, ActivePrincipal?.displayName ?? ""));
 	}
 
-	internal static bool CanMeetAtHome(Profile target)
+	internal static bool CanMeetAtHome(Profile host)
 	{
-		if (!HasActive || !_slipGiven || _form != "meet" || target == null || target.id != _trusteeId)
+		if (!HasActive || !_slipGiven || _form != "meet" || host == null)
 		{
 			return false;
 		}
-		if (!VisitSystem.CanVisitHome(target))
+		if (!VisitSystem.CanVisitHome(host))
 		{
 			return false;
 		}
-		List<Profile> arrived = NightOuting.ArrivedAt("visit");
-		return Contains(arrived, _principalId) && Contains(arrived, target.id);
+		List<Profile> present = HomeParticipants(host);
+		return Contains(present, _principalId) && Contains(present, _trusteeId);
 	}
 
 	internal static bool CanMeetAtRoom()
@@ -1558,18 +1734,19 @@ internal static class CommissionSystem
 		return false;
 	}
 
-	internal static bool StartHomeMeet(Profile target)
+	internal static bool StartHomeMeet(Profile host)
 	{
-		if (!CanMeetAtHome(target))
+		if (!CanMeetAtHome(host))
 		{
 			return false;
 		}
 		CommissionDef def = ActiveDef;
-		if (def == null)
+		Profile trustee = ActiveTrustee;
+		if (def == null || trustee == null)
 		{
 			return false;
 		}
-		CommissionDialogue.Open(def, "meet", ActivePrincipal, target, delegate
+		CommissionDialogue.Open(def, "meet", ActivePrincipal, trustee, delegate
 		{
 			Complete("meet");
 		}, () => VisitViews.IsOpen);

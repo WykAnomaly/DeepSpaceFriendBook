@@ -51,7 +51,11 @@ internal static class VisitViews
 			VisitSystem.ReturnToBook();
 			return;
 		}
-		CommissionSystem.OpenHomeCounter(p);
+		Profile commissionTarget = CommissionSystem.HomeCounterTarget(p);
+		if (commissionTarget != null)
+		{
+			CommissionSystem.OpenHomeCounter(commissionTarget);
+		}
 		HomeTableDisplay.Show(p, VisitSystem.HomeKey(p));
 		CustomUIBuilder builder = CustomUIManager.Instance.CreateWindow("dsfb_visit_home", L10n.F("ui.visit.home_title", p.displayName), "meta");
 		builder.SetSize(360f, 100f).SetPosition(new Vector2(0f, 8f)).SetCloseOnEscape(false);
