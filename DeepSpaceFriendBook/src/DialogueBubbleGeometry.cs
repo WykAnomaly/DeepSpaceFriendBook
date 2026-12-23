@@ -97,6 +97,11 @@ internal static class DialogueBubbleGeometry
 			return false;
 		}
 		Bounds bounds = renderer.bounds;
+		PortraitDialogueAnchor fixedAnchor = portrait.GetComponent<PortraitDialogueAnchor>();
+		if (fixedAnchor != null && fixedAnchor.TryGetBounds(out Bounds fixedBounds))
+		{
+			bounds = fixedBounds;
+		}
 		float topFraction = 0f;
 		float bottomFraction = 0f;
 		if (!PortraitAlpha.TryGetOpaqueRange(renderer.sprite, out topFraction, out bottomFraction))

@@ -20,6 +20,7 @@ internal static class VisitShop
 	private static SpriteRenderer _shopSceneRenderer;
 	private static Sprite _originalShopSprite;
 	private static GameObject _portraitObject;
+	private static BackflipIdleAnimator _portraitMotion;
 	private static GameObject _foregroundObject;
 
 	internal static bool Active => _active;
@@ -161,6 +162,10 @@ internal static class VisitShop
 			return;
 		}
 		_purchaseSeen = false;
+		if (_portraitMotion != null)
+		{
+			_portraitMotion.PlayBackflip();
+		}
 		QueueShopPurchaseReply(_profile);
 	}
 
@@ -422,7 +427,12 @@ internal static class VisitShop
 				float scale = portraitBounds.size.y > 0f ? targetHeight / portraitBounds.size.y : 1f;
 				Vector3 parentScale = parent != null ? parent.lossyScale : Vector3.one;
 				portrait.transform.localScale = new Vector3(scale / Mathf.Max(0.0001f, parentScale.x), scale / Mathf.Max(0.0001f, parentScale.y), 1f);
-				portrait.transform.position = new Vector3(background.center.x, background.min.y + background.size.y * 0.43f + targetHeight * 0.5f, _shopSceneRenderer.transform.position.z - 0.01f);
+				portrait.transform.position = new Vector3(background.center.x, background.min.y + background.size.y * 0.42f + targetHeight * 0.5f, _shopSceneRenderer.transform.position.z - 0.01f);
+				PortraitDialogueAnchor dialogueAnchor = portrait.AddComponent<PortraitDialogueAnchor>();
+				dialogueAnchor.Capture(renderer);
+				BackflipIdleAnimator idleAnimator = portrait.AddComponent<BackflipIdleAnimator>();
+				idleAnimator.ConfigureIdle(targetHeight, parentScale.y);
+				_portraitMotion = idleAnimator;
 				_portraitObject = portrait;
 			}
 			Sprite frontSprite = CustomUIManager.Instance?.GetSprite(Const.ModId + ":dsfb_visit_shop_front", quiet: true);
@@ -467,6 +477,7 @@ internal static class VisitShop
 			Log.Warn("恢复拜访店铺背景失败：" + ex.Message);
 		}
 		_portraitObject = null;
+		_portraitMotion = null;
 		_foregroundObject = null;
 		_shopSceneRenderer = null;
 		_originalShopSprite = null;
@@ -682,6 +693,17 @@ internal static class VisitShop
 				foreach (GameItem item in owned)
 				{
 					GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.backInvWindow, item);
+				}
+				// 离开店铺后回到串门外出的总览/熟人家，不能把原版前后柜台继续留在场景里。
+				// 与 OnLeaveStore 一致，只做 SetActive(false)，保留 WindowsHandler/浮层登记；
+				// 这样回店时 OnArriveStore 重新激活后柜台，家中的临时委托柜台也能照常复用。
+				if (EmporiumEntry.Instance.frontInvWindow != null)
+				{
+					EmporiumEntry.Instance.frontInvWindow.rectTransform.gameObject.SetActive(false);
+				}
+				if (EmporiumEntry.Instance.backInvWindow != null)
+				{
+					EmporiumEntry.Instance.backInvWindow.rectTransform.gameObject.SetActive(false);
 				}
 			}
 			if (map != null)

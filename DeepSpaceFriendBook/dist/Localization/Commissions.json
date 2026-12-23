@@ -1492,6 +1492,21 @@
       "en": "Arrange a meeting"
     },
     {
+      "id": "ui.commission.form_available_handover",
+      "zh": "可转交",
+      "en": "Handover available"
+    },
+    {
+      "id": "ui.commission.form_available_meet",
+      "zh": "可面谈",
+      "en": "Meeting available"
+    },
+    {
+      "id": "ui.commission.form_available_both",
+      "zh": "可转交或面谈",
+      "en": "Handover or meeting available"
+    },
+    {
       "id": "ui.commission.cancel",
       "zh": "取消",
       "en": "Cancel"

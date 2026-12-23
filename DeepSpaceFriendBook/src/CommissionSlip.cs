@@ -74,6 +74,11 @@ internal static class CommissionSlip
 		CommissionDef activeDef = CommissionSystem.ActiveDef;
 		item.name = activeDef != null ? L10n.F("ui.commission.slip.named", activeDef.Name) : L10n.T("ui.commission.slip.name");
 		string summary = Settings.CommissionDetailDetailed ? CommissionSystem.ActiveDetailedSummary() : CommissionSystem.ActiveSummary();
+		string formLine = FormAvailability(activeDef);
+		if (!string.IsNullOrEmpty(formLine))
+		{
+			summary = string.IsNullOrEmpty(summary) ? formLine : summary + "\n" + formLine;
+		}
 		item.shortDescription = string.IsNullOrEmpty(summary) ? L10n.T("ui.commission.slip.empty") : summary;
 		item.flavorText = L10n.T("ui.commission.slip.flavor");
 		item.SetSpriteAndShape("Items/items_misc", "card_wild");
@@ -82,16 +87,45 @@ internal static class CommissionSlip
 		item.unitValue = 0L;
 	}
 
+	private static string FormAvailability(CommissionDef def)
+	{
+		if (def == null)
+		{
+			return "";
+		}
+		bool handover = def.HasForm("handover");
+		bool meet = def.HasForm("meet");
+		if (handover && meet)
+		{
+			return L10n.T("ui.commission.form_available_both");
+		}
+		if (meet)
+		{
+			return L10n.T("ui.commission.form_available_meet");
+		}
+		if (handover)
+		{
+			return L10n.T("ui.commission.form_available_handover");
+		}
+		return "";
+	}
+
 	internal static void RefreshFields()
 	{
 		try
 		{
 			EmporiumEntry instance = EmporiumEntry.Instance;
-			if (instance == null)
+			if (instance != null)
 			{
-				return;
+				foreach (GameItem item in instance.GetAllItems())
+				{
+					if (item != null && item.identifier == Const.CommissionSlipItemId)
+					{
+						ApplyFields(item);
+					}
+				}
 			}
-			foreach (GameItem item in instance.GetAllItems())
+			foreach (GameItem item in HomeTable.GetItems())
 			{
 				if (item != null && item.identifier == Const.CommissionSlipItemId)
 				{
@@ -110,14 +144,20 @@ internal static class CommissionSlip
 		try
 		{
 			EmporiumEntry instance = EmporiumEntry.Instance;
-			if (instance == null)
+			if (instance != null)
 			{
-				return false;
+				HashSet<GameItem> trashed = TrashedItems(instance);
+				foreach (GameItem item in instance.GetAllItems())
+				{
+					if (item != null && item.identifier == Const.CommissionSlipItemId && !trashed.Contains(item))
+					{
+						return true;
+					}
+				}
 			}
-			HashSet<GameItem> trashed = TrashedItems(instance);
-			foreach (GameItem item in instance.GetAllItems())
+			foreach (GameItem item in HomeTable.GetItems())
 			{
-				if (item != null && item.identifier == Const.CommissionSlipItemId && !trashed.Contains(item))
+				if (item != null && item.identifier == Const.CommissionSlipItemId)
 				{
 					return true;
 				}

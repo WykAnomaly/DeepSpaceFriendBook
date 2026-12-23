@@ -332,6 +332,7 @@ internal static class Notebook
 		try
 		{
 			RegisterBook(LocateDirectory());
+			FontFallback.Ensure();
 			if (_entry == null || _data == null)
 			{
 				return;

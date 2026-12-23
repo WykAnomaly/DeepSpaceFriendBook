@@ -299,40 +299,6 @@ internal static class VisitSystem
 		return EntrySpriteKey;
 	}
 
-	internal static string[] TableItems(Profile p)
-	{
-		switch (p?.faction)
-		{
-		case "FACTION_UPPER_LEVEL":
-			return new[] { "香槟", "精致点心", "水果拼盘", "红茶" };
-		case "FACTION_REVOLUTION":
-			return new[] { "黑咖啡", "压缩口粮", "罐头水果", "清水" };
-		case "FACTION_BLACK_MARKET":
-			return new[] { "烈酒", "腌肉", "热带水果", "走私汽水" };
-		case "FACTION_SECURITY":
-			return new[] { "热茶", "三明治", "苹果", "能量饮料" };
-		default:
-			return new[] { "合成茶", "面包", "苹果", "合成果汁" };
-		}
-	}
-
-	internal static string[] TableItemIds(Profile p)
-	{
-		switch (p?.faction)
-		{
-		case "FACTION_UPPER_LEVEL":
-			return new[] { "vbe_champagne_bottle", "li_eat_snackbar", "nutrifruit", "processed_juice" };
-		case "FACTION_REVOLUTION":
-			return new[] { "coffee_bean", "li_eat_snackbar", "nutrifruit", "bottled_water" };
-		case "FACTION_BLACK_MARKET":
-			return new[] { "red_beer", "processed_meat", "nutrifruit", "soda_red" };
-		case "FACTION_SECURITY":
-			return new[] { "more_fox_teapot", "ribwich", "nutrifruit", "energy_drink" };
-		default:
-			return new[] { "processed_juice", "ribwich", "nutrifruit", "soda_red" };
-		}
-	}
-
 	private static void Notify(string text)
 	{
 		try
@@ -356,6 +322,10 @@ internal sealed class VisitLocation : AfterhourLocation
 	private GameObject _homeForeground;
 	private GameObject _homeHost;
 	private GameObject _homeGuest;
+	private const float PortraitIdleAmplitudeRatio = 0.005f;
+	private const float PortraitIdleMinFrequency = 0.55f;
+	private const float PortraitIdleMaxFrequency = 0.85f;
+	private static readonly System.Random PortraitIdleRandom = new System.Random();
 
 	internal VisitLocation()
 	{
@@ -566,7 +536,7 @@ internal sealed class VisitLocation : AfterhourLocation
 			go.transform.localScale = new Vector3(scale / Mathf.Max(0.0001f, parentScale.x), scale / Mathf.Max(0.0001f, parentScale.y), 1f);
 			// 原版立绘底部对齐、顶部透明。优先让立绘底边对齐桌面顶部；
 			// 若不透明区顶部会越过屏幕顶端的 5% 安全带，则把不透明区顶部压到该边界。
-			float tableTopRatio = HomeTableDisplay.TableTopRatio(homeKey);
+			float tableTopRatio = HomeTable.TableTopRatio(homeKey);
 			float preferredBottom = bounds.min.y + bounds.size.y * (1f - tableTopRatio);
 			float topFraction = PortraitAlpha.TopFraction(sprite, out bool alphaFallback);
 			float opaqueHeight = targetHeight * (1f - topFraction);
@@ -578,6 +548,15 @@ internal sealed class VisitLocation : AfterhourLocation
 			// 把 pivot 固定在上半身中心，直接用 bounds 中心定位会整体偏移。
 			Vector3 spriteLocal = sprite.bounds.center;
 			go.transform.position = new Vector3(desiredCenterX - spriteLocal.x * scale, bottom - sprite.bounds.min.y * scale, background.transform.position.z - 0.01f);
+			float parentScaleY = Mathf.Max(0.0001f, Mathf.Abs(parentScale.y));
+			PortraitDialogueAnchor dialogueAnchor = go.AddComponent<PortraitDialogueAnchor>();
+			dialogueAnchor.Capture(renderer);
+			float idleFrequency = Mathf.Lerp(PortraitIdleMinFrequency, PortraitIdleMaxFrequency, (float)PortraitIdleRandom.NextDouble());
+			IdleAnimator idleAnimator = go.AddComponent<IdleAnimator>();
+			idleAnimator.axis = Vector3.up;
+			idleAnimator.amplitude = targetHeight * PortraitIdleAmplitudeRatio / parentScaleY;
+			idleAnimator.frequency = idleFrequency;
+			idleAnimator.Play();
 			Bounds rendered = renderer.bounds;
 			Log.Msg(string.Format("[HomePortrait] home={0} profile={1} sprite={2} topTransparent={3:F4} alphaFallback={4} targetHeight={5:F1} bgBottom={6:F1} bgHeight={7:F1} tableTopRatio={8:F4} tableTop={9:F1} preferredBottom={10:F1} opaqueHeight={11:F1} topLimit={12:F1} clamped={13} finalBottom={14:F1} finalFullTop={15:F1} finalOpaqueTop={16:F1} pivot={17} spriteBounds=({18:F2},{19:F2},{20:F2},{21:F2}) rendered=({22:F2},{23:F2},{24:F2},{25:F2})", homeKey, p.displayName, sprite.name, topFraction, alphaFallback, targetHeight, bounds.min.y, bounds.size.y, tableTopRatio, bounds.min.y + bounds.size.y * (1f - tableTopRatio), preferredBottom, opaqueHeight, topLimit, clamped, bottom, bottom + targetHeight, bottom + opaqueHeight, sprite.pivot, sprite.bounds.center.x, sprite.bounds.center.y, sprite.bounds.size.x, sprite.bounds.size.y, rendered.center.x, rendered.center.y, rendered.size.x, rendered.size.y));
 			return go;

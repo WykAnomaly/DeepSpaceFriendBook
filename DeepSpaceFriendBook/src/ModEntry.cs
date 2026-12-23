@@ -44,6 +44,7 @@ public class ModEntry : IMod
 		OutingUiVisibility.Install();
 		DialogueBubbleAnchors.Install();
 		CommissionDialoguePanel.Install();
+		FontFallback.Ensure();
 		CustomPrototypes.Register();
 		VanillaPrototypeFactories.Register();
 		Phone.Register();
@@ -132,6 +133,7 @@ public class ModEntry : IMod
 		try
 		{
 			Localization.ReloadAtLoad();
+			FontFallback.Ensure();
 			DeferredCommit.Reset();
 			RegularRules.ResetPath();
 			RegularRules.EnsureReady();
@@ -181,6 +183,7 @@ public class ModEntry : IMod
 		{
 			DeferredCommit.Reset();
 			RegularRules.ResetPath();
+			FontFallback.Ensure();
 			Registry.ClearAll();
 			SalonSystem.ResetAll();
 			OutingPerfume.ResetAll();

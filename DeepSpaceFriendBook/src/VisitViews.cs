@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DeepSpaceFriendBook;
 
 /// <summary>
-/// 登门后的住宅/店铺面板。住宅为只读招待桌；店铺接入 DrJackson 商店。
+/// 登门后的住宅/店铺面板。住宅有常驻可交互桌面；店铺接入 DrJackson 商店。
 /// </summary>
 internal static class VisitViews
 {
@@ -51,12 +51,7 @@ internal static class VisitViews
 			VisitSystem.ReturnToBook();
 			return;
 		}
-		Profile commissionTarget = CommissionSystem.HomeCounterTarget(p);
-		if (commissionTarget != null)
-		{
-			CommissionSystem.OpenHomeCounter(commissionTarget);
-		}
-		HomeTableDisplay.Show(p, VisitSystem.HomeKey(p));
+		HomeTable.Show();
 		CustomUIBuilder builder = CustomUIManager.Instance.CreateWindow("dsfb_visit_home", L10n.F("ui.visit.home_title", p.displayName), "meta");
 		builder.SetSize(360f, 100f).SetPosition(new Vector2(0f, 8f)).SetCloseOnEscape(false);
 		if (builder.Handle != null && builder.Handle.frame != null && builder.Handle.frame.closeButton != null)
@@ -66,7 +61,7 @@ internal static class VisitViews
 		RectTransform rect = builder.Handle?.Rect;
 		if (rect != null)
 		{
-			// 固定在画面底部，只保留操作按钮；桌面物品由上方只读物品区承担。
+			// 固定在画面底部，只保留操作按钮；桌面物品由上方可交互物品区承担。
 			rect.anchorMin = new Vector2(0.5f, 0f);
 			rect.anchorMax = new Vector2(0.5f, 0f);
 			rect.pivot = new Vector2(0.5f, 0f);
@@ -90,8 +85,7 @@ internal static class VisitViews
 		{
 			VisitShop.Close();
 			VisitLocation.ClearHomeLayers();
-			HomeTableDisplay.Close();
-			CommissionSystem.CloseHomeCounter();
+			HomeTable.Close();
 			if (_window != null && _window.IsAlive)
 			{
 				_window.Close();
