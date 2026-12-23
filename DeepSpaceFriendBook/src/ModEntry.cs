@@ -141,6 +141,7 @@ public class ModEntry : IMod
 			OutingPerfume.LoadState();
 			Jobs.NormalizeAllFactions();
 			Replacement.ClearCache();
+			Replacement.LoadState();
 			Courier.RestoreQueued();
 			CustomPrototypes.Register();
 			VanillaPrototypeFactories.Register();
@@ -184,6 +185,7 @@ public class ModEntry : IMod
 			SalonSystem.ResetAll();
 			OutingPerfume.ResetAll();
 			Replacement.ClearCache();
+			Replacement.ResetState();
 			Notebook.RefreshState();
 			EnsureItemRegistered();
 			Card.RefreshState();

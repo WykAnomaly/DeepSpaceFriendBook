@@ -345,6 +345,11 @@
       "id": "job.corporate_security.name",
       "zh": "公司狗（安保）",
       "en": "Corporate (security)"
+    },
+    {
+      "id": "job.mystery_merchant.name",
+      "zh": "神秘商人",
+      "en": "Mystery Merchant"
     }
   ]
 }

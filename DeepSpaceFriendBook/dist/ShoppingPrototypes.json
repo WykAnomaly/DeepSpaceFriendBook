@@ -4,8 +4,8 @@
   "prototypes": [
     "spacerFood",
     "spacerAmenityVariety",
-    "spacerFoodI",
     "spacerHouseholdItem",
-    "familyMother"
+    "familyMother",
+    "lower_level_flexi_buyer"
   ]
 }

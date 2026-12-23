@@ -25,6 +25,7 @@ internal static class PatchVisitShopPurchaseDialogue
 		}
 		Action callback = __instance.onDealAccepted;
 		callback?.Invoke();
+		VisitShop.NotifyDealAccepted();
 		return false;
 	}
 }

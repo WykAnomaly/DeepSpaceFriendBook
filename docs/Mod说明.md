@@ -9,7 +9,7 @@
 - `rm_scav` 同时映射到 `scavenger` 与 `artisan_scrapper`；两个职业的 `prototypes` 都包含它，`replacementPrototypes` 不再重复放主动原型。
 - 清理“主动原型同时出现在替换表”的 17 处冗余；`replacementPrototypes` 现在只放 replacement-only 原型。
 - 当前 `JobPrototypes` 39 个职业、`CustomerRules` 黑名单（默认空）、`PrototypeJobs` 134 个映射。
-- 日用品补购列表外置到 `ShoppingPrototypes.json`；原版两个加新增三个，共 5 个，等概率。
+- 日用品补购列表外置到 `ShoppingPrototypes.json`；当前 5 个模板，等概率。
 - 档案簿新增“顾客档案”证件页；详见第 18 节。
 
 ## 1. 基本概念
@@ -147,12 +147,13 @@
 | 拾荒客 | 下层 | `scavGeneral` `scavCrate` `scavInspectable` `scavengerHousehold` `junker` `junker2` `scavenger` `waterSellerScav` `scavGenericFoodSeller` `scavGenericHouseholdSeller` `scavGenericMaterialSeller` `scavGenericMedSeller` `rm_scav` |
 | 贫困潦倒 | 下层 | `scavBlood` `storyFoodBarter` |
 | 矿工 | 下层 | `miner` |
-| 工匠（化学家） | 下层 | `rareLowerLevelChemist` |
+| 工匠（化学家） | 下层 | `lowerLevelChemist` |
 | 工匠（发明家） | 下层 | `lowerInventor` |
 | 工匠（农场主） | 下层 | `farmer_standard` `farmerMinor` |
 | 工匠（枪匠） | 下层 | `lower_level_gunsmith` |
 | 工匠（废料拆解工） | 下层 | `brokenMachineIntro` `scrap_byer` `rm_scav` |
 | 工匠（小吃摊主） | 下层 | `spacerChef` |
+| 神秘商人 | 下层 | `lower_level_rare_merchant` `lower_level_gunsmith` `scavGeneral` `scavCrate` `scavInspectable` `junker2` `scavGenericFoodSeller` `scavGenericHouseholdSeller` `scavGenericMaterialSeller` `scavGenericMedSeller` `rm_scav` `brokenMachineIntro` `scrap_byer`（替换原型另见 `replacementPrototypes`） |
 | 工人 | 下层 | `lowerRepairman` `maintenanceWorker` |
 | 职员（诊所护士） | 下层 | `clinicNurse` |
 | 职员（医生） | 下层 | `lowLevelDoctor` `nurseMinor2` |
@@ -476,7 +477,8 @@ w = 100 + favor
 - 玩家按铃/遣散后，下一位顾客真正进店前；
 - 只处理 `clientStack[0]` 中非 `rr_*` / 非 `dsfb_c_*` / 非 `DSFB_*`、未绑定熟客的客户；通常是原版普通 NPC；
 - 已经是熟客、电话预约、邀请、补购、快递等 `rr_*` / `dsfb_c_*` / `DSFB_*` 客户不处理；
-- 替换发生在设置立绘之前，玩家不会看到原版立绘闪一下。
+- 替换发生在设置立绘之前，玩家不会看到原版立绘闪一下；
+- 每次成功替换计入“替换到店每日上限”（默认 10，可在 F11 设置中调为 0–99；0 表示禁用替换）。计数按游戏日累计并保存在 ModData，跨日或读档到不同日时清零；调试用强制替换绕过上限且不计入次数。
 
 ### 7.2 固定 50%，先判定再建池
 
@@ -712,9 +714,7 @@ identifier = rr_order_<profileId>|<sideJobId>|<itemId>|<quantity>|<seq>
 - 每天补购名额随机：**0 / 1 / 2 / 3**，权重 **1 : 4 : 4 : 1**；
 - 不占每日熟客名额；
 - 每位熟客同一天最多一次；
-- 模板 50% / 50%：
-  - `spacerFood`
-  - `spacerAmenityVariety`
+- 模板从 `ShoppingPrototypes.json` 等概率抽取；当前为 `spacerFood`、`spacerAmenityVariety`、`spacerHouseholdItem`、`familyMother`、`lower_level_flexi_buyer`；
 - 随机插入队列任意位置；
 - 不属于职业/副业/经历到店；
 - 不会选当天已安排的熟客。
@@ -801,6 +801,7 @@ identifier = rr_order_<profileId>|<sideJobId>|<itemId>|<quantity>|<seq>
 | 朋友好感 | 80 |
 | 电话解锁好感 | 30 |
 | 替换刷新概率 | 50% |
+| 替换到店每日上限 | 10（0–99，0 禁用） |
 | 替换角色系数 | 主业 3 / 副业 2 / 经历 1 / 职业替换 1 / 自定义副业替换 2 / 自定义经历替换 1 |
 | 名片成本 | 5（0–999） |
 | 到店好感 | 1（0–20） |
@@ -984,7 +985,7 @@ Mod 身份：ID `deep_space_friend_book`，DLL `DeepSpaceFriendBook.dll`，文�
 
 - 新增夜间外出地点“串门”（`visit`）；到达后打开拜访名单，每日最多 3 次拜访。
 - 只列出当前有可拜访地点的熟客：店铺为认识即解锁，家为好感到 50 后解锁。
-- 店铺拜访沿用 DrJackson 商店场景与交易界面，使用独立通用店铺背景、熟客立绘和前台柜台分层；库存来自该熟客职业原型，对原型只买不卖的工匠（发明家、小吃摊主）使用固定补货表。进入店铺时显示 afterhour 的地面、背包和双手物品栏，原版 DrJackson 背景在退出时恢复。
+- 店铺拜访沿用 DrJackson 商店场景与交易界面，使用独立通用店铺背景、熟客立绘和前台柜台分层；库存来自该熟客职业原型，对原型只买不卖的工匠（发明家、小吃摊主）使用固定补货表；小吃摊主的表为原版 5 种零食（汽水、能量饮料、猫咪巧克力棒、轻食能量棒、贝氏优质香草冰淇淋），每种 2 件。神秘商人的店铺每天第一次打开时，从该职业的 13 个主动原型中等概率随机选取 1 个作为当日货源原型，当天再次进入沿用同一原型和余货。同一游戏日内，每家熟客店铺只在当天第一次进入时生成一次库存；再次进入只恢复当天剩余货品，售完后不再补货，次日重置。进入店铺时显示 afterhour 的地面、背包和双手物品栏，原版 DrJackson 背景在退出时恢复。
 - 余额只在进入熟客店铺时显示，位置和颜色沿用 DrJackson 商店的风格；离开熟客店铺时隐藏并复位，回到本店后按店内默认位置恢复。其他夜间地点保持原版行为。
 - 家按阵营显示 5 张桌前近景背景，按背景/前景（桌面）两层叠加；独自拜访时主人居中，同行时主人在左、客人在右。
 - 若主人在当天尚未赴约的夜间邀请名单中，点“家”会提示“{0}现在不在家……”并阻止进入。
@@ -1010,7 +1011,7 @@ Mod 身份：ID `deep_space_friend_book`，DLL `DeepSpaceFriendBook.dll`，文�
 - 对话：`Data/Commissions.json` 的 `dialogue` 按阶段使用变体数组，变体按 `when` 顺序匹配、最后保留默认变体；变体可带 `action` 和 `lines`。对话条件使用 `all` / `any` / `not` 与叶子 `subject` / `field` / `is`，叶子字段支持 `job`、`sideJob`、`experience`、`faction`；发起阶段不允许引用 `trustee`。`lines` 支持台词块（`speaker`、`key` 或 `text`）以及嵌套的 `if` / `then` / `else` 块，`speaker` 支持 `principal`、`trustee`、`player`。本地化 key 可写精确条目或 `key#0`、`key#1` 随机文本；文本分页只由 `Dlg.Chain` 处理，占位符支持委托人/目标人的名字、代词和代词首字母大写形式。
 - 开启“启用测试功能”后，会客室面板提供“测试全部对话”按钮，按顺序用独立面谈气泡层播放所有委托的阶段变体（所有条件变体都会展示；不改变委托进度）；测试对话的发起人与目标人使用会客室里实际邀请到的两位熟客，名字和阵营气泡色随说话人切换。该按钮不再由调试日志开关控制。
 - 本模组自己的委托对话面板（会客室/串门面谈、会客室桌面物品栏转交，以及档案簿里直接发起的委托对话）使用独立气泡展示层：从原版对话 UI 克隆客户端/玩家气泡与名字牌，复用原版 `TextBubble`、打字机、点击推进、自动推进和加速设置；不创建或替换 `PlayerStore.currentClientInstance`，也不移动原版气泡对象，因此不会把假顾客暴露给其他系统。到店、熟客店铺和熟客家中的柜台转交、发布和到店交易仍走原版流程。
-- 外出拜访店铺的店主固定对话也改走独立气泡层：进店显示“欢迎光临！”，购买物品后显示“谢谢惠顾！|还需要什么？”。原版购买后的购买/完成对话与默认分支已对 `dsfb_shop_` 商人屏蔽，避免两段对话重复，也避免原版完成对话触发离场；原 `onDealAccepted` 回调仍会保留执行。
+- 外出拜访店铺的店主固定对话也改走独立气泡层：进店显示“欢迎光临！”，购买物品后显示“谢谢惠顾！|还需要什么？”；每次成交批次只播报一次，不随结算件数逐件重复。原版购买后的购买/完成对话与默认分支已对 `dsfb_shop_` 商人屏蔽，避免两段对话重复，也避免原版完成对话触发离场；原 `onDealAccepted` 回调仍会保留执行。
 - 独立气泡层和仍走原版 `DialogUIManager` 的店外对话，客户气泡正文顶边对齐当前说话人立绘不透明区域从下数 1/3 的高度，名字牌跟随气泡整体移动；玩家台词、没有立绘的说话人和店内原版气泡位置保持不变。
 - 独立气泡层绑定当前地图位置/场景：离开会客室、串门场景或店铺时，未播放完的对话会自动取消，不调用完成回调。
 - 设置“委托”分类下提供“店外气泡跟随立绘”开关（默认开启）；关闭后恢复固定气泡位置，便于与其他会调整气泡位置的 mod 共存。

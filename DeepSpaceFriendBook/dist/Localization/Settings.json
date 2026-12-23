@@ -87,6 +87,16 @@
       "en": "Chance to replace a normal NPC with an eligible regular; set 100 for testing."
     },
     {
+      "id": "settings.replacement_daily_limit.label",
+      "zh": "替换到店每日上限",
+      "en": "Daily replacement limit"
+    },
+    {
+      "id": "settings.replacement_daily_limit.desc",
+      "zh": "每天最多通过替换刷新到店多少位熟客，默认 10，最大 99；设为 0 禁用替换刷新。调试用强制替换绕过此上限且不计入次数。",
+      "en": "Maximum number of regulars swapped into arrivals per day. Default 10, max 99; 0 disables replacement. Forced debug replacements bypass the limit and are not counted."
+    },
+    {
       "id": "settings.breeder_complexity_bonus.label",
       "zh": "育种爱好者每点基因复杂度加价（%）",
       "en": "Breeder price bonus per gene complexity (%)"

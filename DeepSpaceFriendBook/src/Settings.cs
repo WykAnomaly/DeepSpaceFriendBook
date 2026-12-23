@@ -35,6 +35,8 @@ internal static class Settings
 
 	private static ConfigEntry<int> _replacementChance;
 
+	private static ConfigEntry<int> _replacementDailyLimit;
+
 	private static ConfigEntry<bool> _thiefModules;
 
 	private static ConfigEntry<bool> _modNamePool;
@@ -170,6 +172,15 @@ internal static class Settings
 				return _replacementChance.Value;
 			}
 			return 50;
+		}
+	}
+
+	internal static int ReplacementDailyLimit
+	{
+		get
+		{
+			int num = ((_replacementDailyLimit != null) ? _replacementDailyLimit.Value : 10);
+			return Math.Max(0, Math.Min(99, num));
 		}
 	}
 
@@ -426,6 +437,7 @@ internal static class Settings
 			_graceConversionRate = modConfig.Define("grace_conversion_rate", 0.8f, L10n.T("settings.section.repeat"), () => L10n.T("settings.grace_conversion_rate.label"), 0f, 1f, () => L10n.T("settings.grace_conversion_rate.desc"));
 			_sideJobChance = modConfig.Define("side_job_chance", 30, L10n.T("settings.section.trait"), () => L10n.T("settings.side_job_chance.label"), 0, 100, () => L10n.T("settings.side_job_chance.desc"));
 			_replacementChance = modConfig.Define("replacement_chance", 50, L10n.T("settings.section.trait"), () => L10n.T("settings.replacement_chance.label"), 0, 100, () => L10n.T("settings.replacement_chance.desc"));
+			_replacementDailyLimit = modConfig.Define("replacement_daily_limit", 10, L10n.T("settings.section.trait"), () => L10n.T("settings.replacement_daily_limit.label"), 0, 99, () => L10n.T("settings.replacement_daily_limit.desc"));
 			_breederComplexityBonus = modConfig.Define("breeder_complexity_bonus", 5, L10n.T("settings.section.trait"), () => L10n.T("settings.breeder_complexity_bonus.label"), 0, 20, () => L10n.T("settings.breeder_complexity_bonus.desc"));
 			_celebrityBonus = modConfig.Define("celebrity_bonus", 1, L10n.T("settings.section.trait"), () => L10n.T("settings.celebrity_bonus.label"), 0, 5, () => L10n.T("settings.celebrity_bonus.desc"));
 			_thiefModules = modConfig.Define("thief_include_modules", defaultValue: false, L10n.T("settings.section.trait"), () => L10n.T("settings.thief_include_modules.label"), () => L10n.T("settings.thief_include_modules.desc"));

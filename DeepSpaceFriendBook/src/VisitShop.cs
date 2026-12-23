@@ -11,12 +11,158 @@ internal static class VisitShop
 {
 	private static bool _active;
 	private static bool _pendingShopReply;
+	private static bool _purchaseSeen;
+	private static Profile _profile;
+	private static StoreClient _merchant;
+	private static int _stockDay = -1;
+	private static readonly Dictionary<string, List<GameItem>> _dailyStock = new Dictionary<string, List<GameItem>>(StringComparer.Ordinal);
+	private static readonly Dictionary<string, string> _dailyTemplates = new Dictionary<string, string>(StringComparer.Ordinal);
 	private static SpriteRenderer _shopSceneRenderer;
 	private static Sprite _originalShopSprite;
 	private static GameObject _portraitObject;
 	private static GameObject _foregroundObject;
 
 	internal static bool Active => _active;
+
+	internal static void ResetStockCache()
+	{
+		_stockDay = -1;
+		ClearStockCache();
+	}
+
+	private static void EnsureStockDay()
+	{
+		int day = Registry.Day();
+		if (_stockDay == day)
+		{
+			return;
+		}
+		_stockDay = day;
+		ClearStockCache();
+	}
+
+	private static void ClearStockCache()
+	{
+		foreach (List<GameItem> items in _dailyStock.Values)
+		{
+			if (items == null)
+			{
+				continue;
+			}
+			foreach (GameItem item in items)
+			{
+				if (item == null)
+				{
+					continue;
+				}
+				try
+				{
+					if (!(item is GameItemElement element) || !element.IsDestroyed())
+					{
+						item.Destroy();
+					}
+				}
+				catch
+				{
+				}
+			}
+		}
+		_dailyStock.Clear();
+		_dailyTemplates.Clear();
+	}
+
+	private static void RestoreStock(List<GameItem> items)
+	{
+		if (items == null)
+		{
+			return;
+		}
+		foreach (GameItem item in items)
+		{
+			if (item == null)
+			{
+				continue;
+			}
+			try
+			{
+				if (item is GameItemElement element && element.IsDestroyed())
+				{
+					continue;
+				}
+				PlayerStore.Instance.AddDirectSellingItemToTable(item, isOwend: false, isStolen: false, ignorePerk: true);
+			}
+			catch (Exception ex)
+			{
+				Log.Warn("恢复店铺余货失败：" + ex.Message);
+			}
+		}
+	}
+
+	private static void CaptureStockForDay()
+	{
+		if (_profile == null || string.IsNullOrEmpty(_profile.id) || _merchant == null || EmporiumEntry.Instance == null)
+		{
+			return;
+		}
+		try
+		{
+			EnsureStockDay();
+			List<GameItem> stock = new List<GameItem>();
+			HashSet<GameItem> seen = new HashSet<GameItem>();
+			try
+			{
+				AddStockItems(StockPageHelper.GetHeldItems(_merchant), stock, seen);
+			}
+			catch (Exception ex)
+			{
+				Log.Warn("读取店铺库存页余货失败：" + ex.Message);
+			}
+			AddStockItems(EmporiumEntry.Instance.frontInvinvElement?.childItems, stock, seen);
+			AddStockItems(EmporiumEntry.Instance.backInvinvElement?.childItems, stock, seen);
+			_dailyStock[_profile.id] = stock;
+			Log.Msg("店铺当日余货：" + _profile.displayName + " / " + stock.Count + " 件");
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("缓存店铺余货失败：" + ex.Message);
+		}
+	}
+
+	private static void AddStockItems(IEnumerable<GameItem> items, List<GameItem> stock, HashSet<GameItem> seen)
+	{
+		if (items == null)
+		{
+			return;
+		}
+		List<GameItem> snapshot = new List<GameItem>();
+		foreach (GameItem item in items)
+		{
+			snapshot.Add(item);
+		}
+		foreach (GameItem item in snapshot)
+		{
+			if (item == null || GeneralHelper.IsItemOwned(item) || !seen.Add(item))
+			{
+				continue;
+			}
+			GameInventory parent = item.parentInventory;
+			if (parent != null)
+			{
+				parent.Expel(item);
+			}
+			stock.Add(item);
+		}
+	}
+
+	internal static void NotifyDealAccepted()
+	{
+		if (!_active || !_purchaseSeen)
+		{
+			return;
+		}
+		_purchaseSeen = false;
+		QueueShopPurchaseReply(_profile);
+	}
 
 	internal static void HideCreditDisplay()
 	{
@@ -39,6 +185,10 @@ internal static class VisitShop
 	{
 		_active = true;
 		_pendingShopReply = false;
+		_purchaseSeen = false;
+		_profile = p;
+		_merchant = null;
+		EnsureStockDay();
 		try
 		{
 			if (p == null || MapUIManager.Instance == null || PlayerStore.Instance == null)
@@ -46,6 +196,8 @@ internal static class VisitShop
 				VisitSystem.ReturnToBook();
 				return;
 			}
+			List<GameItem> cachedStock = null;
+			bool hasCachedStock = !string.IsNullOrEmpty(p.id) && _dailyStock.TryGetValue(p.id, out cachedStock);
 			MapUIManager map = MapUIManager.Instance;
 			PlayerStore.Instance.playerLocation = PlayerStore.PlayerLocation.INVENTOR;
 			VisitLocation.SetStageVisible(false);
@@ -66,14 +218,23 @@ internal static class VisitShop
 				EmporiumEntry.Instance.FitExpandedFrontCounterAboveBag();
 			}
 			StoreClient merchant = BuildMerchant(p);
+			_merchant = merchant;
 			if (merchant != null)
 			{
 				// 按原版 DrJackson 的顺序：先在 stockingAhead 阶段生成库存，再激活商人，最后接管库存页。
+				// 同一店铺同一游戏日只生成一次库存；再次进入只恢复上次留下的货物。
 				StockPageHelper.BeginStockingAhead();
 				try
 				{
-					StockMerchant(merchant);
-					AddFallbackStock(p);
+					if (hasCachedStock)
+					{
+						RestoreStock(cachedStock);
+					}
+					else
+					{
+						StockMerchant(merchant);
+						AddFallbackStock(p);
+					}
 				}
 				finally
 				{
@@ -87,9 +248,11 @@ internal static class VisitShop
 				merchant.acceptDealDialoguePlayed = true;
 				merchant.allDoneDialogue = null;
 				merchant.isMainDialogueStarted = false;
+				// 原版一次结算多件时会按件触发 onItemSold；这里只记下发生过成交，
+				// 由 OnDealAccepted 的一次性补丁统一播报“谢谢惠顾”。
 				merchant.onItemSold = (Action<GameItem, int>)Delegate.Combine(merchant.onItemSold, new Action<GameItem, int>(delegate
 				{
-					QueueShopPurchaseReply(p);
+					_purchaseSeen = true;
 				}));
 				if (PlayerStore.Instance.currentClientInstance != null)
 				{
@@ -344,6 +507,10 @@ internal static class VisitShop
 			return "";
 		}
 		string[] preferred = Jobs.Prototypes(p.jobId);
+		if (p.jobId == "mystery_merchant" && preferred != null && preferred.Length > 0)
+		{
+			return PickDailyTemplate(p, preferred);
+		}
 		if (preferred != null && preferred.Length > 0)
 		{
 			return preferred[0];
@@ -362,6 +529,21 @@ internal static class VisitShop
 			return replacement[replacement.Length - 1];
 		}
 		return "";
+	}
+
+	private static string PickDailyTemplate(Profile p, string[] prototypes)
+	{
+		if (!string.IsNullOrEmpty(p.id) && _dailyTemplates.TryGetValue(p.id, out string chosen) && Array.IndexOf(prototypes, chosen) >= 0)
+		{
+			return chosen;
+		}
+		chosen = prototypes[RNG.GetRandomInt(0, prototypes.Length - 1)];
+		if (!string.IsNullOrEmpty(p.id))
+		{
+			_dailyTemplates[p.id] = chosen;
+		}
+		Log.Msg("神秘商人店铺原型：" + p.displayName + " → " + chosen + "（" + prototypes.Length + " 选 1）");
+		return chosen;
 	}
 
 	private static void ActivateMerchant(StoreClient client)
@@ -398,13 +580,15 @@ internal static class VisitShop
 				return;
 			}
 			string[] items = null;
+			int copies = 1;
 			if (p.jobId == "artisan_inventor")
 			{
 				items = new[] { "printer", "printer_plastic", "screwdriver", "wire" };
 			}
 			else if (p.jobId == "artisan_food_stall")
 			{
-				items = new[] { "nutrifruit", "processed_meat", "ribwich", "water_ration_small", "red_beer" };
+				items = new[] { "soda_red", "energy_drink", "cat_bar", "li_eat_snackbar", "beis_icecream" };
+				copies = 2;
 			}
 			if (items == null)
 			{
@@ -412,7 +596,10 @@ internal static class VisitShop
 			}
 			foreach (string id in items)
 			{
-				PlayerStore.Instance.AddDirectSellingItemToTable(id);
+				for (int i = 0; i < copies; i++)
+				{
+					PlayerStore.Instance.AddDirectSellingItemToTable(id);
+				}
 			}
 		}
 		catch (Exception ex)
@@ -449,8 +636,10 @@ internal static class VisitShop
 		{
 			return;
 		}
+		CaptureStockForDay();
 		_active = false;
 		_pendingShopReply = false;
+		_purchaseSeen = false;
 		HideCreditDisplay();
 		try
 		{
@@ -516,5 +705,7 @@ internal static class VisitShop
 		{
 			Log.Warn("关闭店铺拜访清理失败：" + ex.Message);
 		}
+		_profile = null;
+		_merchant = null;
 	}
 }

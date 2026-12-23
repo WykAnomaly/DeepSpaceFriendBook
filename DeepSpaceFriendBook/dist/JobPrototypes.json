@@ -38,7 +38,9 @@
         "material_shortage_client",
         "medical_shortage_client",
         "substance_shortage_client",
-        "weapon_armor_shortage_client"
+        "weapon_armor_shortage_client",
+        "spacerAmenityVariety",
+        "lower_level_flexi_buyer"
       ]
     },
     {
@@ -78,7 +80,10 @@
         "material_shortage_client",
         "medical_shortage_client",
         "substance_shortage_client",
-        "weapon_armor_shortage_client"
+        "weapon_armor_shortage_client",
+        "spacerFood",
+        "spacerAmenityVariety",
+        "lower_level_flexi_buyer"
       ]
     },
     {
@@ -142,7 +147,7 @@
       "nameEn": "Artisan (chemist)",
       "faction": "FACTION_LOWER_LEVEL",
       "prototypes": [
-        "rareLowerLevelChemist"
+        "lowerLevelChemist"
       ],
       "inherits": "lower_common",
       "replacementPrototypes": [
@@ -534,6 +539,33 @@
         "privateSecurityContractor"
       ],
       "inherits": "upper_common"
+    },
+    {
+      "id": "mystery_merchant",
+      "nameZh": "神秘商人",
+      "nameEn": "Mystery Merchant",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "lower_level_rare_merchant",
+        "lower_level_gunsmith",
+        "scavGeneral",
+        "scavCrate",
+        "scavInspectable",
+        "junker2",
+        "scavGenericFoodSeller",
+        "scavGenericHouseholdSeller",
+        "scavGenericMaterialSeller",
+        "scavGenericMedSeller",
+        "rm_scav",
+        "brokenMachineIntro",
+        "scrap_byer"
+      ],
+      "replacementPrototypes": [
+        "waterSeller",
+        "supplier",
+        "merchant"
+      ],
+      "inherits": "lower_common"
     }
   ]
 }

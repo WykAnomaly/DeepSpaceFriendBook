@@ -41,7 +41,7 @@ internal static class Jobs
 		new JobDef("scavenger", "scavGeneral", "scavHaul", "scavCrate", "scavInspectable", "scavengerHousehold"),
 		new JobDef("poor", "scavBlood"),
 		new JobDef("miner", "miner"),
-		new JobDef("artisan_chemist", "rareLowerLevelChemist"),
+		new JobDef("artisan_chemist", "lowerLevelChemist"),
 		new JobDef("artisan_inventor", "lowerInventor"),
 		new JobDef("artisan_farmer", "farmer_standard", "farmerMinor"),
 		new JobDef("staff_nurse", "clinicNurse"),

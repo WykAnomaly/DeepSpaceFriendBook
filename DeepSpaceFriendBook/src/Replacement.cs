@@ -23,6 +23,64 @@ internal static class Replacement
 
 	private static readonly Dictionary<string, CacheEntry> Cache = new Dictionary<string, CacheEntry>(StringComparer.Ordinal);
 
+	private const string StateKey = "replacement_v1";
+
+	private static int _loadedDay = -1;
+
+	private static int _usedToday;
+
+	internal static void LoadState()
+	{
+		_loadedDay = Registry.Day();
+		_usedToday = 0;
+		try
+		{
+			string data = ModHelper.GetModData(Const.ModId, StateKey);
+			if (!string.IsNullOrEmpty(data))
+			{
+				int day = Json.Int(data, "day", -1);
+				if (day == _loadedDay)
+				{
+					_usedToday = Math.Max(0, Math.Min(99, Json.Int(data, "used", 0)));
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("读取替换到店计数失败：" + ex.Message);
+		}
+	}
+
+	internal static void ResetState()
+	{
+		_loadedDay = Registry.Day();
+		_usedToday = 0;
+		SaveState();
+	}
+
+	private static void EnsureDay()
+	{
+		int today = Registry.Day();
+		if (_loadedDay == today)
+		{
+			return;
+		}
+		_loadedDay = today;
+		_usedToday = 0;
+	}
+
+	private static void SaveState()
+	{
+		try
+		{
+			ModHelper.SetModData(Const.ModId, StateKey, "{\"day\":" + _loadedDay + ",\"used\":" + _usedToday + "}");
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("保存替换到店计数失败：" + ex.Message);
+		}
+	}
+
 	internal static void ClearCache()
 	{
 		Cache.Clear();
@@ -39,6 +97,15 @@ internal static class Replacement
 			if (ActiveVisits.Get(npc) != null)
 			{
 				return false;
+			}
+			if (!force)
+			{
+				EnsureDay();
+				int limit = Settings.ReplacementDailyLimit;
+				if (limit <= 0 || _usedToday >= limit)
+				{
+					return false;
+				}
 			}
 			if (!force && !RNG.Roll(Settings.ReplacementChance))
 			{
@@ -86,7 +153,13 @@ internal static class Replacement
 			}
 			Arrival.AdoptReplacement(npc, chosen.profile);
 			Favor.OnVisit(chosen.profile);
-			Log.Msg("替换刷新：" + chosen.profile.displayName + " → " + npc.identifier + "（角色系数 " + chosen.roleWeight + "）");
+			if (!force)
+			{
+				_usedToday++;
+				SaveState();
+			}
+			string countSuffix = force ? "，强制" : ("，今日 " + _usedToday + "/" + Settings.ReplacementDailyLimit);
+			Log.Msg("替换刷新：" + chosen.profile.displayName + " → " + npc.identifier + "（角色系数 " + chosen.roleWeight + countSuffix + "）");
 			return true;
 		}
 		catch (Exception ex)

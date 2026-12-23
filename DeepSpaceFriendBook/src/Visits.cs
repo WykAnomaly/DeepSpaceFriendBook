@@ -35,7 +35,7 @@ internal static class VisitSystem
 		"artisan_chemist", "artisan_inventor", "artisan_farmer", "artisan_food_stall",
 		"artisan_gunsmith", "retired_aquafarmer", "retired_farmer", "retired_chemist",
 		"retired_water_merchant", "retired_junker", "retired_winemaker", "retired_rancher",
-		"retired_gunsmith"
+		"retired_gunsmith", "mystery_merchant"
 	};
 
 	internal static void Install()
@@ -45,6 +45,7 @@ internal static class VisitSystem
 
 	internal static void LoadState()
 	{
+		VisitShop.ResetStockCache();
 		int today = Registry.Day();
 		_loadedDay = today;
 		_used = 0;

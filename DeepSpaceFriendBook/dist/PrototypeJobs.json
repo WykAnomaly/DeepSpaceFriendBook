@@ -26,6 +26,9 @@
     "rareLowerLevelChemist": [
       "artisan_chemist"
     ],
+    "lower_level_rare_merchant": [
+      "mystery_merchant"
+    ],
     "lowerInventor": [
       "artisan_inventor"
     ],
