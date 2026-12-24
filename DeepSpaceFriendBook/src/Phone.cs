@@ -62,6 +62,31 @@ internal static class Phone
 		}
 	}
 
+	internal static void RefreshContactNames()
+	{
+		try
+		{
+			Dictionary<long, StorePhoneClient> phoneClientDict = PlayerStore.Instance?.PhoneClientDict;
+			if (phoneClientDict == null)
+			{
+				return;
+			}
+			foreach (KeyValuePair<long, StorePhoneClient> item in phoneClientDict)
+			{
+				StorePhoneClient client = item.Value;
+				Profile profile = ProfileOf(client);
+				if (profile != null && !string.IsNullOrEmpty(profile.displayName))
+				{
+					client.displayName = profile.displayName;
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("刷新熟客电话姓名失败：" + ex.Message);
+		}
+	}
+
 	internal static void EnsureContact(Profile p)
 	{
 		if (p == null || string.IsNullOrEmpty(p.id) || p.pendingRemoval || PlayerStore.Instance == null)

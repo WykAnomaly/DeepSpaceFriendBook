@@ -452,7 +452,8 @@ internal static class Settings
 			{
 				string key = item.Key;
 				string label = item.Value;
-				_cultureEnabled[key] = modConfig.Define("culture_" + key, defaultValue: true, L10n.T("settings.section.name"), () => label, () => L10n.T("settings.culture.desc"));
+				bool defaultEnabled = key == "zh" || key == "jp";
+				_cultureEnabled[key] = modConfig.Define("culture_" + key, defaultValue: defaultEnabled, L10n.T("settings.section.name"), () => label, () => L10n.T("settings.culture.desc"));
 			}
 			_debug = modConfig.Define("debug", defaultValue: false, L10n.T("settings.section.advanced"), () => L10n.T("settings.debug.label"), () => L10n.T("settings.debug.desc"));
 			_testMode = modConfig.Define("test_mode", defaultValue: false, L10n.T("settings.section.advanced"), () => L10n.T("settings.test_mode.label"), () => L10n.T("settings.test_mode.desc"));

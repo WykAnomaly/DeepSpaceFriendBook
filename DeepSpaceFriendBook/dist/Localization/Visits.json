@@ -95,6 +95,41 @@
       "id": "ui.visit.shop_purchase",
       "zh": "谢谢惠顾！|还需要什么？",
       "en": "Thank you for your purchase!|Anything else?"
+    },
+    {
+      "id": "ui.visit.mode.shop",
+      "zh": "店铺",
+      "en": "Shop"
+    },
+    {
+      "id": "ui.visit.mode.home",
+      "zh": "家",
+      "en": "Home"
+    },
+    {
+      "id": "ui.visit.filter.title",
+      "zh": "筛选",
+      "en": "Filter"
+    },
+    {
+      "id": "ui.visit.sort.title",
+      "zh": "排序",
+      "en": "Sort"
+    },
+    {
+      "id": "ui.visit.empty.shop",
+      "zh": "当前没有可拜访的店铺。",
+      "en": "No shops are available to visit."
+    },
+    {
+      "id": "ui.visit.empty.home",
+      "zh": "当前没有可拜访的家。",
+      "en": "No homes are available to visit."
+    },
+    {
+      "id": "ui.visit.empty.filtered",
+      "zh": "当前筛选条件下没有可拜访的熟客。",
+      "en": "No regulars are available under the current filter."
     }
   ]
 }

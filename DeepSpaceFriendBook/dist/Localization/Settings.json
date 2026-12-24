@@ -197,6 +197,21 @@
       "en": "All regulars use male names and pronouns."
     },
     {
+      "id": "settings.reroll_names.label",
+      "zh": "重新随机名字",
+      "en": "Reroll regular names"
+    },
+    {
+      "id": "settings.reroll_names.button",
+      "zh": "重新随机",
+      "en": "Reroll"
+    },
+    {
+      "id": "settings.reroll_names.desc",
+      "zh": "为所有熟客重新随机名字。记录了国籍的熟客按该国籍与性别取名；没有记录的按当前启用的姓名池与性别取名。点击时会先应用姓名分区的当前设置。",
+      "en": "Reroll names for all regulars. Regulars with a recorded nationality use that nationality and their gender; others use the currently enabled name pools and their gender. Current settings in the Names section are applied first."
+    },
+    {
       "id": "settings.debug.label",
       "zh": "调试日志",
       "en": "Debug log"

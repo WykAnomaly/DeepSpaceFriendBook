@@ -10,6 +10,9 @@ internal class Profile
 
 	public string displayName;
 
+	// 生成名字时使用的姓名文化池 key；旧档没有记录时为空。
+	public string nameCulture;
+
 	public string spriteName;
 
 	public bool female;
@@ -212,13 +215,14 @@ internal class Profile
 			flag = false;
 		}
 		string value;
+		string cultureKey = "";
 		if (!Settings.ModNamePool && !Settings.CustomNamePool && !string.IsNullOrEmpty(vanillaName))
 		{
 			value = vanillaName;
 		}
 		else
 		{
-			value = Names.PickName(flag, faction, vanillaName);
+			value = Names.PickName(flag, faction, vanillaName, out cultureKey);
 			if (string.IsNullOrEmpty(value))
 			{
 				Log.Once("name_pool_full_" + (flag ? "f" : "m"), "姓名池已排满（" + (flag ? "女" : "男") + "性可用名字用尽）：暂不生成新熟客，等有人去世 / 名字锁定到期后再补");
@@ -229,6 +233,7 @@ internal class Profile
 		{
 			id = Guid.NewGuid().ToString("N").Substring(0, 12),
 			displayName = value,
+			nameCulture = cultureKey,
 			spriteName = spriteName,
 			female = flag,
 			faction = faction,
@@ -281,6 +286,8 @@ internal class Profile
 		Append(stringBuilder, "id", id);
 		stringBuilder.Append(',');
 		Append(stringBuilder, "displayName", displayName);
+		stringBuilder.Append(',');
+		Append(stringBuilder, "nameCulture", nameCulture ?? "");
 		stringBuilder.Append(',');
 		Append(stringBuilder, "spriteName", spriteName);
 		stringBuilder.Append(',');
@@ -374,6 +381,7 @@ internal class Profile
 		Profile profile = new Profile();
 		profile.id = GetStr(json, "id");
 		profile.displayName = GetStr(json, "displayName");
+		profile.nameCulture = GetStr(json, "nameCulture");
 		profile.spriteName = GetStr(json, "spriteName");
 		profile.female = GetBool(json, "female");
 		profile.faction = GetStr(json, "faction");

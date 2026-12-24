@@ -28,6 +28,21 @@ internal static class Names
 		public string[] male;
 
 		public string[] female;
+
+		public string[] givenMiddleMale;
+
+		public string[] givenLastMale;
+
+		public string[] givenMiddleFemale;
+
+		public string[] givenLastFemale;
+	}
+
+	private sealed class NameCandidate
+	{
+		internal string name;
+
+		internal string cultureKey;
 	}
 
 	private sealed class CustomName
@@ -50,6 +65,8 @@ internal static class Names
 	private static bool _codePagesTried;
 
 	private static readonly Dictionary<char, char> FontFallback;
+
+	private static readonly string[] EmptyMiddle = new string[1] { "" };
 
 	internal static readonly string[] Identities;
 
@@ -124,9 +141,13 @@ internal static class Names
 					surnames = ReadStrings(token["surnames"]),
 					femaleSurnames = ReadStrings(token["femaleSurnames"]),
 					male = ReadStrings(token["male"]),
-					female = ReadStrings(token["female"])
+					female = ReadStrings(token["female"]),
+					givenMiddleMale = ReadStringsKeepEmpty(token["givenMiddleMale"]),
+					givenLastMale = ReadStringsOptional(token["givenLastMale"]),
+					givenMiddleFemale = ReadStringsKeepEmpty(token["givenMiddleFemale"]),
+					givenLastFemale = ReadStringsOptional(token["givenLastFemale"])
 				};
-				if (culture.surnames.Length == 0 && culture.male.Length == 0 && culture.female.Length == 0)
+				if (culture.surnames.Length == 0 && culture.male.Length == 0 && culture.female.Length == 0 && !HasSegmentedGiven(culture, false) && !HasSegmentedGiven(culture, true))
 				{
 					Log.Warn("姓名池跳过空文化：" + key);
 					continue;
@@ -144,14 +165,8 @@ internal static class Names
 				{
 					continue;
 				}
-				if (culture3.male.Length == 0)
-				{
-					culture3.male = source.male;
-				}
-				if (culture3.female.Length == 0)
-				{
-					culture3.female = source.female;
-				}
+				InheritGiven(culture3, source, female: false);
+				InheritGiven(culture3, source, female: true);
 			}
 			Log.Msg("姓名池已加载：" + list.Count + " 个文化（" + path + "）");
 			return list.ToArray();
@@ -165,20 +180,81 @@ internal static class Names
 
 	private static string[] ReadStrings(JToken token)
 	{
+		return ReadStringsInternal(token, allowEmpty: false) ?? new string[0];
+	}
+
+	private static string[] ReadStringsOptional(JToken token)
+	{
+		return ReadStringsInternal(token, allowEmpty: false);
+	}
+
+	private static string[] ReadStringsKeepEmpty(JToken token)
+	{
+		return ReadStringsInternal(token, allowEmpty: true);
+	}
+
+	private static string[] ReadStringsInternal(JToken token, bool allowEmpty)
+	{
 		if (!(token is JArray array))
 		{
-			return new string[0];
+			return null;
 		}
 		List<string> list = new List<string>();
 		foreach (JToken item in array)
 		{
 			string text = item?.Value<string>();
-			if (!string.IsNullOrEmpty(text))
+			if (allowEmpty)
+			{
+				if (text != null)
+				{
+					list.Add(text);
+				}
+			}
+			else if (!string.IsNullOrEmpty(text))
 			{
 				list.Add(text);
 			}
 		}
 		return list.ToArray();
+	}
+
+	private static void InheritGiven(Culture destination, Culture source, bool female)
+	{
+		if (!female && destination.male.Length > 0)
+		{
+			return;
+		}
+		if (female && destination.female.Length > 0)
+		{
+			return;
+		}
+		if (HasSegmentedGiven(destination, female))
+		{
+			return;
+		}
+		string[] sourceLast = female ? source.givenLastFemale : source.givenLastMale;
+		if (sourceLast != null && sourceLast.Length > 0)
+		{
+			if (female)
+			{
+				destination.givenMiddleFemale = source.givenMiddleFemale;
+				destination.givenLastFemale = source.givenLastFemale;
+			}
+			else
+			{
+				destination.givenMiddleMale = source.givenMiddleMale;
+				destination.givenLastMale = source.givenLastMale;
+			}
+			return;
+		}
+		if (female)
+		{
+			destination.female = source.female;
+		}
+		else
+		{
+			destination.male = source.male;
+		}
 	}
 
 	private static Culture PickCulture(string faction)
@@ -234,28 +310,91 @@ internal static class Names
 
 	private static string Roll(bool female, string faction)
 	{
-		Culture culture = PickCulture(faction);
+		return RollCulture(PickCulture(faction), female);
+	}
+
+	private static string RollCulture(Culture culture, bool female)
+	{
 		if (culture == null)
 		{
 			return null;
 		}
-		string[] array = culture.surnames;
-		if (female && culture.femaleSurnames != null && culture.femaleSurnames.Length == culture.surnames.Length)
+		string[] surnamePool = GetSurnamePool(culture, female);
+		if (surnamePool == null || surnamePool.Length == 0)
 		{
-			array = culture.femaleSurnames;
+			return null;
 		}
-		string text = array[RNG.GetRandomInt(0, array.Length - 1)];
-		string[] array2 = (female ? culture.female : culture.male);
-		if (array2 == null || array2.Length == 0)
+		string surname = surnamePool[RNG.GetRandomInt(0, surnamePool.Length - 1)];
+		string given = HasSegmentedGiven(culture, female) ? PickSegmentedGiven(culture, female) : PickFullGiven(culture, female);
+		if (string.IsNullOrEmpty(surname) || string.IsNullOrEmpty(given))
 		{
-			array2 = (female ? culture.male : culture.female);
+			return null;
 		}
-		string text2 = array2[RNG.GetRandomInt(0, array2.Length - 1)];
 		if (!culture.western)
 		{
-			return text + text2;
+			return surname + given;
 		}
-		return text2 + "·" + text;
+		return given + "·" + surname;
+	}
+
+	private static string[] GetSurnamePool(Culture culture, bool female)
+	{
+		string[] pool = culture.surnames;
+		if (female && culture.femaleSurnames != null && culture.femaleSurnames.Length == culture.surnames.Length)
+		{
+			pool = culture.femaleSurnames;
+		}
+		return pool;
+	}
+
+	private static bool HasSegmentedGiven(Culture culture, bool female)
+	{
+		string[] last = female ? culture.givenLastFemale : culture.givenLastMale;
+		return last != null && last.Length > 0;
+	}
+
+	private static string[] GetGivenMiddlePool(Culture culture, bool female)
+	{
+		string[] pool = female ? culture.givenMiddleFemale : culture.givenMiddleMale;
+		return (pool != null && pool.Length > 0) ? pool : EmptyMiddle;
+	}
+
+	private static string[] GetGivenLastPool(Culture culture, bool female)
+	{
+		return female ? culture.givenLastFemale : culture.givenLastMale;
+	}
+
+	private static string PickSegmentedGiven(Culture culture, bool female)
+	{
+		string[] lastPool = GetGivenLastPool(culture, female);
+		if (lastPool == null || lastPool.Length == 0)
+		{
+			return null;
+		}
+		string[] middlePool = GetGivenMiddlePool(culture, female);
+		string middle = middlePool[RNG.GetRandomInt(0, middlePool.Length - 1)];
+		string last = lastPool[RNG.GetRandomInt(0, lastPool.Length - 1)];
+		return (middle ?? "") + last;
+	}
+
+	private static string[] GetFullGivenPool(Culture culture, bool female)
+	{
+		string[] pool = (female ? culture.female : culture.male);
+		if (pool == null || pool.Length == 0)
+		{
+			pool = (female ? culture.male : culture.female);
+		}
+		return pool;
+	}
+
+	private static string PickFullGiven(Culture culture, bool female)
+	{
+		string[] pool = GetFullGivenPool(culture, female);
+		if (pool == null || pool.Length == 0)
+		{
+			return null;
+		}
+		return pool[RNG.GetRandomInt(0, pool.Length - 1)];
 	}
 
 	internal static bool CustomUsable(bool female)
@@ -608,37 +747,50 @@ internal static class Names
 
 	internal static string PickName(bool female, string faction, string vanillaName)
 	{
+		return PickName(female, faction, vanillaName, out string _);
+	}
+
+	internal static string PickName(bool female, string faction, string vanillaName, out string cultureKey)
+	{
+		cultureKey = "";
 		bool modNamePool = Settings.ModNamePool;
-		bool flag = CustomUsable(female);
-		if (!modNamePool && !flag)
+		bool customUsable = CustomUsable(female);
+		if (!modNamePool && !customUsable)
 		{
 			if (Settings.CustomNamePool)
 			{
-				return PickFreeMod(female, faction);
+				return PickFreeMod(female, faction, out cultureKey);
 			}
 			if (!string.IsNullOrEmpty(vanillaName))
 			{
 				return vanillaName;
 			}
-			return PickFreeMod(female, faction);
+			return PickFreeMod(female, faction, out cultureKey);
 		}
-		if (modNamePool && flag)
+		if (modNamePool && customUsable)
 		{
-			bool flag2 = RNG.GetRandomInt(0, 1) == 1;
-			string text = (flag2 ? PickFreeCustom(female) : PickFreeMod(female, faction));
+			bool useCustom = RNG.GetRandomInt(0, 1) == 1;
+			string text;
+			if (useCustom)
+			{
+				text = PickFreeCustom(female);
+				if (!string.IsNullOrEmpty(text))
+				{
+					return text;
+				}
+				return PickFreeMod(female, faction, out cultureKey);
+			}
+			text = PickFreeMod(female, faction, out cultureKey);
 			if (!string.IsNullOrEmpty(text))
 			{
 				return text;
 			}
-			if (!flag2)
-			{
-				return PickFreeCustom(female);
-			}
-			return PickFreeMod(female, faction);
+			cultureKey = "";
+			return PickFreeCustom(female);
 		}
-		if (!flag)
+		if (!customUsable)
 		{
-			return PickFreeMod(female, faction);
+			return PickFreeMod(female, faction, out cultureKey);
 		}
 		return PickFreeCustom(female);
 	}
@@ -659,7 +811,7 @@ internal static class Names
 			{
 				return true;
 			}
-			if (Settings.ModNamePool && FreeModNames(female, faction).Count > 0)
+			if (Settings.ModNamePool && FreeModCandidates(female).Count > 0)
 			{
 				return true;
 			}
@@ -721,74 +873,193 @@ internal static class Names
 		return list[RNG.GetRandomInt(0, list.Count - 1)];
 	}
 
-	private static string PickFreeMod(bool female, string faction)
+	private static string PickFreeMod(bool female, string faction, out string cultureKey)
 	{
+		cultureKey = "";
 		for (int i = 0; i < 12; i++)
 		{
-			string text = Roll(female, faction);
+			Culture culture = PickCulture(faction);
+			if (culture == null)
+			{
+				break;
+			}
+			string text = RollCulture(culture, female);
 			if (IsFreeName(text))
+			{
+				cultureKey = culture.key;
+				return text;
+			}
+		}
+		List<NameCandidate> candidates = FreeModCandidates(female);
+		if (candidates.Count == 0)
+		{
+			return null;
+		}
+		NameCandidate candidate = candidates[RNG.GetRandomInt(0, candidates.Count - 1)];
+		cultureKey = candidate.cultureKey;
+		return candidate.name;
+	}
+
+	private static List<NameCandidate> FreeModCandidates(bool female)
+	{
+		List<NameCandidate> list = new List<NameCandidate>();
+		HashSet<string> seen = new HashSet<string>();
+		bool filter = Settings.HasEnabledCulture();
+		foreach (Culture culture in Cultures)
+		{
+			if (filter && !Settings.CultureEnabled(culture.key))
+			{
+				continue;
+			}
+			CollectCultureCandidates(culture, female, list, seen, requireFree: true);
+		}
+		return list;
+	}
+
+	private static List<NameCandidate> FreeCultureCandidates(Culture culture, bool female)
+	{
+		List<NameCandidate> list = new List<NameCandidate>();
+		HashSet<string> seen = new HashSet<string>();
+		CollectCultureCandidates(culture, female, list, seen, requireFree: true);
+		return list;
+	}
+
+	private static void CollectCultureCandidates(Culture culture, bool female, List<NameCandidate> target, HashSet<string> seen, bool requireFree)
+	{
+		if (culture == null)
+		{
+			return;
+		}
+		string[] surnamePool = GetSurnamePool(culture, female);
+		if (surnamePool == null || surnamePool.Length == 0)
+		{
+			return;
+		}
+		if (HasSegmentedGiven(culture, female))
+		{
+			string[] middlePool = GetGivenMiddlePool(culture, female);
+			string[] lastPool = GetGivenLastPool(culture, female);
+			if (lastPool == null || lastPool.Length == 0)
+			{
+				return;
+			}
+			foreach (string surname in surnamePool)
+			{
+				if (string.IsNullOrEmpty(surname))
+				{
+					continue;
+				}
+				foreach (string middle in middlePool)
+				{
+					foreach (string last in lastPool)
+					{
+						if (string.IsNullOrEmpty(last))
+						{
+							continue;
+						}
+						string given = (middle ?? "") + last;
+						AddNameCandidate(culture, surname, given, target, seen, requireFree);
+					}
+				}
+			}
+			return;
+		}
+		string[] fullPool = GetFullGivenPool(culture, female);
+		if (fullPool == null || fullPool.Length == 0)
+		{
+			return;
+		}
+		foreach (string surname2 in surnamePool)
+		{
+			if (string.IsNullOrEmpty(surname2))
+			{
+				continue;
+			}
+			foreach (string given2 in fullPool)
+			{
+				if (!string.IsNullOrEmpty(given2))
+				{
+					AddNameCandidate(culture, surname2, given2, target, seen, requireFree);
+				}
+			}
+		}
+	}
+
+	private static void AddNameCandidate(Culture culture, string surname, string given, List<NameCandidate> target, HashSet<string> seen, bool requireFree)
+	{
+		if (string.IsNullOrEmpty(surname) || string.IsNullOrEmpty(given))
+		{
+			return;
+		}
+		string text = culture.western ? (given + "·" + surname) : (surname + given);
+		if (!seen.Add(text))
+		{
+			return;
+		}
+		if (requireFree && !IsFreeName(text))
+		{
+			return;
+		}
+		target.Add(new NameCandidate
+		{
+			name = text,
+			cultureKey = culture.key
+		});
+	}
+
+	private static Culture FindCulture(string key)
+	{
+		if (string.IsNullOrEmpty(key))
+		{
+			return null;
+		}
+		foreach (Culture culture in Cultures)
+		{
+			if (culture.key == key)
+			{
+				return culture;
+			}
+		}
+		return null;
+	}
+
+	internal static string PickNameForCulture(string cultureKey, bool female, string avoidName, out bool cultureKnown)
+	{
+		cultureKnown = false;
+		Culture culture = FindCulture(cultureKey);
+		if (culture == null)
+		{
+			return null;
+		}
+		cultureKnown = true;
+		for (int i = 0; i < 12; i++)
+		{
+			string text = RollCulture(culture, female);
+			if (!string.IsNullOrEmpty(text) && text != avoidName && IsFreeName(text))
 			{
 				return text;
 			}
 		}
-		List<string> list = FreeModNames(female, faction);
-		if (list.Count == 0)
+		List<NameCandidate> candidates = FreeCultureCandidates(culture, female);
+		candidates.RemoveAll((NameCandidate candidate) => candidate.name == avoidName);
+		if (candidates.Count == 0)
 		{
 			return null;
 		}
-		return list[RNG.GetRandomInt(0, list.Count - 1)];
+		return candidates[RNG.GetRandomInt(0, candidates.Count - 1)].name;
 	}
 
-	private static List<string> FreeModNames(bool female, string faction)
+	internal static string PickNameFromCurrentPools(bool female, string faction, string avoidName)
 	{
-		List<string> list = new List<string>();
-		try
+		for (int i = 0; i < 12; i++)
 		{
-			HashSet<string> hashSet = new HashSet<string>();
-			Culture[] cultures = Cultures;
-			bool filter = Settings.HasEnabledCulture();
-			foreach (Culture culture in cultures)
+			string text = PickName(female, faction, "", out string _);
+			if (!string.IsNullOrEmpty(text) && text != avoidName)
 			{
-				if (filter && !Settings.CultureEnabled(culture.key))
-				{
-					continue;
-				}
-				string[] array = culture.surnames;
-				if (female && culture.femaleSurnames != null && culture.femaleSurnames.Length == culture.surnames.Length)
-				{
-					array = culture.femaleSurnames;
-				}
-				string[] array2 = (female ? culture.female : culture.male);
-				if (array2 == null || array2.Length == 0)
-				{
-					array2 = (female ? culture.male : culture.female);
-				}
-				if (array == null || array.Length == 0 || array2 == null || array2.Length == 0)
-				{
-					continue;
-				}
-				string[] array3 = array;
-				foreach (string text in array3)
-				{
-					string[] array4 = array2;
-					foreach (string text2 in array4)
-					{
-						if (!string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(text2))
-						{
-							string text3 = (culture.western ? (text2 + "·" + text) : (text + text2));
-							if (hashSet.Add(text3) && IsFreeName(text3))
-							{
-								list.Add(text3);
-							}
-						}
-					}
-				}
+				return text;
 			}
 		}
-		catch
-		{
-		}
-		return list;
+		return null;
 	}
 
 	internal static string FactionDisplayName(string faction)

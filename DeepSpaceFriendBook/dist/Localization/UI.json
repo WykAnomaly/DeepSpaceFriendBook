@@ -1070,6 +1070,16 @@
       "id": "ui.hide_ui.keybind_desc",
       "zh": "按此键显示或隐藏外出时的特质列表和会客室/外出地点面板（含返回按钮）；其他窗口不受影响，客人/主人的对话气泡、物品栏和档案簿也不会隐藏。",
       "en": "Show or hide the outing trait list and the reception-room/afterhour location panel (including the return button). Other windows, including guest and host speech bubbles, item windows, and the archive book, are unaffected."
+    },
+    {
+      "id": "ui.reroll_names.done",
+      "zh": "已为 {0} 位熟客重新随机名字。",
+      "en": "Rerolled names for {0} regulars."
+    },
+    {
+      "id": "ui.reroll_names.none",
+      "zh": "没有可重新随机的熟客名字（没有熟客或姓名池已用尽）。",
+      "en": "No regular names could be rerolled (no regulars, or the name pools are exhausted)."
     }
   ]
 }
