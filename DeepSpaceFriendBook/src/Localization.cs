@@ -29,6 +29,15 @@ internal static class Localization
 
 	private static long _stamp;
 
+	// Unity 本地化在 ModLoader.Awake 阶段尚未就绪；此时访问 LocHelper 的
+	// LocalizationSettings 会留下无效的 Addressables 句柄，导致后续模组和
+	// 游戏本身的文本读取失败。就绪前只读启动语言，就绪后再改用当前语言。
+	private static bool _liveLanguage;
+
+	private static bool _startupLanguageRead;
+
+	private static string _startupLanguage;
+
 	internal static string Get(string id)
 	{
 		Ensure();
@@ -143,12 +152,31 @@ internal static class Localization
 	internal static string LanguageKey()
 	{
 		string code = "";
-		try
+		if (_liveLanguage)
 		{
-			code = LocHelper.GetCurrentLocaleCode() ?? "";
+			try
+			{
+				code = LocHelper.GetCurrentLocaleCode() ?? "";
+			}
+			catch
+			{
+			}
 		}
-		catch
+		if (string.IsNullOrEmpty(code))
 		{
+			if (!_startupLanguageRead)
+			{
+				_startupLanguageRead = true;
+				try
+				{
+					_startupLanguage = LocHelper.ResolveStartupLocale() ?? "";
+				}
+				catch
+				{
+					_startupLanguage = "";
+				}
+			}
+			code = _startupLanguage ?? "";
 		}
 		if (string.IsNullOrEmpty(code))
 		{
@@ -161,6 +189,11 @@ internal static class Localization
 			code = code.Substring(0, dash);
 		}
 		return code;
+	}
+
+	internal static void EnableLiveLanguage()
+	{
+		_liveLanguage = true;
 	}
 
 	private static void Ensure()
@@ -178,6 +211,7 @@ internal static class Localization
 	/// <summary>读档时检查一次磁盘上的本地化文件；运行期间不再定时扫描。</summary>
 	internal static void ReloadAtLoad()
 	{
+		EnableLiveLanguage();
 		string folder = FolderPath();
 		long stamp = Stamp(folder);
 		if (_loaded && stamp == _stamp)

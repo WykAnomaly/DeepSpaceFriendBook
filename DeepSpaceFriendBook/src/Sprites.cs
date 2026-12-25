@@ -39,4 +39,54 @@ internal static class Sprites
 		}
 		return For(faction, female);
 	}
+
+	private static bool Usable(string sprite)
+	{
+		if (string.IsNullOrEmpty(sprite) || sprite == "default")
+		{
+			return false;
+		}
+		SpriteDict instance = SpriteDict.Instance;
+		return instance != null && instance.spriteDictionary != null && instance.spriteDictionary.ContainsKey(sprite);
+	}
+
+	/// <summary>修复旧存档里已失效的立绘键，并写回档案；否则 SpriteDict 每次都会随机取替身。</summary>
+	internal static int RepairAll()
+	{
+		try
+		{
+			SpriteDict instance = SpriteDict.Instance;
+			if (instance == null || instance.spriteDictionary == null)
+			{
+				return 0;
+			}
+			int count = 0;
+			foreach (Profile profile in Registry.All)
+			{
+				if (profile == null || Usable(profile.spriteName))
+				{
+					continue;
+				}
+				string fallback = For(profile.faction, profile.Female);
+				if (!Usable(fallback))
+				{
+					continue;
+				}
+				string old = profile.spriteName ?? "";
+				profile.spriteName = fallback;
+				count++;
+				Log.Msg("修复失效立绘：" + profile.displayName + " " + old + " → " + fallback);
+			}
+			if (count > 0)
+			{
+				Registry.SaveMain();
+			}
+			return count;
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("修复失效立绘失败：" + ex.Message);
+			return 0;
+		}
+	}
 }

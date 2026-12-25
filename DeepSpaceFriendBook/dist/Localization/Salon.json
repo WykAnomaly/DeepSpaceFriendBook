@@ -1031,11 +1031,11 @@
     },
     {
       "id": "salon.topic.rations.name",
-      "zh": "合成伙食"
+      "zh": "加工伙食"
     },
     {
       "id": "salon.topic.rations.hint",
-      "zh": "需要出示：合成食品。"
+      "zh": "需要出示：加工食品。"
     },
     {
       "id": "salon.talk.rations.default.initiate.1",

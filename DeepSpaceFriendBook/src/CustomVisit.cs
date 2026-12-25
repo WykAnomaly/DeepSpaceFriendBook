@@ -409,11 +409,11 @@ internal static class CustomVisit
 		c.SetBudget(300);
 		AddTag(c, "MODULE");
 		AddTag(c, "NODE");
-		string[] array = new string[10]
+		string[] array = new string[9]
 		{
 			"system_module_performance", "system_module_efficiancy", "system_module_quality", "system_module_overclock",
 			"system_module_eco", "system_module_fineness", "system_module_streamlining",
-			"farm_module_nutrifruit", "farm_module_kotton_loom", "node_small"
+			"farm_module_nutrifruit", "farm_module_kotton_loom"
 		};
 		Dialogue last;
 		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);

@@ -65,7 +65,12 @@ internal sealed class Bootstrap : MonoBehaviour
 	{
 		try
 		{
-			return !string.IsNullOrEmpty(LocHelper.GetCurrentLocaleCode());
+			if (string.IsNullOrEmpty(LocHelper.GetCurrentLocaleCode()))
+			{
+				return false;
+			}
+			Localization.EnableLiveLanguage();
+			return true;
 		}
 		catch
 		{

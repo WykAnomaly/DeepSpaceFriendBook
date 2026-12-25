@@ -54,6 +54,7 @@ public class ModEntry : IMod
 		CommissionRoomUnlock.Register();
 		try
 		{
+			ModHook.OnCreateTooltipLate += CommissionSlip.RefreshTooltip;
 			ModHook.OnGameLoadedLate += OnGameLoadedLate;
 			ModHook.OnNewGameStarted += OnNewGameStarted;
 			ModHook.OnShutterOpenedLate += Lifecycle.OnShutterOpened;
@@ -153,6 +154,7 @@ public class ModEntry : IMod
 			Registry.PrunePending();
 			Traits.AssignMissing();
 			Traits.RefreshAll();
+			Sprites.RepairAll();
 			Notebook.RefreshState();
 			EnsureItemRegistered();
 			Notebook.RepairExistingItems();

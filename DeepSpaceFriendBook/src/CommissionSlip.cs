@@ -73,18 +73,39 @@ internal static class CommissionSlip
 		}
 		CommissionDef activeDef = CommissionSystem.ActiveDef;
 		item.name = activeDef != null ? L10n.F("ui.commission.slip.named", activeDef.Name) : L10n.T("ui.commission.slip.name");
+		item.shortDescription = Summary(activeDef);
+		item.flavorText = L10n.T("ui.commission.slip.flavor");
+		item.SetSpriteAndShape("Items/items_misc", "card_wild");
+		item.SetGameItemType("DOCUMENT");
+		item.EnableTag("IMPORTANT_TAG");
+		item.unitValue = 0L;
+	}
+
+	private static string Summary(CommissionDef activeDef)
+	{
 		string summary = Settings.CommissionDetailDetailed ? CommissionSystem.ActiveDetailedSummary() : CommissionSystem.ActiveSummary();
 		string formLine = FormAvailability(activeDef);
 		if (!string.IsNullOrEmpty(formLine))
 		{
 			summary = string.IsNullOrEmpty(summary) ? formLine : summary + "\n" + formLine;
 		}
-		item.shortDescription = string.IsNullOrEmpty(summary) ? L10n.T("ui.commission.slip.empty") : summary;
-		item.flavorText = L10n.T("ui.commission.slip.flavor");
-		item.SetSpriteAndShape("Items/items_misc", "card_wild");
-		item.SetGameItemType("DOCUMENT");
-		item.EnableTag("IMPORTANT_TAG");
-		item.unitValue = 0L;
+		return string.IsNullOrEmpty(summary) ? L10n.T("ui.commission.slip.empty") : summary;
+	}
+
+	/// <summary>物品提示条在拼装描述前按当前设置重算，避免旧委托单沿用创建时的文字。</summary>
+	internal static void RefreshTooltip(RichTextBuilder builder, GameItem item)
+	{
+		try
+		{
+			if (item != null && item.identifier == Const.CommissionSlipItemId)
+			{
+				item.shortDescription = Summary(CommissionSystem.ActiveDef);
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("刷新委托单提示失败：" + ex.Message);
+		}
 	}
 
 	private static string FormAvailability(CommissionDef def)
