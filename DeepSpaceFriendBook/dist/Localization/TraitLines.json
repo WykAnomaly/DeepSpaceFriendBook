@@ -200,6 +200,81 @@
       "id": "trait.side.junk_collector.done#0",
       "zh": "下次有好东西再换。",
       "en": "Next time you have something good, we'll trade again."
+    },
+    {
+      "id": "trait.side.chemist#0",
+      "zh": "真冰不怕火炼，狠活不怕举办。|来看看我新制出来的货？|唉，做不出纯冰我身上就好像有蚂蚁在爬。|能不能分享给我一点100%纯度的试剂？|纯水、酸碱、酒精、还原剂都行。|这对我非常重要！请一定要给我，我什么都会做的！",
+      "en": "[To fill] Chemistry enthusiast visit dialogue"
+    },
+    {
+      "id": "trait.side.justice_man#0",
+      "zh": "我是正义的使者！|正义的使者需要一把断罪之剑！|把你全店里最好的剑拿来！|剑！来！",
+      "en": "[To fill] Justice man visit dialogue"
+    },
+    {
+      "id": "trait.exp.animal_friend#0",
+      "zh": "常走的路上，有一群流浪动物。|估摸着是空间站居民私自带上来的。|给了它们一点食物，就跟我混熟了。|现在看见我就来蹭我，弄得我都不好意思了。|你这里有什么便宜的食物吗？|边角料，填料草，拿来喂它们正合适。",
+      "en": "[To fill] Animal friend visit dialogue"
+    },
+    {
+      "id": "trait.exp.fitness#0",
+      "zh": "最近正在健身。|我需要保持体型。|想来买低热量食物，最高100千卡。|至于我的脑袋为什么变尖了，别问。",
+      "en": "[To fill] Fitness enthusiast visit dialogue"
+    },
+    {
+      "id": "trait.exp.clumsy#0",
+      "zh": "店主你好啊……|我又把家里的冰箱弄坏了……|我只是往里面放了一杯开水，结果杯子爆炸了……|水弄得冰箱里全都是，电路也短路了。|这是拆下来的一些废料，你收吗？|还有，如果你这里有能用的模组，我也想买几个。|我想尝试修好它……",
+      "en": "[To fill] Clumsy visit dialogue"
+    },
+    {
+      "id": "trait.exp.clumsy#1",
+      "zh": "想跟你打听点能用的模组……|本来想拿微波炉热一下榴莲，结果那味道把我家的老鼠都熏跑了。|邻居问我是不是在吃屎。|那股生化武器一样的味道根本散不掉，我只能把微波炉扔了。|温暖的微波炉就这么变成冰冷的废料。|不过相信我，给我几个新的模组，我马上就复原它！",
+      "en": "[To fill] Clumsy visit dialogue"
+    },
+    {
+      "id": "trait.exp.clumsy#2",
+      "zh": "我刚买的机器人差点把我家给烧了！|我只不过是魔改了亿点，再通电它身上突然就着火了，还满屋子乱跑！|我去找店家，他们居然说是我私自拆机，不予售后！|气死我了，当场就把那倒霉玩意砸成废铁了。|要是你有用，就收了吧。|再卖我点好用的模组，等改造成功，我给你也造一个！",
+      "en": "[To fill] Clumsy visit dialogue"
+    },
+    {
+      "id": "trait.exp.sentinel.exit#0",
+      "zh": "好吧……",
+      "en": "[To fill] Sentinel exit choice: donate 200 credits?"
+    },
+    {
+      "id": "trait.exp.sentinel.choice.donate#0",
+      "zh": "捐赠200信用点",
+      "en": "Donate 200 credits"
+    },
+    {
+      "id": "trait.exp.sentinel.choice.nothing#0",
+      "zh": "什么也不做",
+      "en": "Do nothing"
+    },
+    {
+      "id": "trait.exp.sentinel.donate#0",
+      "zh": "啊……|谢谢店主。|……|我再去其他地方找找，先走了。",
+      "en": "[To fill] Sentinel response after receiving the donation"
+    },
+    {
+      "id": "trait.exp.addict.streak#0",
+      "zh": "这几天身上感觉有铁线虫在爬。|眼前还总有小人跳舞。|你说，我还该不该坚持下去……|再给我一点好东西吧，就一口！|不……不行……|呜……好难受……",
+      "en": "[To fill] Addict visit dialogue while the streak is active"
+    },
+    {
+      "id": "trait.exp.addict.leave.remaining#0",
+      "zh": "坚持不卖给我呢……|该说是谢谢你呢，还是生你的气呢。|我想，大概还有{0}次发作的时候，你能给我阻断剂的话，|我就能彻底戒掉了。",
+      "en": "[To fill] {0} more time(s) to go"
+    },
+    {
+      "id": "trait.exp.addict.leave.success#0",
+      "zh": "已经过去这么长时间了……|托你的福，我想这次就是我来买药的最后一次了……|这段时间真的很感谢你……|真的……谢谢。",
+      "en": "[To fill] Dialogue for successfully quitting at departure"
+    },
+    {
+      "id": "trait.exp.addict.leave.tobacco#0",
+      "zh": "对！对！就是这个！|我超，冰！！！！！冰！！！！牢内！！！嗷嗷嗷嗷嗷嗷嗷嗷嗷！|哈哈哈哈哈哈哈ahahahahahahahahahaahahah哈哈哈哈哈haha！！！！|（跑掉了……）",
+      "en": "[To fill] Special dialogue for selling alcohol/tobacco during the streak"
     }
   ]
 }

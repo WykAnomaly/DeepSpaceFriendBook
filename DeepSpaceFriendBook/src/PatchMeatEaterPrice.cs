@@ -7,13 +7,11 @@ namespace DeepSpaceFriendBook;
 [HarmonyPatch(typeof(GameItem), "GetNegociatedValue")]
 internal static class PatchMeatEaterPrice
 {
-	private static readonly string[] Meats = new string[13] { "raw_meat", "small_raw_meat", "processed_meat", "meat_scrap", "fat_meat", "ribwich", "vce_artificial_meat", "fish_fillet", "small_fish_fillet", "tiny_fish_fillet", "large_fish_fillet", "eel_fillet", "small_eel_fillet" };
-
 	internal static void Postfix(GameItem __instance, ref long __result)
 	{
 		try
 		{
-			if (__instance == null || __result <= 0 || Array.IndexOf(Meats, __instance.identifier) < 0)
+			if (__instance == null || __result <= 0 || !MeatFoodRules.IsMeatFood(__instance))
 			{
 				return;
 			}

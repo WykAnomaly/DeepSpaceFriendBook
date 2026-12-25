@@ -37,24 +37,24 @@
       "en": "Customer rules"
     },
     {
-      "id": "settings.arrival_chance.label",
-      "zh": "回访概率（%）",
-      "en": "Visit chance (%)"
-    },
-    {
-      "id": "settings.arrival_chance.desc",
-      "zh": "每次自然生成顾客时，改为让熟客上门的基础概率（%）。",
-      "en": "Base chance for a regular to arrive instead of a natural customer (%)."
-    },
-    {
       "id": "settings.regulars_per_slot.label",
       "zh": "每多少位熟客增加一个每日名额",
       "en": "Regulars per daily slot"
     },
     {
       "id": "settings.regulars_per_slot.desc",
-      "zh": "每日主动刷新名额 = ceil(熟客数 / 本值)，最少 1。",
-      "en": "Daily active-visit quota = ceil(regulars / value), minimum 1."
+      "zh": "每日主动刷新名额 = ceil(熟客数 / 本值)，最少 1；再受每日主动到店上限限制。",
+      "en": "Daily active-visit quota = ceil(regulars / value), minimum 1; further limited by the daily active-visit cap."
+    },
+    {
+      "id": "settings.active_visit_limit.label",
+      "zh": "熟客主动到店每日上限",
+      "en": "Daily active-visit cap"
+    },
+    {
+      "id": "settings.active_visit_limit.desc",
+      "zh": "每日主动刷新名额的硬上限，默认 0，最大 99；设为 0 表示没有上限。只限制主动刷新名额，不影响电话预约、恩惠回礼、补购和替换刷新。",
+      "en": "Hard cap for the daily active-visit quota, default 0, max 99; 0 means unlimited. Only limits the active-visit quota; phone bookings, return gifts, restocking, and replacements are unaffected."
     },
     {
       "id": "settings.phone_bookings_per_day.label",
@@ -67,24 +67,14 @@
       "en": "Maximum bookings for tomorrow per day. 0 = unlimited."
     },
     {
-      "id": "settings.side_job_chance.label",
-      "zh": "副业到店概率（%）",
-      "en": "Side-job visit chance (%)"
-    },
-    {
-      "id": "settings.side_job_chance.desc",
-      "zh": "副业揭示后，这位熟客某次到店走副业而不是主业的基础概率。副业模板、货物与对话全部来自原版对应角色。",
-      "en": "Base chance for a revealed side job to be used on a visit instead of the main job."
-    },
-    {
       "id": "settings.replacement_chance.label",
       "zh": "替换刷新概率（%）",
       "en": "Replacement chance (%)"
     },
     {
       "id": "settings.replacement_chance.desc",
-      "zh": "普通 NPC 出现时，有候选熟客后替换成他的概率；测试时可设 100。",
-      "en": "Chance to replace a normal NPC with an eligible regular; set 100 for testing."
+      "zh": "普通 NPC 出现时，有候选熟客后替换成他的概率；设为 0 禁用替换刷新，测试时可设 100。",
+      "en": "Chance to replace a normal NPC with an eligible regular; 0 disables replacement, set 100 for testing."
     },
     {
       "id": "settings.replacement_daily_limit.label",
@@ -93,8 +83,8 @@
     },
     {
       "id": "settings.replacement_daily_limit.desc",
-      "zh": "每天最多通过替换刷新到店多少位熟客，默认 10，最大 99；设为 0 禁用替换刷新。调试用强制替换绕过此上限且不计入次数。",
-      "en": "Maximum number of regulars swapped into arrivals per day. Default 10, max 99; 0 disables replacement. Forced debug replacements bypass the limit and are not counted."
+      "zh": "每天最多通过替换刷新到店多少位熟客，默认 10，最大 99；设为 0 表示没有上限（由替换刷新概率控制是否启用）。调试用强制替换绕过此上限且不计入次数。",
+      "en": "Maximum number of regulars swapped into arrivals per day. Default 10, max 99; 0 means unlimited (whether replacement is enabled is controlled by the replacement chance). Forced debug replacements bypass the limit and are not counted."
     },
     {
       "id": "settings.breeder_complexity_bonus.label",
@@ -135,16 +125,6 @@
       "id": "settings.luxury_goods_count.desc",
       "zh": "高价回收名烟名酒每次带来的每种货物数量。",
       "en": "Number of each goods type brought by the luxury trader per visit."
-    },
-    {
-      "id": "settings.experience_chance.label",
-      "zh": "经历模板到店概率（%）",
-      "en": "Experience visit chance (%)"
-    },
-    {
-      "id": "settings.experience_chance.desc",
-      "zh": "经历本身带原版模板时，某次到店直接走该模板而不是主业的概率。",
-      "en": "Chance to use the experience's vanilla template on a visit instead of the main job."
     },
     {
       "id": "settings.mod_name_pool.label",

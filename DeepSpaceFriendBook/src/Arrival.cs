@@ -187,56 +187,6 @@ internal static class Arrival
 		return RegularAdmission.CanConvert(c, out reason);
 	}
 
-	internal static TraitDef PickCustomSideVisit(Profile p)
-	{
-		if (p == null || !p.sideRevealed || string.IsNullOrEmpty(p.sideJobId) || !RNG.Roll(Settings.SideJobChance))
-		{
-			return null;
-		}
-		TraitDef traitDef = Traits.Get(p.sideJobId);
-		if (traitDef == null || !Traits.IsNonVanilla(traitDef.Id))
-		{
-			return null;
-		}
-		return traitDef;
-	}
-
-	internal static TraitDef PickSideVisit(Profile p)
-	{
-		if (p == null || !p.sideRevealed || string.IsNullOrEmpty(p.sideJobId) || !RNG.Roll(Settings.SideJobChance))
-		{
-			return null;
-		}
-		TraitDef traitDef = Traits.Get(p.sideJobId);
-		if (traitDef == null || Traits.IsNonVanilla(traitDef.Id) || string.IsNullOrEmpty(traitDef.TemplateId))
-		{
-			return null;
-		}
-		if (traitDef.Id == "side.ration_worker" && !RationWorkerAvailable())
-		{
-			return null;
-		}
-		return traitDef;
-	}
-
-	internal static TraitDef PickExperienceVisit(Profile p)
-	{
-		if (p == null || string.IsNullOrEmpty(p.experienceId) || !p.expRevealed || !RNG.Roll(Settings.ExperienceChance))
-		{
-			return null;
-		}
-		TraitDef traitDef = Traits.Get(p.experienceId);
-		if (traitDef == null)
-		{
-			return null;
-		}
-		if (!Traits.IsNonVanilla(traitDef.Id) && string.IsNullOrEmpty(traitDef.TemplateId))
-		{
-			return null;
-		}
-		return traitDef;
-	}
-
 	internal static void ResolvePendingSides(StoreClientManager manager)
 	{
 		try
@@ -765,7 +715,13 @@ internal static class Arrival
 	{
 		int count = Registry.RegularCount;
 		int n = Mathf.Max(1, Settings.RegularsPerSlot);
-		return Mathf.Max(1, (count + n - 1) / n);
+		int quota = Mathf.Max(1, (count + n - 1) / n);
+		int limit = Settings.ActiveVisitLimit;
+		if (limit > 0 && quota > limit)
+		{
+			quota = limit;
+		}
+		return quota;
 	}
 
 	internal static bool HasActiveBehavior(Profile p)

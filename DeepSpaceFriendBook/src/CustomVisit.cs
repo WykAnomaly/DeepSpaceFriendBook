@@ -63,6 +63,16 @@ internal static class CustomVisit
 			return HydraVisit(p, def);
 		case "exp.party_animal":
 			return PartyVisit(p, def);
+		case "side.chemist":
+			return ChemistVisit(p, def);
+		case "side.justice_man":
+			return JusticeManVisit(p, def);
+		case "exp.animal_friend":
+			return AnimalFriendVisit(p, def);
+		case "exp.fitness":
+			return FitnessVisit(p, def);
+		case "exp.clumsy":
+			return ClumsyVisit(p, def);
 		default:
 			return null;
 		}
@@ -535,6 +545,7 @@ internal static class CustomVisit
 		c.SetBudget(250);
 		c.AddBasicDialog();
 		c.CompleteClientCreation();
+		SentinelDonation.Attach(c, p);
 		return c;
 	}
 
@@ -673,14 +684,7 @@ internal static class CustomVisit
 		StoreClient c = Make(p, def);
 		c.clientIntent = StoreClient.ClientIntent.BUY;
 		c.SetBudget(350);
-		string[] array = new string[13] { "raw_meat", "small_raw_meat", "processed_meat", "meat_scrap", "fat_meat", "ribwich", "vce_artificial_meat", "fish_fillet", "small_fish_fillet", "tiny_fish_fillet", "large_fish_fillet", "eel_fillet", "small_eel_fillet" };
-		foreach (string text in array)
-		{
-			if (!c.clientBuyingIdList.Contains(text))
-			{
-				c.clientBuyingIdList.Add(text);
-			}
-		}
+		MeatFoodRules.AllowPurchase(c);
 		Dialogue last;
 		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
 		c.AddBasicDialog();
@@ -711,11 +715,139 @@ internal static class CustomVisit
 		c.SetBudget(400);
 		AddTag(c, "NARCOTIC");
 		AddTag(c, "SUBSTANCE");
+		if (c.clientBuyingIdList != null)
+		{
+			c.clientBuyingIdList.Add("pure_white_injector");
+			c.clientBuyingIdList.Add("black_injector");
+		}
+		Dialogue last;
+		c.mainDialogue = Dlg.Chain(p.displayName, AddictRules.ArrivalLines(p), out last);
+		c.AddBasicDialog();
+		c.CompleteClientCreation();
+		AddictRules.Attach(c, p);
+		return c;
+	}
+
+	private static StoreClient ChemistVisit(Profile p, TraitDef def)
+	{
+		StoreClient c = Make(p, def);
+		c.clientIntent = StoreClient.ClientIntent.SELLNBUY;
+		c.SetBudget(500);
+		c.isOfferWholesale = true;
+		c.wholesaleDiscount = -10;
+		c.willAcceptItem = (GameItem item) => ChemistRules.Accepts(item);
+		Dialogue last;
+		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
+		last.SetEndAction(delegate
+		{
+			try
+			{
+				foreach (string identifier in new string[2] { "caffeine_pill", "dream_dust" })
+				{
+					for (int i = 0; i < 4; i++)
+					{
+						GameItem stock = ChemistRules.CreatePharmaStock(identifier);
+						if (stock != null)
+						{
+							PlayerStore.Instance.AddDirectSellingItemToTable(stock);
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				Log.Warn("化学爱好者备货失败：" + ex.Message);
+			}
+		});
+		c.AddBasicDialog();
+		c.CompleteClientCreation();
+		ChemistRules.RegisterClient(c);
+		return c;
+	}
+
+	private static StoreClient JusticeManVisit(Profile p, TraitDef def)
+	{
+		StoreClient c = Make(p, def);
+		c.clientIntent = StoreClient.ClientIntent.BUY;
+		c.SetBudget(500);
+		AddTag(c, "WEAPON");
+		AddTag(c, "AMMUNITION");
 		Dialogue last;
 		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
 		c.AddBasicDialog();
 		c.CompleteClientCreation();
 		return c;
+	}
+
+	private static StoreClient AnimalFriendVisit(Profile p, TraitDef def)
+	{
+		StoreClient c = Make(p, def);
+		c.clientIntent = StoreClient.ClientIntent.BUY;
+		c.SetBudget(200);
+		if (c.clientBuyingIdList != null)
+		{
+			c.clientBuyingIdList.Add("fish_scrap");
+			c.clientBuyingIdList.Add("fillerweed");
+		}
+		Dialogue last;
+		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
+		c.AddBasicDialog();
+		c.CompleteClientCreation();
+		return c;
+	}
+
+	private static StoreClient FitnessVisit(Profile p, TraitDef def)
+	{
+		StoreClient c = Make(p, def);
+		c.clientIntent = StoreClient.ClientIntent.BUY;
+		c.SetBudget(300);
+		c.willAcceptItem = (GameItem item) => IsFitnessFood(item);
+		Dialogue last;
+		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
+		c.AddBasicDialog();
+		c.CompleteClientCreation();
+		return c;
+	}
+
+	private static StoreClient ClumsyVisit(Profile p, TraitDef def)
+	{
+		StoreClient c = Make(p, def);
+		c.clientIntent = StoreClient.ClientIntent.SELLNBUY;
+		c.SetBudget(500);
+		c.isOfferWholesale = true;
+		c.wholesaleDiscount = -10;
+		c.willAcceptItem = (GameItem item) => item != null && item.IsTag("MODULE") && item.identifier != "system_module_corrupt" && item.identifier != "system_module_ruined";
+		Dialogue last;
+		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
+		last.SetEndAction(delegate
+		{
+			try
+			{
+				foreach (string identifier in new string[2] { "system_module_corrupt", "system_module_ruined" })
+				{
+					for (int i = 0; i < 2; i++)
+					{
+						GameItem stock = DirectoryMaster.Item(identifier, isOwned: false);
+						if (stock != null)
+						{
+							PlayerStore.Instance.AddDirectSellingItemToTable(stock);
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				Log.Warn("手残党备货失败：" + ex.Message);
+			}
+		});
+		c.AddBasicDialog();
+		c.CompleteClientCreation();
+		return c;
+	}
+
+	private static bool IsFitnessFood(GameItem item)
+	{
+		return item != null && item.IsTag("FOOD") && item.IsTag("CALORIE_VALUE_TAG") && item.GetTagReadonly("CALORIE_VALUE_TAG").GetInt() <= 100;
 	}
 
 	private static StoreClient HospitalVisit(Profile p, TraitDef def)

@@ -46,6 +46,71 @@ internal static class QuickTest
 		StrangerGifts.QueueTestMemory();
 	}
 
+	internal static void ForceDeliveryNow()
+	{
+		try
+		{
+			PlayerStore store = PlayerStore.Instance;
+			StoreClientManager manager = store?.storeClientManager;
+			List<string> idQueue = store?.futurStoreClientIdQueue;
+			List<int> dayQueue = store?.futurStoreClientDayQueue;
+			if (manager == null || idQueue == null || dayQueue == null)
+			{
+				Notify(L10n.T("ui.e058e4478a6c"));
+				return;
+			}
+			List<string> deliveredIds = new List<string>();
+			List<StoreClient> clients = new List<StoreClient>();
+			for (int i = 0; i < idQueue.Count; i++)
+			{
+				string id = idQueue[i];
+				if (!Courier.IsOrderId(id) || deliveredIds.Contains(id))
+				{
+					continue;
+				}
+				StoreClient client = Courier.CreateQueued(id);
+				if (client == null)
+				{
+					continue;
+				}
+				deliveredIds.Add(id);
+				clients.Add(client);
+			}
+			if (clients.Count == 0)
+			{
+				Notify(L10n.T("ui.test.delivery_none"));
+				return;
+			}
+			for (int num = idQueue.Count - 1; num >= 0; num--)
+			{
+				if (Courier.IsOrderId(idQueue[num]) && deliveredIds.Contains(idQueue[num]))
+				{
+					idQueue.RemoveAt(num);
+					if (num < dayQueue.Count)
+					{
+						dayQueue.RemoveAt(num);
+					}
+				}
+			}
+			for (int num2 = clients.Count - 1; num2 >= 0; num2--)
+			{
+				StoreClient client2 = clients[num2];
+				manager.clientStack.RemoveAll((StoreClient c) => c != null && c.identifier == client2.identifier);
+				manager.AddNextClient(client2);
+				if (!manager.clientStack.Contains(client2))
+				{
+					manager.clientStack.Insert(0, client2);
+				}
+			}
+			Notify(L10n.F("ui.test.delivery_done", clients.Count));
+			Log.Msg("快速测试：送货熟客立刻到店 " + clients.Count + " 位：" + string.Join(",", deliveredIds.ToArray()));
+		}
+		catch (Exception ex)
+		{
+			Log.Error("快速测试送货熟客到店失败", ex);
+		}
+	}
+
 	internal static void SpawnRegular()
 	{
 		try

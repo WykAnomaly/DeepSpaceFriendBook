@@ -350,6 +350,31 @@
       "id": "job.mystery_merchant.name",
       "zh": "神秘商人",
       "en": "Mystery Merchant"
+    },
+    {
+      "id": "trait.side.chemist.name",
+      "zh": "化学爱好者",
+      "en": "Chemistry enthusiast"
+    },
+    {
+      "id": "trait.side.justice_man.name",
+      "zh": "正义人",
+      "en": "Justice man"
+    },
+    {
+      "id": "trait.exp.animal_friend.name",
+      "zh": "动物之友",
+      "en": "Animal friend"
+    },
+    {
+      "id": "trait.exp.fitness.name",
+      "zh": "健身爱好者",
+      "en": "Fitness enthusiast"
+    },
+    {
+      "id": "trait.exp.clumsy.name",
+      "zh": "手残党",
+      "en": "Clumsy"
     }
   ]
 }

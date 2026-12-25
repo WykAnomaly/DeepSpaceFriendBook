@@ -22,6 +22,30 @@ internal static class Courier
 		return SideJobTemplates.HasOrder(sideJobId);
 	}
 
+	internal static bool IsOrderId(string id)
+	{
+		return !string.IsNullOrEmpty(id) && id.StartsWith(Prefix, StringComparison.Ordinal);
+	}
+
+	/// <summary>构造当前仍在未来队列中的送货客户；不改变队列。</summary>
+	internal static StoreClient CreateQueued(string id)
+	{
+		if (!IsOrderId(id))
+		{
+			return null;
+		}
+		try
+		{
+			Register(id);
+			return StoreClientListDict.CreateStoreClient(id);
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("构造送货客户失败：" + id + " " + ex.Message);
+			return null;
+		}
+	}
+
 	internal static bool IsOrderCoolingDown(Profile p, out int remainingDays)
 	{
 		remainingDays = 0;

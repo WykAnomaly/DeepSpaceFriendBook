@@ -280,6 +280,11 @@
       "id": "dialogue.phone.order.cooldown#0",
       "zh": "刚送过货，{0} 天后才能再订货。",
       "en": "I just delivered your order. You can order again in {0} day(s)."
+    },
+    {
+      "id": "dialogue.phone.order.source#0",
+      "zh": "有两类货物可以订购，先按数字选择来源：",
+      "en": "Two order sources are available. Press a number to choose:"
     }
   ]
 }

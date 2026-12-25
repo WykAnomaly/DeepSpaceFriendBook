@@ -11,7 +11,18 @@ internal static class PhoneDtmfBridge
 
 	private static bool _servicesRegistered;
 
-	private static readonly Dictionary<string, int> PendingOrderItem = new Dictionary<string, int>();
+	private sealed class OrderSession
+	{
+		internal List<SideJobTemplates.Template> Available;
+
+		internal SideJobTemplates.Template Template;
+
+		internal bool AwaitingSource;
+
+		internal int PendingItem;
+	}
+
+	private static readonly Dictionary<string, OrderSession> OrderSessions = new Dictionary<string, OrderSession>();
 
 	internal static void Register()
 	{
@@ -115,7 +126,7 @@ internal static class PhoneDtmfBridge
 			Id = "side_order",
 			RootKey = "4",
 			Label = L10n.T("ui.51233c77d77c"),
-			Available = p => p != null && p.sideRevealed && SideJobTemplates.HasOrder(p.sideJobId),
+			Available = p => p != null && SideJobTemplates.OrdersFor(p).Count > 0,
 			OnInput = HandleOrder
 		});
 
@@ -145,7 +156,7 @@ internal static class PhoneDtmfBridge
 			}
 			if (code == "0" && !PhoneServices.ActiveHandlesZero(profile))
 			{
-				PendingOrderItem.Remove(profile.id);
+				ClearOrderSession(profile);
 				EndCall(profile);
 				return;
 			}
@@ -195,53 +206,108 @@ internal static class PhoneDtmfBridge
 
 	private static void HandleOrder(Profile profile, string code)
 	{
+		if (profile == null)
+		{
+			return;
+		}
 		if (Courier.IsOrderCoolingDown(profile, out int remainingDays))
 		{
-			PendingOrderItem.Remove(profile.id);
+			ClearOrderSession(profile);
 			PhoneServices.Clear(profile);
 			Reply(profile, Lines.GetFormat("phone.order.cooldown", remainingDays), hangUp: true);
 			return;
 		}
-		SideJobTemplates.Template template = SideJobTemplates.Get(profile.sideJobId);
-		if (template == null || template.Items.Count == 0)
+		List<SideJobTemplates.Template> available = SideJobTemplates.OrdersFor(profile);
+		if (available.Count == 0)
 		{
+			ClearOrderSession(profile);
 			Invalid(profile);
 			return;
 		}
 		string digits = new string(code.Where(char.IsDigit).ToArray());
 		if (string.IsNullOrEmpty(digits))
 		{
-			Reply(profile, Lines.Hint("phone.order.item", "phone.order.item.hint"), hangUp: false);
+			OrderSession fresh = new OrderSession { Available = available };
+			OrderSessions[profile.id] = fresh;
+			if (available.Count == 1)
+			{
+				fresh.Template = available[0];
+				Reply(profile, Lines.Hint("phone.order.item", "phone.order.item.hint"), hangUp: false);
+			}
+			else
+			{
+				fresh.AwaitingSource = true;
+				Reply(profile, BuildSourcePrompt(available), hangUp: false);
+			}
 			return;
 		}
-		if (PendingOrderItem.TryGetValue(profile.id, out var pending))
+		OrderSession session;
+		if (!OrderSessions.TryGetValue(profile.id, out session))
 		{
-			if (digits.Length != 2 || !int.TryParse(digits, out var qty) || qty < template.OrderMin || qty > template.OrderMax)
+			session = new OrderSession { Available = available };
+			OrderSessions[profile.id] = session;
+			if (available.Count == 1)
 			{
-				PendingOrderItem.Remove(profile.id);
+				session.Template = available[0];
+			}
+			else
+			{
+				session.AwaitingSource = true;
+			}
+		}
+		if (session.AwaitingSource)
+		{
+			int sourceIndex;
+			if (digits.Length != 1 || !int.TryParse(digits, out sourceIndex) || sourceIndex < 1 || sourceIndex > session.Available.Count)
+			{
 				Invalid(profile);
 				return;
 			}
-			PendingOrderItem.Remove(profile.id);
-			SideJobTemplates.PoolItem item = template.Items[pending - 1];
-			if (!Courier.Place(profile, template.SideJobId, item.Id, qty))
+			session.Template = session.Available[sourceIndex - 1];
+			session.AwaitingSource = false;
+			Reply(profile, Lines.Hint("phone.order.item", "phone.order.item.hint"), hangUp: false);
+			return;
+		}
+		SideJobTemplates.Template template = session.Template;
+		if (template == null)
+		{
+			ClearOrderSession(profile);
+			Invalid(profile);
+			return;
+		}
+		if (session.PendingItem > 0)
+		{
+			int qty;
+			if (digits.Length != 2 || !int.TryParse(digits, out qty) || qty < template.OrderMin || qty > template.OrderMax)
 			{
+				session.PendingItem = 0;
+				Invalid(profile);
+				return;
+			}
+			int pendingItemIndex = session.PendingItem;
+			session.PendingItem = 0;
+			SideJobTemplates.PoolItem pendingItem = template.Items[pendingItemIndex - 1];
+			if (!Courier.Place(profile, template.SideJobId, pendingItem.Id, qty))
+			{
+				ClearOrderSession(profile);
 				PhoneServices.Clear(profile);
 				Reply(profile, Lines.GetFormat("phone.order.cooldown", 1), hangUp: true);
 				return;
 			}
+			ClearOrderSession(profile);
 			PhoneServices.Clear(profile);
 			Reply(profile, Lines.Hint("phone.order.closing", "phone.order.closing.hint"), hangUp: true);
 			return;
 		}
 		if (digits.Length == 2)
 		{
-			if (!int.TryParse(digits, out var itemIndex) || itemIndex < 1 || itemIndex > template.Items.Count)
+			int itemIndex;
+			if (!int.TryParse(digits, out itemIndex) || itemIndex < 1 || itemIndex > template.Items.Count)
 			{
 				Invalid(profile);
 				return;
 			}
-			PendingOrderItem[profile.id] = itemIndex;
+			session.PendingItem = itemIndex;
 			Reply(profile, Lines.Hint("phone.order.quantity", "phone.order.quantity.hint"), hangUp: false);
 			return;
 		}
@@ -260,12 +326,45 @@ internal static class PhoneDtmfBridge
 		SideJobTemplates.PoolItem chosen = template.Items[itemNo - 1];
 		if (!Courier.Place(profile, template.SideJobId, chosen.Id, quantity))
 		{
+			ClearOrderSession(profile);
 			PhoneServices.Clear(profile);
 			Reply(profile, Lines.GetFormat("phone.order.cooldown", 1), hangUp: true);
 			return;
 		}
+		ClearOrderSession(profile);
 		PhoneServices.Clear(profile);
 		Reply(profile, Lines.Hint("phone.order.closing", "phone.order.closing.hint"), hangUp: true);
+	}
+
+	private static string BuildSourcePrompt(List<SideJobTemplates.Template> templates)
+	{
+		string text = Lines.Get("phone.order.source");
+		for (int i = 0; i < templates.Count; i++)
+		{
+			text += "\n" + (i + 1) + ". " + OrderTitle(templates[i]);
+		}
+		return text;
+	}
+
+	private static string OrderTitle(SideJobTemplates.Template template)
+	{
+		if (template == null)
+		{
+			return "";
+		}
+		if (!string.IsNullOrEmpty(template.Title))
+		{
+			return template.Title;
+		}
+		return Traits.NameOf(template.SideJobId);
+	}
+
+	private static void ClearOrderSession(Profile profile)
+	{
+		if (profile != null)
+		{
+			OrderSessions.Remove(profile.id);
+		}
 	}
 
 	private static int CountBookings(int day)
@@ -312,10 +411,7 @@ internal static class PhoneDtmfBridge
 		try
 		{
 			PhoneServices.Clear(profile);
-			if (profile != null)
-			{
-				PendingOrderItem.Remove(profile.id);
-			}
+			ClearOrderSession(profile);
 			PhoneUIManager.Instance.OnPhoneDialogEnd();
 		}
 		catch

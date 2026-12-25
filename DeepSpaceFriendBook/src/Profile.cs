@@ -54,6 +54,9 @@ internal class Profile
 
 	public bool addictedShown;
 
+	// 瘾君子经历连续“仅买两种注射器”的到店次数，0 表示计数未开启。
+	public int addictStreak;
+
 	public bool narcan;
 
 
@@ -302,6 +305,7 @@ internal class Profile
 		stringBuilder.Append("\"persona\":").Append(persona).Append(',');
 		stringBuilder.Append("\"addicted\":").Append(addicted ? "true" : "false").Append(',');
 		stringBuilder.Append("\"addictedShown\":").Append(addictedShown ? "true" : "false").Append(',');
+		stringBuilder.Append("\"addictStreak\":").Append(addictStreak).Append(',');
 		stringBuilder.Append("\"narcan\":").Append(narcan ? "true" : "false").Append(',');
 		stringBuilder.Append("\"visits\":").Append(visits).Append(',');
 		stringBuilder.Append("\"trades\":").Append(trades).Append(',');
@@ -392,6 +396,7 @@ internal class Profile
 		profile.persona = GetInt(json, "persona");
 		profile.addicted = GetBool(json, "addicted");
 		profile.addictedShown = (json.Contains("\"addictedShown\"") ? GetBool(json, "addictedShown") : profile.addicted);
+		profile.addictStreak = GetInt(json, "addictStreak");
 		profile.narcan = GetBool(json, "narcan");
 		profile.visits = GetInt(json, "visits");
 		profile.trades = GetInt(json, "trades");

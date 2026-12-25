@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "pureWaterPricePerLiter": 40,
+  "liquids": [
+    {
+      "id": "acid",
+      "multiplier": 10.0
+    },
+    {
+      "id": "base",
+      "multiplier": 10.0
+    },
+    {
+      "id": "alcohol",
+      "multiplier": 10.0
+    },
+    {
+      "id": "reducing_agent",
+      "multiplier": 10.0
+    }
+  ]
+}

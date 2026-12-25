@@ -468,6 +468,7 @@ internal static class ArchiveBook
 			AddTestButton(paperPageData, "rr_test_favor", 168f, L10n.T("ui.c428af575b37"));
 			AddTestButton(paperPageData, "rr_test_side", 198f, L10n.T("ui.0064e5101012"));
 			AddTestButton(paperPageData, "rr_test_exp", 228f, L10n.T("ui.4109d8a7e06c"));
+			AddTestButton(paperPageData, "rr_test_delivery", 258f, L10n.T("ui.test.delivery_now"));
 		}
 		else
 		{
@@ -808,6 +809,10 @@ internal static class ArchiveBook
 			ui.OnAction("rr_test_reroll_traits", delegate
 			{
 				QuickTest.RerollAllTraits();
+			});
+			ui.OnAction("rr_test_delivery", delegate
+			{
+				QuickTest.ForceDeliveryNow();
 			});
 			foreach (Profile item in Registry.All)
 			{

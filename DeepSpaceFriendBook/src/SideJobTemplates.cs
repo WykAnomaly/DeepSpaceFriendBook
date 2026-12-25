@@ -27,6 +27,8 @@ internal static class SideJobTemplates
 	internal sealed class Template
 	{
 		internal string SideJobId;
+		internal string Title;
+		internal bool IsMainJob;
 		internal List<PoolItem> Items = new List<PoolItem>();
 		internal int OrderMin = 5;
 		internal int OrderMax = 10;
@@ -86,6 +88,39 @@ internal static class SideJobTemplates
 		return template != null && template.Items.Count > 0;
 	}
 
+	internal static Template GetMainJob(string jobId)
+	{
+		if (string.IsNullOrEmpty(jobId))
+		{
+			return null;
+		}
+		Template template = Get(jobId);
+		return (template != null && template.IsMainJob) ? template : null;
+	}
+
+	internal static List<Template> OrdersFor(Profile p)
+	{
+		List<Template> list = new List<Template>();
+		if (p == null)
+		{
+			return list;
+		}
+		Template main = GetMainJob(p.jobId);
+		if (main != null && main.Items.Count > 0)
+		{
+			list.Add(main);
+		}
+		if (p.sideRevealed)
+		{
+			Template side = Get(p.sideJobId);
+			if (side != null && !side.IsMainJob && side.Items.Count > 0)
+			{
+				list.Add(side);
+			}
+		}
+		return list;
+	}
+
 	internal static IEnumerable<Template> All()
 	{
 		return Templates.Values;
@@ -134,7 +169,7 @@ internal static class SideJobTemplates
 			CatalogSection section = new CatalogSection
 			{
 				SideJobId = template.SideJobId,
-				Title = Traits.NameOf(template.SideJobId),
+				Title = !string.IsNullOrEmpty(template.Title) ? template.Title : Traits.NameOf(template.SideJobId),
 				Note = L10n.F("side.templates.order_note", template.OrderMin, template.OrderMax)
 			};
 			for (int i = 0; i < template.Items.Count; i++)
@@ -201,6 +236,23 @@ internal static class SideJobTemplates
 		Add(thief, "scratcher", LocHelper.GetLocalizedItem("item_scratcher_name"));
 		Add(thief, "restricted_chemical", LocHelper.GetLocalizedItem("item_restricted_chemical_name"));
 		dictionary[thief.SideJobId] = thief;
+
+		Template scrapDismantler = new Template
+		{
+			SideJobId = "artisan_scrapper",
+			Title = Jobs.Name("artisan_scrapper"),
+			IsMainJob = true,
+			OrderMin = 1,
+			OrderMax = 30,
+			MarkupPercent = 10
+		};
+		Add(scrapDismantler, "scrap_metal", LocHelper.GetLocalizedItem("item_scrap_metal_name"));
+		Add(scrapDismantler, "junk", LocHelper.GetLocalizedItem("item_junk_name"));
+		Add(scrapDismantler, "nuts_metal", LocHelper.GetLocalizedItem("item_nuts_metal_name"));
+		Add(scrapDismantler, "common_electronic", LocHelper.GetLocalizedItem("item_common_electronic_name"));
+		Add(scrapDismantler, "wire", LocHelper.GetLocalizedItem("item_wire_name"));
+		Add(scrapDismantler, "printer_plastic", LocHelper.GetLocalizedItem("item_printer_plastic_name"));
+		dictionary[scrapDismantler.SideJobId] = scrapDismantler;
 		return dictionary;
 	}
 

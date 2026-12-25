@@ -3,7 +3,7 @@ using HarmonyLib;
 
 namespace DeepSpaceFriendBook;
 
-/// <summary>玩家按铃/遣散后真正叫下一位时，先做 50% 替换判定，再让原版取队列。</summary>
+/// <summary>玩家按铃/遣散后真正叫下一位时，先按替换刷新概率判定，再让原版取队列。</summary>
 [HarmonyPatch(typeof(PlayerStore), "GetNextClient")]
 internal static class PatchGetNextClient
 {

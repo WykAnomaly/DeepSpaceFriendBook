@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace DeepSpaceFriendBook;
 
 /// <summary>
-/// 呼叫下一位顾客时的替换刷新：固定 50% 先判定，命中后才查缓存原型表。
+/// 呼叫下一位顾客时的替换刷新：按 Mod 设置的概率先判定，命中后才查缓存原型表。
 /// 每个熟客的可替换原型表按职业/副业/经历/阵营签名懒重建，不写入存档。
 /// </summary>
 internal static class Replacement
@@ -102,7 +102,7 @@ internal static class Replacement
 			{
 				EnsureDay();
 				int limit = Settings.ReplacementDailyLimit;
-				if (limit <= 0 || _usedToday >= limit)
+				if (limit > 0 && _usedToday >= limit)
 				{
 					return false;
 				}
@@ -158,7 +158,8 @@ internal static class Replacement
 				_usedToday++;
 				SaveState();
 			}
-			string countSuffix = force ? "，强制" : ("，今日 " + _usedToday + "/" + Settings.ReplacementDailyLimit);
+			int currentLimit = Settings.ReplacementDailyLimit;
+			string countSuffix = force ? "，强制" : (currentLimit > 0 ? ("，今日 " + _usedToday + "/" + currentLimit) : ("，今日 " + _usedToday + "（不限）"));
 			Log.Msg("替换刷新：" + chosen.profile.displayName + " → " + npc.identifier + "（角色系数 " + chosen.roleWeight + countSuffix + "）");
 			return true;
 		}

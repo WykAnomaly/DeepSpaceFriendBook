@@ -88,9 +88,6 @@ internal static class Const
 
 	
 
-	internal const int ArrivalChanceNormal = 60;
-
-
 	internal const int GiftChanceNormal = 40;
 
 

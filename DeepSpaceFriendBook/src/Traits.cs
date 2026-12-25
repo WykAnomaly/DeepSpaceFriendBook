@@ -57,9 +57,12 @@ internal static class Traits
 		new TraitDef("side.mod_enthusiast", TraitKind.SideJob, "stationEngineer"),
 		new TraitDef("side.info_broker", TraitKind.SideJob, "shadyCustomerInformation"),
 		new TraitDef("side.breeder", TraitKind.SideJob, null, F_LOWER, F_UPPER, F_SEC),
+		new TraitDef("side.chemist", TraitKind.SideJob, null, F_LOWER, F_UPPER, F_BM, F_REV),
 		new TraitDef("exp.addict", TraitKind.Experience, null),
 		new TraitDef("exp.sentinel", TraitKind.Experience, "sickLowers"),
 		new TraitDef("exp.meat_eater", TraitKind.Experience, null),
+		new TraitDef("exp.animal_friend", TraitKind.Experience, null),
+		new TraitDef("exp.clumsy", TraitKind.Experience, null),
 
 		new TraitDef("side.luxury_trader", TraitKind.SideJob, "offDutyOfficerStoryTreat", F_LOWER),
 		new TraitDef("side.righteous_thief", TraitKind.SideJob, "thief", F_LOWER),
@@ -74,9 +77,11 @@ internal static class Traits
 		new TraitDef("side.junk_collector", TraitKind.SideJob, "touristJunkSouvenirBuyer", F_UPPER),
 		new TraitDef("exp.playboy", TraitKind.Experience, null, F_UPPER),
 		new TraitDef("exp.party_animal", TraitKind.Experience, null, F_UPPER),
+		new TraitDef("exp.fitness", TraitKind.Experience, null, F_UPPER, F_SEC),
 
 		new TraitDef("side.whistleblower", TraitKind.SideJob, null, F_SEC),
 		new TraitDef("side.investigator", TraitKind.SideJob, null, F_SEC),
+		new TraitDef("side.justice_man", TraitKind.SideJob, null, F_SEC),
 
 		new TraitDef("side.master_thief", TraitKind.SideJob, "thief", F_BM),
 		new TraitDef("side.box_supplier", TraitKind.SideJob, "supplier", F_BM),
@@ -91,7 +96,8 @@ internal static class Traits
 	{
 		"side.mod_enthusiast", "exp.sentinel", "side.luxury_trader", "side.scrap_master",
 		"side.hospital_exec", "side.hydra_exec", "side.junk_collector", "exp.playboy", "side.volunteer",
-		"exp.party_animal", "side.investigator", "side.master_thief", "side.box_supplier", "side.breeder", "exp.music_lover", "exp.meat_eater", "exp.addict"
+		"exp.party_animal", "side.investigator", "side.master_thief", "side.box_supplier", "side.breeder", "exp.music_lover", "exp.meat_eater", "exp.addict",
+		"side.chemist", "side.justice_man", "exp.animal_friend", "exp.fitness", "exp.clumsy"
 	};
 
 	internal static bool IsNonVanilla(string id)
@@ -234,6 +240,25 @@ internal static class Traits
 	private static string Pick(TraitKind kind, string faction, string excludeId = null)
 	{
 		List<TraitDef> list = ForFaction(kind, faction);
+		if (!string.IsNullOrEmpty(excludeId))
+		{
+			list.RemoveAll((TraitDef d) => d.Id == excludeId);
+		}
+		if (list.Count == 0)
+		{
+			return "";
+		}
+		return list[RNG.GetRandomInt(0, list.Count - 1)].Id;
+	}
+
+	/// <summary>只在当前阵营允许的经历中重抽，排除指定经历（瘾君子戒断时排除自己）。</summary>
+	internal static string RerollExperience(Profile p, string excludeId)
+	{
+		if (p == null)
+		{
+			return "";
+		}
+		List<TraitDef> list = ForFaction(TraitKind.Experience, p.faction);
 		if (!string.IsNullOrEmpty(excludeId))
 		{
 			list.RemoveAll((TraitDef d) => d.Id == excludeId);

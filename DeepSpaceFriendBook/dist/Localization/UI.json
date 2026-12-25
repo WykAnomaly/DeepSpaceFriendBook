@@ -1080,6 +1080,21 @@
       "id": "ui.reroll_names.none",
       "zh": "没有可重新随机的熟客名字（没有熟客或姓名池已用尽）。",
       "en": "No regular names could be rerolled (no regulars, or the name pools are exhausted)."
+    },
+    {
+      "id": "ui.test.delivery_now",
+      "zh": "让送货熟客立刻到店",
+      "en": "Bring delivery customers now"
+    },
+    {
+      "id": "ui.test.delivery_none",
+      "zh": "没有等待送达的送货熟客。",
+      "en": "No delivery customers are waiting."
+    },
+    {
+      "id": "ui.test.delivery_done",
+      "zh": "已让 {0} 位送货熟客立刻到店。",
+      "en": "Brought {0} delivery customer(s) now."
     }
   ]
 }

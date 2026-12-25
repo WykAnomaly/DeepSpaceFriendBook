@@ -195,6 +195,56 @@
       "nameZh": "落魄贵族",
       "nameEn": "Fallen noble",
       "replacementPrototypes": []
+    },
+    {
+      "traitId": "side.chemist",
+      "kind": "sideJob",
+      "prototypeIds": [
+        "DSFB_CHEMIST"
+      ],
+      "nameZh": "化学爱好者",
+      "nameEn": "Chemistry enthusiast",
+      "replacementPrototypes": []
+    },
+    {
+      "traitId": "side.justice_man",
+      "kind": "sideJob",
+      "prototypeIds": [
+        "DSFB_JUSTICE_MAN"
+      ],
+      "nameZh": "正义人",
+      "nameEn": "Justice man",
+      "replacementPrototypes": []
+    },
+    {
+      "traitId": "exp.animal_friend",
+      "kind": "experience",
+      "prototypeIds": [
+        "DSFB_ANIMAL_FRIEND"
+      ],
+      "nameZh": "动物之友",
+      "nameEn": "Animal friend",
+      "replacementPrototypes": []
+    },
+    {
+      "traitId": "exp.fitness",
+      "kind": "experience",
+      "prototypeIds": [
+        "DSFB_FITNESS"
+      ],
+      "nameZh": "健身爱好者",
+      "nameEn": "Fitness enthusiast",
+      "replacementPrototypes": []
+    },
+    {
+      "traitId": "exp.clumsy",
+      "kind": "experience",
+      "prototypeIds": [
+        "DSFB_CLUMSY"
+      ],
+      "nameZh": "手残党",
+      "nameEn": "Clumsy",
+      "replacementPrototypes": []
     }
   ]
 }
