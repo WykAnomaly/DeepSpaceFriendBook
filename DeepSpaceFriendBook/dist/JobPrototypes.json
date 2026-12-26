@@ -566,6 +566,17 @@
         "merchant"
       ],
       "inherits": "lower_common"
+    },
+    {
+      "id": "food_bank_supplier",
+      "nameZh": "粮站供应商",
+      "nameEn": "Food Bank Supplier",
+      "faction": "FACTION_LOWER_LEVEL",
+      "prototypes": [
+        "DSFB_FOOD_BANK_BUYER"
+      ],
+      "replacementPrototypes": [],
+      "inherits": "lower_common"
     }
   ]
 }

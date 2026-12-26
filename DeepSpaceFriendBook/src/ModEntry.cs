@@ -47,6 +47,7 @@ public class ModEntry : IMod
 		FontFallback.Ensure();
 		CustomPrototypes.Register();
 		VanillaPrototypeFactories.Register();
+		FoodBankSupplierPrototype.Register();
 		Phone.Register();
 		PhoneDtmfBridge.Register();
 		VisitSystem.Install();
@@ -148,6 +149,7 @@ public class ModEntry : IMod
 			Courier.RestoreQueued();
 			CustomPrototypes.Register();
 			VanillaPrototypeFactories.Register();
+			FoodBankSupplierPrototype.Register();
 			Phone.EnsureAll();
 			Names.RepairFontGaps();
 			Names.EnsureTemplate();
@@ -194,6 +196,7 @@ public class ModEntry : IMod
 			Notebook.RefreshState();
 			EnsureItemRegistered();
 			Card.RefreshState();
+			TraitDaily.Reset();
 			ActiveVisits.Clear();
 			InviteSongs.Clear();
 			NightOuting.Reset();

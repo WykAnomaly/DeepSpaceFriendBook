@@ -425,6 +425,41 @@
       "id": "nighttrait.connections_revolution.desc",
       "zh": "反抗军客人到店时的预算 +1.5*{Lv}%。",
       "en": "Revolutionary customers' arrival budget +1.5*{Lv}%."
+    },
+    {
+      "id": "nighttrait.philanthropist.name",
+      "zh": "慈善家",
+      "en": "Philanthropist"
+    },
+    {
+      "id": "nighttrait.philanthropist.desc",
+      "zh": "每次成交，对应阵营声望增加值额外+5*{Lv}%。",
+      "en": "Each completed deal grants an additional +5*{Lv}% faction reputation."
+    },
+    {
+      "id": "nighttrait.immunity.name",
+      "zh": "豁免权",
+      "en": "Immunity"
+    },
+    {
+      "id": "nighttrait.immunity.desc",
+      "zh": "出售品质与标签不符的商品，且被识破时，声望不会下降，该效果每天最多触发{Lv}次；多个同名效果次数总和可以叠加。",
+      "en": "When mislabeled goods are recognized after a sale, reputation does not decrease. This effect triggers at most {Lv} times per day; multiple effects with the same name stack their trigger counts."
+    },
+    {
+      "id": "nighttrait.well_reputed.name",
+      "zh": "有口皆碑",
+      "en": "Well-reputed"
+    },
+    {
+      "id": "nighttrait.well_reputed.desc",
+      "zh": "阵营声望超出100的部分，每10点增加对应阵营顾客到店预算0.5*{Lv}%。",
+      "en": "For faction reputation above 100, every 10 points increases that faction's customer arrival budget by 0.5*{Lv}%."
+    },
+    {
+      "id": "ui.dossier.immunity_remaining",
+      "zh": "今日剩余触发次数：{0}",
+      "en": "Uses left today: {0}"
     }
   ]
 }

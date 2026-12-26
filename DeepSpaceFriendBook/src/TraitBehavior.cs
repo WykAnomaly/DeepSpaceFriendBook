@@ -31,8 +31,13 @@ internal static class TraitBehavior
 			string sideJobId = p.sideJobId;
 			if (sideJobId == "side.celebrity" && p.sideRevealed)
 			{
-				Traits.NoteCelebrityVisit();
-				Notify(L10n.F("trait.celebrity.notify", p.displayName));
+				// 到店排队时只登记离店回调；真正离店后再记红人到访并提示，避免未到场就弹通知。
+				c.OnDismiss = (Action)Delegate.Combine(c.OnDismiss, (Action)delegate
+				{
+					Traits.NoteCelebrityVisit();
+					Log.Msg("红人副业离店触发：" + p.displayName);
+					Notify(L10n.F("trait.celebrity.notify", p.displayName));
+				});
 			}
 			else if (sideJobId == "side.whistleblower" && p.sideRevealed)
 			{

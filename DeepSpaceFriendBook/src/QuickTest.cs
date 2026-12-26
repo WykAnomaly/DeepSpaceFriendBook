@@ -21,6 +21,13 @@ internal static class QuickTest
 
 	internal static string SelectedExperience = "";
 
+	private static readonly HashSet<StoreClient> ConversionTestClients = new HashSet<StoreClient>();
+
+	internal static bool IsConversionTestClient(StoreClient client)
+	{
+		return client != null && ConversionTestClients.Contains(client);
+	}
+
 	internal static string SideJobLabel()
 	{
 		return SelectionName(SelectedSideJob, TraitKind.SideJob);
@@ -108,6 +115,38 @@ internal static class QuickTest
 		catch (Exception ex)
 		{
 			Log.Error("快速测试送货熟客到店失败", ex);
+		}
+	}
+
+	internal static void SpawnConvertibleFoodBankSupplier()
+	{
+		try
+		{
+			StoreClientManager manager = PlayerStore.Instance?.storeClientManager;
+			if (manager == null)
+			{
+				Notify(L10n.T("ui.e058e4478a6c"));
+				return;
+			}
+			StoreClient client = StoreClientListDict.CreateStoreClient("foodBankBuyer");
+			if (client == null)
+			{
+				Log.Warn("快速测试：无法构造原版粮站供应商顾客。");
+				return;
+			}
+			ConversionTestClients.Add(client);
+			manager.AddNextClient(client);
+			if (!manager.clientStack.Contains(client))
+			{
+				manager.clientStack.Insert(0, client);
+				Log.Warn("测试插队：转换测试顾客未能入队，已强制插入队首。");
+			}
+			bool canConvert = RegularAdmission.CanConvert(client, out string reason);
+			Log.Msg("快速测试：生成可转化原版顾客 粮站供应商（foodBankBuyer），可转化=" + canConvert + (canConvert ? "" : "，原因：" + reason));
+		}
+		catch (Exception ex)
+		{
+			Log.Error("快速测试生成可转化顾客失败", ex);
 		}
 	}
 

@@ -5,8 +5,8 @@ using UnityEngine;
 namespace DeepSpaceFriendBook;
 
 /// <summary>
-/// 回店后汇总本次夜间外出获得经验/升级的特质。
-/// 经验由子模组通过 DSFBApi 增加；这里只收集公开的收入事件。
+/// 回店后汇总本次夜间外出的特质经验、好感与新增罪证。
+/// 特质/好感由公开事件收集；罪证按到场与返店时的 SecData 总额差计算。
 /// </summary>
 internal static class NightSummary
 {
@@ -16,6 +16,8 @@ internal static class NightSummary
 	private static bool _active;
 	private static bool _pending;
 	private static string _locationTitle;
+	private static int _crimeBefore;
+	private static bool _crimeBaselineValid;
 
 	internal static void Install()
 	{
@@ -36,6 +38,8 @@ internal static class NightSummary
 		Entries.Clear();
 		FavorEntries.Clear();
 		_locationTitle = locationId;
+		_crimeBaselineValid = PlayerStore.Instance != null && PlayerStore.Instance.secData != null;
+		_crimeBefore = _crimeBaselineValid ? PlayerStore.Instance.secData.GetTotalCrimeValue() : 0;
 		_active = true;
 	}
 
@@ -86,10 +90,16 @@ internal static class NightSummary
 			return;
 		}
 		_active = false;
-		if ((Entries.Count == 0 && FavorEntries.Count == 0) || CustomUIManager.Instance == null)
+		int crimeGain = 0;
+		if (_crimeBaselineValid && PlayerStore.Instance != null && PlayerStore.Instance.secData != null)
+		{
+			crimeGain = Math.Max(0, PlayerStore.Instance.secData.GetTotalCrimeValue() - _crimeBefore);
+		}
+		if ((Entries.Count == 0 && FavorEntries.Count == 0 && crimeGain <= 0) || CustomUIManager.Instance == null)
 		{
 			Entries.Clear();
 			FavorEntries.Clear();
+			_crimeBaselineValid = false;
 			return;
 		}
 		try
@@ -100,6 +110,10 @@ internal static class NightSummary
 			if (!string.IsNullOrEmpty(_locationTitle))
 			{
 				builder.AddLabel(L10n.F("ui.night_summary.location", _locationTitle));
+			}
+			if (crimeGain > 0)
+			{
+				builder.AddLabel(L10n.F("ui.night_summary.crime", crimeGain));
 			}
 			foreach (KeyValuePair<string, float> favor in FavorEntries)
 			{
@@ -128,5 +142,6 @@ internal static class NightSummary
 		}
 		Entries.Clear();
 		FavorEntries.Clear();
+		_crimeBaselineValid = false;
 	}
 }

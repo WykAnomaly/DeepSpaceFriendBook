@@ -157,7 +157,7 @@ internal static class CustomVisit
 				{
 					for (int i = 0; i < count; i++)
 					{
-						GameItem gameItem = DirectoryMaster.Item(text, isOwned: false);
+						GameItem gameItem = SupplyCrates.Create(text) ?? DirectoryMaster.Item(text, isOwned: false);
 						if (gameItem == null)
 						{
 							continue;
@@ -733,6 +733,7 @@ internal static class CustomVisit
 		StoreClient c = Make(p, def);
 		c.clientIntent = StoreClient.ClientIntent.SELLNBUY;
 		c.SetBudget(500);
+		c.IsPersonalConsumption = false;
 		c.isOfferWholesale = true;
 		c.wholesaleDiscount = -10;
 		c.willAcceptItem = (GameItem item) => ChemistRules.Accepts(item);
@@ -876,29 +877,49 @@ internal static class CustomVisit
 		AddTag(c, "ALCOHOL");
 		AddTag(c, "BREVAGE");
 		AddTag(c, "TREAT");
+		List<string> greeting = new List<string>(Greeting(p, def));
+		greeting.Add(L10n.T("trait.side.luxury_trader.prompt"));
 		Dialogue last;
-		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
-		last.SetEndAction(delegate
+		c.mainDialogue = Dlg.Chain(p.displayName, greeting, out last);
+		string buyLabel = L10n.T("trait.side.luxury_trader.buy");
+		string sellLabel = L10n.T("trait.side.luxury_trader.sell");
+		Dialogue buyReply = Dlg.Line(Dlg.Player, buyLabel);
+		last.AddChoice(DirectoryMaster.Item("$"), buyLabel, "", buyReply, delegate
 		{
-			try
+			c.clientIntent = StoreClient.ClientIntent.SELL;
+			if (c.clientBuyingTagList != null)
 			{
-				int count = Settings.LuxuryGoodsCount;
-				for (int i = 0; i < count; i++)
-				{
-					PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.GenuineCigarette());
-					PlayerStore.Instance.AddDirectSellingItemToTable("nudka");
-					PlayerStore.Instance.AddDirectSellingItemToTable("red_beer");
-					PlayerStore.Instance.AddDirectSellingItemToTable(WineHelper.CreateFinishedWineForDebug(RNG.GetRandomInt(4, 5)));
-				}
+				c.clientBuyingTagList.Clear();
 			}
-			catch (Exception ex)
-			{
-				Log.Warn("烟酒发货失败：" + ex.Message);
-			}
+			AddLuxuryTraderStock();
+		});
+		Dialogue sellReply = Dlg.Line(Dlg.Player, sellLabel);
+		last.AddChoice(DirectoryMaster.Item("$"), sellLabel, "", sellReply, delegate
+		{
+			c.clientIntent = StoreClient.ClientIntent.BUY;
 		});
 		c.AddBasicDialog();
 		c.CompleteClientCreation();
 		return c;
+	}
+
+	private static void AddLuxuryTraderStock()
+	{
+		try
+		{
+			int count = Settings.LuxuryGoodsCount;
+			for (int i = 0; i < count; i++)
+			{
+				PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.GenuineCigarette());
+				PlayerStore.Instance.AddDirectSellingItemToTable("nudka");
+				PlayerStore.Instance.AddDirectSellingItemToTable("red_beer");
+			}
+			Log.Msg("烟酒买家选择买：已上货 " + count + " 组");
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("烟酒发货失败：" + ex.Message);
+		}
 	}
 
 	private static StoreClient Buy(Profile p, TraitDef def, string[] tags, int budget, bool variety = false)

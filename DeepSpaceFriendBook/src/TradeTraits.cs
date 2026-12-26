@@ -29,6 +29,12 @@ internal static class TradeTraits
 
 	internal const string ConnectionsRevolutionId = "night.connections_revolution";
 
+	internal const string PhilanthropistId = "night.philanthropist";
+
+	internal const string ImmunityId = "night.immunity";
+
+	internal const string WellReputedId = "night.well_reputed";
+
 	internal sealed class Summary
 	{
 		internal float InitialFavor;
@@ -51,13 +57,19 @@ internal static class TradeTraits
 
 		internal float RevolutionBudgetPercent;
 
+		internal int PhilanthropistLevel;
+
+		internal int ImmunityLevel;
+
+		internal int WellReputedLevel;
+
 		internal bool HasAny
 		{
 			get
 			{
 				return InitialFavor > 0f || VisitFavor > 0f || DealFavor > 0f || CrimeReductionPercent > 0f ||
 					LowerBudgetPercent > 0f || UpperBudgetPercent > 0f || BlackMarketBudgetPercent > 0f ||
-					SecurityBudgetPercent > 0f || RevolutionBudgetPercent > 0f;
+					SecurityBudgetPercent > 0f || RevolutionBudgetPercent > 0f || PhilanthropistLevel > 0 || ImmunityLevel > 0;
 			}
 		}
 
@@ -83,8 +95,8 @@ internal static class TradeTraits
 			{
 				return RevolutionBudgetPercent;
 			}
-			// 忠实顾客对所有客人生效；五个人脉广只加成各自阵营。
-			return LoyalBudgetPercent;
+			// 忠实顾客对所有客人生效；人脉广只加成各自阵营。
+			return LoyalBudgetPercent + ReputationBudgetPercent(faction, WellReputedLevel);
 		}
 	}
 
@@ -96,14 +108,45 @@ internal static class TradeTraits
 		summary.VisitFavor = Level(levels, HospitalityId) * 0.5f;
 		summary.DealFavor = Level(levels, SalesmanshipId) * 0.5f;
 		summary.CrimeReductionPercent = Mathf.Min(100f, Level(levels, EvidenceCleanerId) * 5f);
+		summary.PhilanthropistLevel = Level(levels, PhilanthropistId);
+		summary.ImmunityLevel = Level(levels, ImmunityId);
+		int wellReputed = Level(levels, WellReputedId);
+		summary.WellReputedLevel = wellReputed;
 		float loyal = Level(levels, LoyalCustomerId) * 1f;
 		summary.LoyalBudgetPercent = loyal;
-		summary.LowerBudgetPercent = loyal + Level(levels, ConnectionsLowerId) * 1.5f;
-		summary.UpperBudgetPercent = loyal + Level(levels, ConnectionsUpperId) * 1.5f;
-		summary.BlackMarketBudgetPercent = loyal + Level(levels, ConnectionsBlackMarketId) * 1.5f;
-		summary.SecurityBudgetPercent = loyal + Level(levels, ConnectionsSecurityId) * 1.5f;
-		summary.RevolutionBudgetPercent = loyal + Level(levels, ConnectionsRevolutionId) * 1.5f;
+		summary.LowerBudgetPercent = loyal + Level(levels, ConnectionsLowerId) * 1.5f + ReputationBudgetPercent("FACTION_LOWER_LEVEL", wellReputed);
+		summary.UpperBudgetPercent = loyal + Level(levels, ConnectionsUpperId) * 1.5f + ReputationBudgetPercent("FACTION_UPPER_LEVEL", wellReputed);
+		summary.BlackMarketBudgetPercent = loyal + Level(levels, ConnectionsBlackMarketId) * 1.5f + ReputationBudgetPercent("FACTION_BLACK_MARKET", wellReputed);
+		summary.SecurityBudgetPercent = loyal + Level(levels, ConnectionsSecurityId) * 1.5f + ReputationBudgetPercent("FACTION_SECURITY", wellReputed);
+		summary.RevolutionBudgetPercent = loyal + Level(levels, ConnectionsRevolutionId) * 1.5f + ReputationBudgetPercent("FACTION_REVOLUTION", wellReputed);
 		return summary;
+	}
+
+	private static float ReputationBudgetPercent(string factionId, int level)
+	{
+		if (level <= 0 || string.IsNullOrEmpty(factionId))
+		{
+			return 0f;
+		}
+		try
+		{
+			StoreReputation storeReputation = StoreReputation.GetStoreReputation(factionId);
+			if (storeReputation == null)
+			{
+				return 0f;
+			}
+			int reputation = storeReputation.GetReputation();
+			if (reputation <= 100)
+			{
+				return 0f;
+			}
+			int steps = (reputation - 100) / 10;
+			return steps * 0.5f * level;
+		}
+		catch
+		{
+			return 0f;
+		}
 	}
 
 	internal static void ApplyInitialFavor(Profile profile)

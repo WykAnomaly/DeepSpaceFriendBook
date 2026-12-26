@@ -86,6 +86,8 @@ internal static class NightTraits
 
 	private const int JobPoolWeight = 4;
 
+	private const string FoodBankSupplierJobId = "food_bank_supplier";
+
 	private static readonly List<NightTraitDef> Defs = new List<NightTraitDef>();
 	private static readonly Dictionary<string, NightTraitDef> ById = new Dictionary<string, NightTraitDef>(StringComparer.Ordinal);
 	private static bool _loaded;
@@ -290,8 +292,37 @@ internal static class NightTraits
 		return true;
 	}
 
+	private static List<NightTraitDef> FoodBankJobCandidates(Profile p, bool excludeHeld)
+	{
+		List<NightTraitDef> result = new List<NightTraitDef>();
+		foreach (NightTraitDef def in Defs)
+		{
+			if (def.Generic || (def.Factions != null && def.Factions.Length > 0))
+			{
+				continue;
+			}
+			if (!def.AllowsJob(FoodBankSupplierJobId))
+			{
+				continue;
+			}
+			if (excludeHeld && p != null && HasTrait(p, def.Id))
+			{
+				continue;
+			}
+			result.Add(def);
+		}
+		return result;
+	}
+
 	private static NightTraitDef PickJobTrait(Profile p)
 	{
+		EnsureLoaded();
+		if (p != null && string.Equals(p.jobId, FoodBankSupplierJobId, StringComparison.Ordinal))
+		{
+			// 粮站供应商的职业特质只从专属特质池中抽取，不与通用/阵营池混抽。
+			List<NightTraitDef> restricted = FoodBankJobCandidates(p, excludeHeld: false);
+			return restricted.Count > 0 ? restricted[RNG.GetRandomInt(0, restricted.Count - 1)] : null;
+		}
 		List<NightTraitDef> generic = new List<NightTraitDef>();
 		List<NightTraitDef> faction = new List<NightTraitDef>();
 		List<NightTraitDef> job = new List<NightTraitDef>();
@@ -530,6 +561,10 @@ internal static class NightTraits
 		}
 		if (source == NightTraitSource.Job)
 		{
+			if (p != null && string.Equals(p.jobId, FoodBankSupplierJobId, StringComparison.Ordinal))
+			{
+				return FoodBankJobCandidates(p, excludeHeld: true);
+			}
 			HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
 			foreach (NightTraitDef def in Defs)
 			{
@@ -679,6 +714,11 @@ internal static class NightTraits
 	{
 		if (source == NightTraitSource.Job)
 		{
+			if (p != null && string.Equals(p.jobId, FoodBankSupplierJobId, StringComparison.Ordinal))
+			{
+				List<NightTraitDef> restricted = FoodBankJobCandidates(p, excludeHeld: true);
+				return restricted.Count > 0 ? restricted[RNG.GetRandomInt(0, restricted.Count - 1)] : null;
+			}
 			List<NightTraitDef> generic = new List<NightTraitDef>();
 			List<NightTraitDef> faction = new List<NightTraitDef>();
 			List<NightTraitDef> job = new List<NightTraitDef>();
@@ -956,6 +996,17 @@ internal static class NightTraits
 	}
 
 	/// <summary>汇总所有未移除熟客全部来源的等级；同一 id 的每一份都相加，不做最高等级去重。</summary>
+	internal static int TotalLevel(string id)
+	{
+		if (string.IsNullOrEmpty(id))
+		{
+			return 0;
+		}
+		EnsureLoaded();
+		Dictionary<string, int> levels = TotalLevels();
+		return levels.TryGetValue(id, out int level) ? level : 0;
+	}
+
 	internal static Dictionary<string, int> TotalLevels()
 	{
 		Dictionary<string, int> levels = new Dictionary<string, int>(StringComparer.Ordinal);

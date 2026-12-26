@@ -26,6 +26,11 @@ internal static class PatchChemicalReturning
 				return;
 			}
 			__result.identifier = soldItem.clientId;
+			// 原版复购客的阵营取自 SoldItem；熟客可能换过职业，或原成交走模板而记录了模板阵营，这里统一跟档案走。
+			if (!string.IsNullOrEmpty(profile.faction))
+			{
+				__result.clientFaction = profile.faction;
+			}
 			ActiveVisits.Bind(__result, profile);
 			profile.visits++;
 			profile.lastVisitDay = Registry.Day();

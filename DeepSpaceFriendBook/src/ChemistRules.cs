@@ -6,7 +6,9 @@ using Newtonsoft.Json.Linq;
 namespace DeepSpaceFriendBook;
 
 /// <summary>
-/// 化学爱好者：只收购纯水/纯酸/纯碱/纯酒精/纯还原剂；成交价按等体积纯水价值 × 外置倍数计算。
+/// 化学爱好者：收购纯水，以及成分 100% 且不属于水/六种基础污染物的纯试剂。
+/// 纯水沿用原版估值；纯试剂成交价按等体积纯水价值 × 外置倍数计算。
+/// 当前游戏内纯水 40 信用点/升、基础水 20 信用点/升；纯水价值按 40/L 计算。
 /// 外置列表：ChemistPrices.json。
 /// </summary>
 internal static class ChemistRules
@@ -20,9 +22,23 @@ internal static class ChemistRules
 
 	private const long PartsPerLiter = 1000000L;
 
+	private const double LegacyDefaultMultiplier = 2.0;
+
 	private static readonly object Gate = new object();
 
-	// 水保留原版估值；其余四种按纯水基准 40/L 的 10 倍覆盖，即 400/L。
+	private static readonly HashSet<string> ExcludedLiquidIds = new HashSet<string>
+	{
+		"water",
+		"heavy_metal",
+		"microbe",
+		"organic_waste",
+		"mineral",
+		"chemical_contaminant",
+		"physical_contaminant"
+	};
+
+	// v2 语义：倍数是纯水价值的倍数；当前 10 × 40/L = 400/L。
+	// 旧版 v1 沿用旧字段口径，Load 时会按旧基准换算，维持原价。
 	private static readonly List<PriceRule> DefaultRules = new List<PriceRule>
 	{
 		new PriceRule { LiquidId = "acid", Multiplier = 10.0 },
@@ -35,7 +51,9 @@ internal static class ChemistRules
 
 	private static List<PriceRule> _rules;
 
-	private static double _pureWaterValuePerLiter = WaterFeatureHelper.BASE_WATER_PRICE_PER_LITER;
+	private static double _pureWaterValuePerLiter;
+
+	private static double _defaultMultiplier = LegacyDefaultMultiplier;
 
 	private static bool _loaded;
 
@@ -84,28 +102,47 @@ internal static class ChemistRules
 
 	internal static bool Accepts(GameItem item)
 	{
+		if (item == null || !item.IsTag("LIQUID_CONTAINER_TAG"))
+		{
+			return false;
+		}
 		if (IsPureWater(item))
 		{
 			return true;
 		}
-		return FindRule(item) != null;
+		int totalParts = WaterHelper.GetTotalVolume(item);
+		return FindPureReagentId(item, totalParts) != null;
 	}
 
 	internal static bool TryGetPrice(GameItem item, out long price)
 	{
 		price = 0L;
-		PriceRule rule = FindRule(item);
-		if (rule == null)
+		if (item == null || !item.IsTag("LIQUID_CONTAINER_TAG"))
 		{
 			return false;
 		}
 		int totalParts = WaterHelper.GetTotalVolume(item);
-		if (totalParts <= 0)
+		string liquidId = FindPureReagentId(item, totalParts);
+		if (liquidId == null)
+		{
+			return false;
+		}
+		EnsureLoaded();
+		double multiplier = _defaultMultiplier;
+		foreach (PriceRule rule in _rules)
+		{
+			if (string.Equals(rule.LiquidId, liquidId, StringComparison.Ordinal))
+			{
+				multiplier = rule.Multiplier;
+				break;
+			}
+		}
+		if (multiplier <= 0.0)
 		{
 			return false;
 		}
 		double liters = (double)totalParts / (double)PartsPerLiter;
-		double value = _pureWaterValuePerLiter * liters * rule.Multiplier;
+		double value = _pureWaterValuePerLiter * liters * multiplier;
 		long rounded = (long)Math.Round(value, MidpointRounding.AwayFromZero);
 		price = Math.Max(1L, rounded);
 		return true;
@@ -133,41 +170,42 @@ internal static class ChemistRules
 		return item;
 	}
 
-	private static PriceRule FindRule(GameItem item)
+	/// <summary>返回容器中唯一的纯液体 id；要求该液体占总体积 100%，且不在水/六种基础污染物中。</summary>
+	private static string FindPureReagentId(GameItem item, int totalParts)
 	{
-		if (item == null || !item.IsTag("LIQUID_CONTAINER_TAG"))
+		if (item == null || !item.IsTag("LIQUID_CONTAINER_TAG") || totalParts <= 0)
 		{
 			return null;
 		}
-		EnsureLoaded();
-		int totalParts = WaterHelper.GetTotalVolume(item);
-		if (totalParts <= 0)
+		string found = null;
+		foreach (Liquid liquid in Liquid.Liquids)
 		{
-			return null;
-		}
-		foreach (PriceRule rule in _rules)
-		{
-			if (IsPureNonWater(item, totalParts, rule.LiquidId))
+			int amount = item.ReadTagInt(liquid.currentPart);
+			if (amount <= 0)
 			{
-				return rule;
+				continue;
 			}
+			if (amount != totalParts || found != null)
+			{
+				return null;
+			}
+			found = liquid.identifier;
 		}
-		return null;
+		if (found == null || ExcludedLiquidIds.Contains(found))
+		{
+			return null;
+		}
+		return found;
 	}
 
-	private static bool IsPureNonWater(GameItem item, int totalParts, string liquidId)
+	/// <summary>
+	/// 当前游戏内纯水 40 信用点/升、基础水 20 信用点/升。
+	/// 纯试剂定价使用纯水单价，直接取 40/L；不再在旧的基础水价 40 上叠加纯水 +100% 条件（那会得到 80/L）。
+	/// 纯试剂原版按含水量会被标成沟渠水（-90%），该条件在 PatchChemistPrice 中临时停用。
+	/// </summary>
+	private static double DerivePureWaterValuePerLiter()
 	{
-		if (liquidId == "water")
-		{
-			return false;
-		}
-		string partTag = Liquid.GetCurrentPartFromId(liquidId);
-		if (string.IsNullOrEmpty(partTag))
-		{
-			return false;
-		}
-		int amount = item.ReadTagInt(partTag);
-		return amount > 0 && amount == totalParts;
+		return 40.0;
 	}
 
 	private static void EnsureLoaded()
@@ -183,7 +221,8 @@ internal static class ChemistRules
 				return;
 			}
 			_rules = new List<PriceRule>(DefaultRules);
-			_pureWaterValuePerLiter = WaterFeatureHelper.BASE_WATER_PRICE_PER_LITER;
+			_pureWaterValuePerLiter = DerivePureWaterValuePerLiter();
+			_defaultMultiplier = LegacyDefaultMultiplier;
 			try
 			{
 				string path = Path.Combine(Const.ModFolder, "ChemistPrices.json");
@@ -207,13 +246,45 @@ internal static class ChemistRules
 	private static void Load(string path)
 	{
 		JObject root = JObject.Parse(File.ReadAllText(path));
-		JToken perLiter = root["pureWaterPricePerLiter"];
-		if (perLiter != null)
+		JToken versionToken = root["version"];
+		int version = (versionToken != null) ? versionToken.Value<int>() : 1;
+
+		double oldBasePricePerLiter = WaterFeatureHelper.GetWaterPrice((int)PartsPerLiter);
+		if (oldBasePricePerLiter <= 0.0)
 		{
-			double value = perLiter.Value<double>();
+			oldBasePricePerLiter = WaterFeatureHelper.BASE_WATER_PRICE_PER_LITER;
+		}
+		if (version < 2)
+		{
+			JToken legacyPerLiter = root["pureWaterPricePerLiter"];
+			if (legacyPerLiter != null)
+			{
+				double value = legacyPerLiter.Value<double>();
+				if (value > 0.0)
+				{
+					oldBasePricePerLiter = value;
+				}
+			}
+		}
+		else
+		{
+			JToken perLiter = root["pureWaterPricePerLiter"];
+			if (perLiter != null)
+			{
+				double value = perLiter.Value<double>();
+				if (value > 0.0)
+				{
+					_pureWaterValuePerLiter = value;
+				}
+			}
+		}
+		JToken defaultMultiplierToken = root["defaultMultiplier"];
+		if (defaultMultiplierToken != null)
+		{
+			double value = defaultMultiplierToken.Value<double>();
 			if (value > 0.0)
 			{
-				_pureWaterValuePerLiter = value;
+				_defaultMultiplier = value;
 			}
 		}
 		JArray array = root["liquids"] as JArray;
@@ -235,7 +306,12 @@ internal static class ChemistRules
 				Log.Warn("化学爱好者价格表跳过无效液体 id：" + id);
 				continue;
 			}
-			double multiplier = obj.Value<double?>("multiplier") ?? 2.0;
+			double multiplier = obj.Value<double?>("multiplier") ?? (version < 2 ? LegacyDefaultMultiplier : _defaultMultiplier);
+			if (version < 2)
+			{
+				// 旧版按旧价格字段/旧基准计算；换算到当前纯水价值后保持旧版价格。
+				multiplier *= oldBasePricePerLiter / _pureWaterValuePerLiter;
+			}
 			if (multiplier <= 0.0)
 			{
 				Log.Warn("化学爱好者价格表跳过非正倍数：" + id);
@@ -247,6 +323,6 @@ internal static class ChemistRules
 		{
 			_rules = rules;
 		}
-		Log.Msg("化学爱好者价格表已加载：" + rules.Count + " 种液体，纯水基准 " + _pureWaterValuePerLiter + "/L");
+		Log.Msg("化学爱好者价格表已加载：" + _rules.Count + " 种液体，纯水价值 " + _pureWaterValuePerLiter + "/L，默认倍数 " + _defaultMultiplier + ((version < 2) ? "（旧版 v1 倍数已按旧基准换算）" : ""));
 	}
 }

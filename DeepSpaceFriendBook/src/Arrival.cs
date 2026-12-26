@@ -210,6 +210,10 @@ internal static class Arrival
 				{
 					storeClient.displayName = item.profile.displayName;
 					storeClient.realName = item.profile.displayName;
+					if (!string.IsNullOrEmpty(item.profile.faction))
+					{
+						storeClient.clientFaction = item.profile.faction;
+					}
 					ApplySprite(storeClient, item.profile);
 					SetUniqueIdentifier(storeClient, item.profile);
 					TraitBehavior.Apply(storeClient, item.profile, item.def.TemplateId);
@@ -243,6 +247,10 @@ internal static class Arrival
 				{
 					storeClient3.displayName = item.profile.displayName;
 					storeClient3.realName = item.profile.displayName;
+					if (!string.IsNullOrEmpty(item.profile.faction))
+					{
+						storeClient3.clientFaction = item.profile.faction;
+					}
 					ApplySprite(storeClient3, item.profile);
 					SetUniqueIdentifier(storeClient3, item.profile);
 					item.profile.visits++;
@@ -1286,7 +1294,7 @@ internal static class Arrival
 				{
 					continue;
 				}
-				GameItem gameItem = DirectoryMaster.Item(text, isOwned: false);
+				GameItem gameItem = SupplyCrates.Create(text) ?? DirectoryMaster.Item(text, isOwned: false);
 				if (gameItem != null)
 				{
 					if (flag)
@@ -1690,6 +1698,11 @@ internal static class Arrival
 			}
 			storeClient.displayName = p.displayName;
 			storeClient.realName = p.displayName;
+			// 模板只决定行为（日用品补购/副业/经历），交易声望仍应跟随熟客本人的阵营。
+			if (!string.IsNullOrEmpty(p.faction))
+			{
+				storeClient.clientFaction = p.faction;
+			}
 			ApplySprite(storeClient, p);
 			SetUniqueIdentifier(storeClient, p);
 			TraitBehavior.Apply(storeClient, p, templateId);

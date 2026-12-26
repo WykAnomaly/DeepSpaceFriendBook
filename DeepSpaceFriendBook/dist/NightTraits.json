@@ -260,6 +260,36 @@
       ],
       "locations": [],
       "cooldownDays": 0
+    },
+    {
+      "id": "night.philanthropist",
+      "name": "nighttrait.philanthropist.name",
+      "description": "nighttrait.philanthropist.desc",
+      "jobs": [
+        "food_bank_supplier"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.immunity",
+      "name": "nighttrait.immunity.name",
+      "description": "nighttrait.immunity.desc",
+      "jobs": [
+        "food_bank_supplier"
+      ],
+      "locations": [],
+      "cooldownDays": 0
+    },
+    {
+      "id": "night.well_reputed",
+      "name": "nighttrait.well_reputed.name",
+      "description": "nighttrait.well_reputed.desc",
+      "jobs": [
+        "food_bank_supplier"
+      ],
+      "locations": [],
+      "cooldownDays": 0
     }
   ]
 }

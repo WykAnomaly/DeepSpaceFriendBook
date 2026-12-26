@@ -340,7 +340,25 @@ internal static class ArchiveBook
 				}
 				else
 				{
-					PaperElementData tradeFavor = Text(20f, y, 274f, 11f, L10n.F("ui.archive.trade.favor", Favor.Format(trade.InitialFavor), Favor.Format(trade.VisitFavor), Favor.Format(trade.DealFavor), Favor.Format(trade.CrimeReductionPercent)), "body", "left", "#3b3327", 6.3f);
+					string favorText = L10n.F("ui.archive.trade.favor", Favor.Format(trade.InitialFavor), Favor.Format(trade.VisitFavor), Favor.Format(trade.DealFavor), Favor.Format(trade.CrimeReductionPercent));
+					if (trade.PhilanthropistLevel > 0)
+					{
+						favorText += L10n.F("ui.archive.trade.philanthropist_suffix", Favor.Format(trade.PhilanthropistLevel * 5f));
+					}
+					if (trade.ImmunityLevel > 0)
+					{
+						favorText += L10n.F("ui.archive.trade.immunity_suffix", TraitDaily.ImmunityRemaining(trade.ImmunityLevel));
+					}
+					float favorFontSize = 6.3f;
+					if (trade.PhilanthropistLevel > 0 && trade.ImmunityLevel > 0)
+					{
+						favorFontSize = 5.2f;
+					}
+					else if (trade.PhilanthropistLevel > 0 || trade.ImmunityLevel > 0)
+					{
+						favorFontSize = 5.8f;
+					}
+					PaperElementData tradeFavor = Text(20f, y, 274f, 11f, favorText, "body", "left", "#3b3327", favorFontSize);
 					tradeFavor.wrap = false;
 					paperPageData.elements.Add(tradeFavor);
 					PaperElementData tradeBudget = Text(20f, y + 12f, 274f, 11f, L10n.F("ui.archive.trade.budget", Favor.Format(trade.LowerBudgetPercent), Favor.Format(trade.UpperBudgetPercent), Favor.Format(trade.BlackMarketBudgetPercent), Favor.Format(trade.SecurityBudgetPercent), Favor.Format(trade.RevolutionBudgetPercent)), "body", "left", "#3b3327", 6.3f);
@@ -478,6 +496,7 @@ internal static class ArchiveBook
 			AddTestButton(paperPageData, "rr_test_commission", 168f, L10n.T("ui.test.commission_start"));
 			AddTestButton(paperPageData, "rr_test_commission_target", 198f, L10n.T("ui.test.commission_target"));
 			AddTestButton(paperPageData, "rr_test_reroll_traits", 228f, L10n.T("ui.test.reroll_all_traits"));
+			AddTestButton(paperPageData, "rr_test_convert_foodbank", 258f, L10n.T("ui.test.conversion_food_bank_supplier"));
 		}
 		data.pages.Add(paperPageData);
 	}
@@ -504,12 +523,12 @@ internal static class ArchiveBook
 		float num = 20f;
 		for (int i = 0; i < 6; i++)
 		{
-			string text = FilterLabel(i);
+			string text = FilterLabel(i) + " " + CountForFilter(i);
 			if (i == _filter)
 			{
 				text = "【" + text + "】";
 			}
-			page.elements.Add(Button("rr_filter_" + i, num, 48f, 43f, 15f, text));
+			page.elements.Add(Button("rr_filter_" + i, num, 48f, 43f, 15f, text, 7f));
 			num += 45f;
 		}
 		if (!string.IsNullOrEmpty(_confirming))
@@ -545,7 +564,12 @@ internal static class ArchiveBook
 		{
 			return true;
 		}
-		string faction = (_filter switch
+		return string.Equals(p.faction, FactionOfFilter(_filter), StringComparison.Ordinal);
+	}
+
+	private static string FactionOfFilter(int f)
+	{
+		return f switch
 		{
 			1 => "FACTION_LOWER_LEVEL",
 			2 => "FACTION_UPPER_LEVEL",
@@ -553,8 +577,26 @@ internal static class ArchiveBook
 			4 => "FACTION_REVOLUTION",
 			5 => "FACTION_SECURITY",
 			_ => "",
-		});
-		return p.faction == faction;
+		};
+	}
+
+	/// <summary>对应阵营筛选按钮上显示的熟客数量；口径与名单一致（已有成交记录的熟客）。</summary>
+	private static int CountForFilter(int f)
+	{
+		string faction = FactionOfFilter(f);
+		int count = 0;
+		foreach (Profile profile in Registry.All)
+		{
+			if (profile == null || profile.trades == 0)
+			{
+				continue;
+			}
+			if (f == 0 || string.Equals(profile.faction, faction, StringComparison.Ordinal))
+			{
+				count++;
+			}
+		}
+		return count;
 	}
 
 	private static void AddRow(PaperPageData page, Profile p, int index)
@@ -813,6 +855,10 @@ internal static class ArchiveBook
 			ui.OnAction("rr_test_delivery", delegate
 			{
 				QuickTest.ForceDeliveryNow();
+			});
+			ui.OnAction("rr_test_convert_foodbank", delegate
+			{
+				QuickTest.SpawnConvertibleFoodBankSupplier();
 			});
 			foreach (Profile item in Registry.All)
 			{

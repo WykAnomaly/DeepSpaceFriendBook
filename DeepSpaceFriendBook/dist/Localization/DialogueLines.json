@@ -285,6 +285,11 @@
       "id": "dialogue.phone.order.source#0",
       "zh": "有两类货物可以订购，先按数字选择来源：",
       "en": "Two order sources are available. Press a number to choose:"
+    },
+    {
+      "id": "dialog_food_bank_supplier_5",
+      "zh": "一直让你赔钱怪不好意思的，九折可以吗？",
+      "en": "I feel bad that you keep losing money on me—would 10% off be okay?"
     }
   ]
 }

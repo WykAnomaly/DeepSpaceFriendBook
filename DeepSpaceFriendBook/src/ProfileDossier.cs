@@ -531,6 +531,10 @@ internal static class ProfileDossier
 			CustomUIBuilder builder = CustomUIManager.Instance.CreateWindow("dsfb_night_trait_detail", traitName, "meta").SetCloseOnEscape();
 			builder.AddHeader(L10n.F("ui.dossier.trait_detail_header", traitName, level, exp, NightTraits.RequiredForDisplay(level)));
 			builder.AddLabel(NightTraits.DescriptionOf(profile, source));
+			if (string.Equals(id, TradeTraits.ImmunityId, StringComparison.Ordinal))
+			{
+				builder.AddLabel(L10n.F("ui.dossier.immunity_remaining", TraitDaily.ImmunityRemaining(NightTraits.TotalLevel(id))));
+			}
 			builder.AddLabel(L10n.F("salon.trait.points", profile.salonTraitPoints));
 			builder.AddLabel(L10n.F("salon.trait.available", SalonSystem.TraitRerollTokens, SalonSystem.TraitChoiceTokens));
 			if (profile.salonTraitPoints > 0 && level < 3)

@@ -17,6 +17,10 @@ internal static class PatchGetNextClient
 				return;
 			}
 			StoreClient npc = manager.clientStack[0];
+			if (QuickTest.IsConversionTestClient(npc))
+			{
+				return;
+			}
 			if (npc == null || string.IsNullOrEmpty(npc.identifier) || npc.identifier.StartsWith("rr_", StringComparison.Ordinal) || npc.identifier.StartsWith("dsfb_c_", StringComparison.Ordinal) || npc.identifier.StartsWith("DSFB_", StringComparison.Ordinal))
 			{
 				return;
@@ -48,13 +52,22 @@ internal static class PatchGetNextClient
 			{
 				return;
 			}
-			// profile 仅用于客户端未带阵营时的兜底；所有到店客人都应用交易特质预算加成。
+			// 到店时再对齐一次档案阵营（防止排队期间换职业或模板漏改），并应用交易特质预算加成。
 			Profile profile = ActiveVisits.Get(client) ?? Arrival.ProfileFromClient(client);
+			if (profile != null && !string.IsNullOrEmpty(profile.faction))
+			{
+				string previousFaction = client.clientFaction;
+				if (!string.Equals(previousFaction, profile.faction, StringComparison.Ordinal))
+				{
+					Log.Warn("熟客到店阵营兜底：" + profile.displayName + "（" + profile.id + "）原阵营 " + (string.IsNullOrEmpty(previousFaction) ? "<空>" : previousFaction) + " → " + profile.faction + "；client=" + (client.identifier ?? "?"));
+				}
+				client.clientFaction = profile.faction;
+			}
 			TradeTraits.ApplyArrivalBudget(client, profile);
 		}
 		catch (Exception ex)
 		{
-			Log.Warn("到店预算特质加成挂接失败：" + ex.Message);
+			Log.Warn("到店阵营/预算挂接失败：" + ex.Message);
 		}
 	}
 }

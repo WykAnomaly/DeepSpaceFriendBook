@@ -27,6 +27,21 @@
       "en": "Buying and selling premium smokes and booze—full selection, top quality, guaranteed authentic. Want a taste?\nIf you want to sell, that works too.\nBut if the authenticity is mislabeled, I'll be sure to point it out for you."
     },
     {
+      "id": "trait.side.luxury_trader.prompt",
+      "zh": "今天想买还是卖？",
+      "en": "Would you like to buy or sell today?"
+    },
+    {
+      "id": "trait.side.luxury_trader.buy",
+      "zh": "买",
+      "en": "Buy"
+    },
+    {
+      "id": "trait.side.luxury_trader.sell",
+      "zh": "卖",
+      "en": "Sell"
+    },
+    {
       "id": "trait.side.junk_collector#0",
       "zh": "今天给我留了什么有意思的玩意吗？\n如果能补齐我的收藏，我愿意用好东西来换。",
       "en": "Got anything interesting set aside for me today?\nIf it completes my collection I'm willing to trade something good for it."

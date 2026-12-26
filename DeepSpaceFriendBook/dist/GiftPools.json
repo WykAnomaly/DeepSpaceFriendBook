@@ -33,6 +33,31 @@
         "cup_noodle"
       ]
     },
+    "food_bank_supplier": {
+      "inherits": "lower_common",
+      "returnGifts": [
+        {
+          "id": "food_stamp",
+          "stampAmount": 40
+        },
+        {
+          "id": "food_stamp",
+          "stampAmount": 80
+        },
+        {
+          "id": "food_stamp",
+          "stampAmount": 120
+        },
+        {
+          "id": "food_stamp",
+          "stampAmount": 160
+        },
+        {
+          "id": "food_stamp",
+          "stampAmount": 200
+        }
+      ]
+    },
     "upper_common": {
       "maxValue": 2000,
       "gifts": [

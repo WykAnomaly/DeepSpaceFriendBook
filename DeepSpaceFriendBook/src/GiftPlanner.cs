@@ -10,6 +10,7 @@ internal sealed class GiftItemSpec
 {
 	internal string Id;
 	internal int Value;
+	internal int StampAmount;
 	internal string DurabilityMode;
 	internal int Durability;
 	internal int Fill;
@@ -40,12 +41,14 @@ internal static class GiftPlanner
 		internal int MaxValue;
 		internal string Inherits;
 		internal List<GiftItemSpec> Gifts = new List<GiftItemSpec>();
+		internal List<GiftItemSpec> ReturnGifts = new List<GiftItemSpec>();
 	}
 
 	private sealed class ResolvedPool
 	{
 		internal int MaxValue;
 		internal List<GiftItemSpec> Gifts = new List<GiftItemSpec>();
+		internal List<GiftItemSpec> ReturnGifts = new List<GiftItemSpec>();
 	}
 
 	private static readonly Dictionary<string, int> ValueCache = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -96,6 +99,7 @@ internal static class GiftPlanner
 		List<GiftItemSpec> candidates = new List<GiftItemSpec>();
 		HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
 		AddUnique(candidates, seen, (job.Gifts.Count > 0) ? job.Gifts : _defaultGifts);
+		AddUnique(candidates, seen, job.ReturnGifts);
 		AddUnique(candidates, seen, ResolveList(SideJobs, profile.sideJobId ?? "", new HashSet<string>(StringComparer.Ordinal)));
 		AddUnique(candidates, seen, ResolveList(Experiences, profile.experienceId ?? "", new HashSet<string>(StringComparer.Ordinal)));
 		List<GiftItemSpec> valued = new List<GiftItemSpec>();
@@ -114,6 +118,7 @@ internal static class GiftPlanner
 			{
 				Id = spec.Id,
 				Value = value,
+				StampAmount = spec.StampAmount,
 				DurabilityMode = spec.DurabilityMode,
 				Durability = spec.Durability,
 				Fill = spec.Fill,
@@ -162,11 +167,13 @@ internal static class GiftPlanner
 			parent = DeepSpaceFriendBook.Jobs.Inherits(id);
 		}
 		HashSet<string> giftIds = new HashSet<string>(StringComparer.Ordinal);
+		HashSet<string> returnGiftIds = new HashSet<string>(StringComparer.Ordinal);
 		if (!string.IsNullOrEmpty(parent))
 		{
 			ResolvedPool parentPool = ResolveJob(parent, seen);
 			result.MaxValue = parentPool.MaxValue;
 			AddUnique(result.Gifts, giftIds, parentPool.Gifts);
+			AddUnique(result.ReturnGifts, returnGiftIds, parentPool.ReturnGifts);
 		}
 		if (entry != null)
 		{
@@ -175,6 +182,7 @@ internal static class GiftPlanner
 				result.MaxValue = entry.MaxValue;
 			}
 			AddUnique(result.Gifts, giftIds, entry.Gifts);
+			AddUnique(result.ReturnGifts, returnGiftIds, entry.ReturnGifts);
 		}
 		return result;
 	}
@@ -338,7 +346,8 @@ internal static class GiftPlanner
 		}
 		foreach (GiftItemSpec spec in source)
 		{
-			if (spec != null && !string.IsNullOrEmpty(spec.Id) && seen.Add(spec.Id))
+			string key = (spec != null && spec.StampAmount > 0) ? (spec.Id + "#stamp" + spec.StampAmount) : ((spec != null) ? spec.Id : null);
+			if (spec != null && !string.IsNullOrEmpty(spec.Id) && seen.Add(key))
 			{
 				target.Add(spec);
 			}
@@ -350,6 +359,10 @@ internal static class GiftPlanner
 		if (spec.Value > 0)
 		{
 			return spec.Value;
+		}
+		if (spec.StampAmount > 0)
+		{
+			return (int)Math.Max(0.0, Math.Floor(spec.StampAmount * 0.75));
 		}
 		int cached;
 		if (ValueCache.TryGetValue(spec.Id, out cached))
@@ -392,7 +405,18 @@ internal static class GiftPlanner
 		GameItem item = null;
 		try
 		{
-			item = DirectoryMaster.Item(spec.Id, isOwned: false);
+			if (spec.StampAmount > 0 && string.Equals(spec.Id, "food_stamp", StringComparison.Ordinal))
+			{
+				item = PreBuiltItemHelper.CreateRealStamp(spec.StampAmount);
+				if (item != null)
+				{
+					GeneralHelper.SetItemOwned(item, false);
+				}
+			}
+			else
+			{
+				item = DirectoryMaster.Item(spec.Id, isOwned: false);
+			}
 		}
 		catch (Exception ex)
 		{
@@ -519,6 +543,7 @@ internal static class GiftPlanner
 		pool.MaxValue = (obj.Value<int?>("maxValue") ?? 0);
 		pool.Inherits = obj.Value<string>("inherits");
 		pool.Gifts = ReadSpecs(obj["gifts"]);
+		pool.ReturnGifts = ReadSpecs(obj["returnGifts"]);
 		return pool;
 	}
 
@@ -542,6 +567,7 @@ internal static class GiftPlanner
 				{
 					Id = obj.Value<string>("id"),
 					Value = (obj.Value<int?>("value") ?? 0),
+					StampAmount = (obj.Value<int?>("stampAmount") ?? 0),
 					Fill = (obj.Value<int?>("fill") ?? 0),
 					Purity = (obj.Value<int?>("purity") ?? 0),
 					Condition = obj.Value<string>("condition")

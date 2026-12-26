@@ -352,6 +352,11 @@
       "en": "Mystery Merchant"
     },
     {
+      "id": "job.food_bank_supplier.name",
+      "zh": "粮站供应商",
+      "en": "Food Bank Supplier"
+    },
+    {
       "id": "trait.side.chemist.name",
       "zh": "化学爱好者",
       "en": "Chemistry enthusiast"

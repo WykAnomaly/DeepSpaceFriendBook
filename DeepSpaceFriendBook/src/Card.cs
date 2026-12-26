@@ -265,6 +265,10 @@ internal static class Card
 				Notify(L10n.T("ui.e77c3cdb1667"));
 				return;
 			}
+			if (DialogueGate.IsCustomerTalking())
+			{
+				return;
+			}
 			if (!Arrival.CanBecomeRegular(storeClient))
 			{
 				Profile existing = Arrival.ProfileFromClient(storeClient);

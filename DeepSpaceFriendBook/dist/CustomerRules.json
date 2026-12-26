@@ -3,6 +3,7 @@
   "_note": "disabled = 当前配置禁用的原版顾客 identifier；可转化原型与对应职业由 PrototypeJobs.json 决定。",
   "disabled": [],
   "names": {
+    "foodBankBuyer": "粮站供应商",
     "shadyPharma": "上层区药商",
     "hospitalAdmin": "hospitalAdmin",
     "thief": "小偷",

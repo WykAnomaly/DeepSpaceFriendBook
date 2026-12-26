@@ -850,6 +850,9 @@
     "rm_scav": [
       "scavenger",
       "artisan_scrapper"
+    ],
+    "foodBankBuyer": [
+      "food_bank_supplier"
     ]
   }
 }

@@ -962,6 +962,11 @@
       "en": "{0}: Favor +{1}"
     },
     {
+      "id": "ui.night_summary.crime",
+      "zh": "罪证 +{0}",
+      "en": "Crime +{0}"
+    },
+    {
       "id": "ui.archive.index_title",
       "zh": "档案目录",
       "en": "Archive Index"
@@ -1095,6 +1100,21 @@
       "id": "ui.test.delivery_done",
       "zh": "已让 {0} 位送货熟客立刻到店。",
       "en": "Brought {0} delivery customer(s) now."
+    },
+    {
+      "id": "ui.test.conversion_food_bank_supplier",
+      "zh": "转换测试：粮站供应商",
+      "en": "Conversion test: Food Bank Supplier"
+    },
+    {
+      "id": "ui.archive.trade.philanthropist_suffix",
+      "zh": "　慈善家：声望+{0}%",
+      "en": "  Philanthropist rep +{0}%"
+    },
+    {
+      "id": "ui.archive.trade.immunity_suffix",
+      "zh": "　豁免权：今日剩余 {0} 次",
+      "en": "  Immunity {0} left"
     }
   ]
 }

@@ -180,6 +180,7 @@ internal static class Notebook
 			GameItem gameItem = PaperBookRegistry.CreateItem(_entry);
 			if (gameItem != null)
 			{
+				ApplyBookItemFields(gameItem);
 				return gameItem;
 			}
 		}
@@ -513,6 +514,7 @@ internal static class Notebook
 			GameItem gameItem = DirectoryMaster.Item(Const.BookItemId, owned);
 			if (gameItem != null && !string.IsNullOrEmpty(gameItem.name) && gameItem.name != Const.BookItemId)
 			{
+				ApplyBookItemFields(gameItem);
 				return gameItem;
 			}
 			gameItem = BuildFallbackItem();

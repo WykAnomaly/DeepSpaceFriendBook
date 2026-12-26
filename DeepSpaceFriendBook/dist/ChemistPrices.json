@@ -1,6 +1,7 @@
 {
-  "version": 1,
-  "pureWaterPricePerLiter": 40,
+  "version": 2,
+  "pureWaterPricePerLiter": 40.0,
+  "defaultMultiplier": 2.0,
   "liquids": [
     {
       "id": "acid",
