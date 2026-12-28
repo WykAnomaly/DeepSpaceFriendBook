@@ -159,7 +159,7 @@ internal static class ChemistRules
 		{
 			return null;
 		}
-		GameItem item = DirectoryMaster.Item(identifier, isOwned: false);
+		GameItem item = ItemSpawner.Spawn(identifier, owned: false);
 		if (item == null)
 		{
 			return null;

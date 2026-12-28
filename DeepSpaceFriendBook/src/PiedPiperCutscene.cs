@@ -46,7 +46,7 @@ internal static class PiedPiperCutscene
 	{
 		try
 		{
-			GameItem item = DirectoryMaster.Item(id, isOwned: false);
+			GameItem item = ItemSpawner.Spawn(id, owned: false);
 			if (item == null)
 			{
 				Log.Warn("吹笛人演出物品不存在：" + id);
@@ -102,7 +102,7 @@ internal sealed class PiedPiperCutsceneRunner : MonoBehaviour
 						}
 					}
 					_rats.Clear();
-					_inventory.UncheckedAccept(DirectoryMaster.Item("raw_meat", isOwned: false));
+					_inventory.UncheckedAccept(ItemSpawner.Spawn("raw_meat", owned: false));
 				}
 			}
 			catch (Exception ex)

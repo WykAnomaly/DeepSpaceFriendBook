@@ -6,16 +6,10 @@ using UnityEngine;
 
 namespace DeepSpaceFriendBook;
 
-internal sealed class GiftItemSpec
+internal sealed class GiftItemSpec : ItemSpawnOptions
 {
 	internal string Id;
 	internal int Value;
-	internal int StampAmount;
-	internal string DurabilityMode;
-	internal int Durability;
-	internal int Fill;
-	internal int Purity;
-	internal string Condition;
 }
 
 internal sealed class GiftPick
@@ -346,12 +340,38 @@ internal static class GiftPlanner
 		}
 		foreach (GiftItemSpec spec in source)
 		{
-			string key = (spec != null && spec.StampAmount > 0) ? (spec.Id + "#stamp" + spec.StampAmount) : ((spec != null) ? spec.Id : null);
-			if (spec != null && !string.IsNullOrEmpty(spec.Id) && seen.Add(key))
+			if (spec == null || string.IsNullOrEmpty(spec.Id))
+			{
+				continue;
+			}
+			string key = spec.Id;
+			if (!string.IsNullOrEmpty(spec.Variant))
+			{
+				key = key + "#" + spec.Variant;
+			}
+			if (spec.StampAmount > 0)
+			{
+				key = key + "#stamp" + spec.StampAmount;
+			}
+			if (seen.Add(key))
 			{
 				target.Add(spec);
 			}
 		}
+	}
+
+	private static string ValueCacheKey(GiftItemSpec spec)
+	{
+		string key = spec.Id;
+		if (!string.IsNullOrEmpty(spec.Variant))
+		{
+			key = key + "#" + spec.Variant;
+		}
+		if (spec.StampAmount > 0)
+		{
+			key = key + "#stamp" + spec.StampAmount;
+		}
+		return key;
 	}
 
 	private static int ResolveValue(GiftItemSpec spec)
@@ -364,18 +384,19 @@ internal static class GiftPlanner
 		{
 			return (int)Math.Max(0.0, Math.Floor(spec.StampAmount * 0.75));
 		}
+		string cacheKey = ValueCacheKey(spec);
 		int cached;
-		if (ValueCache.TryGetValue(spec.Id, out cached))
+		if (ValueCache.TryGetValue(cacheKey, out cached))
 		{
 			return cached;
 		}
 		int value = 0;
 		try
 		{
-			GameItem item = DirectoryMaster.Item(spec.Id, isOwned: false);
+			GameItem item = ItemSpawner.Spawn(spec.Id, owned: false, spec);
 			if (item != null)
 			{
-				value = (int)Math.Max(0L, item.unitValue);
+				value = (int)Math.Max(0L, (item.contentWindow != null) ? item.GetBaseValue() : item.unitValue);
 				try
 				{
 					item.Destroy();
@@ -392,7 +413,7 @@ internal static class GiftPlanner
 				Log.Warn("回礼估价失败：" + spec.Id + " / " + ex.Message);
 			}
 		}
-		ValueCache[spec.Id] = value;
+		ValueCache[cacheKey] = value;
 		return value;
 	}
 
@@ -402,66 +423,7 @@ internal static class GiftPlanner
 		{
 			return null;
 		}
-		GameItem item = null;
-		try
-		{
-			if (spec.StampAmount > 0 && string.Equals(spec.Id, "food_stamp", StringComparison.Ordinal))
-			{
-				item = PreBuiltItemHelper.CreateRealStamp(spec.StampAmount);
-				if (item != null)
-				{
-					GeneralHelper.SetItemOwned(item, false);
-				}
-			}
-			else
-			{
-				item = DirectoryMaster.Item(spec.Id, isOwned: false);
-			}
-		}
-		catch (Exception ex)
-		{
-			if (Settings.Debug)
-			{
-				Log.Warn("回礼物品生成失败：" + spec.Id + " / " + ex.Message);
-			}
-			return null;
-		}
-		if (item == null)
-		{
-			return null;
-		}
-		try
-		{
-			if (string.Equals(spec.DurabilityMode, "max", StringComparison.OrdinalIgnoreCase) || spec.Id == "portable_water_purifier")
-			{
-				DurabilityHelper.SetCurrentDurability(item, DurabilityHelper.GetMaxDurability(item));
-			}
-			else if (spec.Durability > 0)
-			{
-				DurabilityHelper.SetCurrentDurability(item, spec.Durability);
-			}
-			if (spec.Fill > 0 && item.IsTag("LIQUID_CONTAINER_TAG"))
-			{
-				int purity = ((spec.Purity > 0) ? spec.Purity : 9800);
-				WaterHelper.AddWater(item, 0, spec.Fill, useRange: true, purity, purity);
-			}
-			if (!string.IsNullOrEmpty(spec.Condition) && ItemConditionList.conditionLookup.ContainsKey("CATEGORY_CHEMICAL_PURITY"))
-			{
-				ItemCondition condition = ItemConditionList.conditionLookup["CATEGORY_CHEMICAL_PURITY"].FirstOrDefault((ItemCondition c) => c.identifier == spec.Condition);
-				if (condition != null)
-				{
-					ChemicalProductHelper.SetPurityFeature(item, condition);
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			if (Settings.Debug)
-			{
-				Log.Warn("回礼物品初始化失败：" + spec.Id + " / " + ex.Message);
-			}
-		}
-		return item;
+		return ItemSpawner.Spawn(spec.Id, owned: false, spec);
 	}
 
 	private static void EnsureLoaded()
@@ -567,10 +529,12 @@ internal static class GiftPlanner
 				{
 					Id = obj.Value<string>("id"),
 					Value = (obj.Value<int?>("value") ?? 0),
+					Variant = obj.Value<string>("variant"),
 					StampAmount = (obj.Value<int?>("stampAmount") ?? 0),
 					Fill = (obj.Value<int?>("fill") ?? 0),
 					Purity = (obj.Value<int?>("purity") ?? 0),
-					Condition = obj.Value<string>("condition")
+					Condition = obj.Value<string>("condition"),
+					Charge = (obj.Value<int?>("charge") ?? 0)
 				};
 				JToken durability = obj["durability"];
 				if (durability != null)

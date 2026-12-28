@@ -84,7 +84,7 @@ internal static class ThiefPools
 					{
 						continue;
 					}
-					if (!Settings.ThiefIncludeModules && (gameItem.IsTag("MODULE") || identifier.StartsWith("system_module") || identifier.StartsWith("farm_module") || identifier.StartsWith("node_")))
+					if (gameItem.IsGameItemType("MODULE") || gameItem.IsGameItemType("NODE") || gameItem.IsTag("MODULE") || identifier.StartsWith("system_module") || identifier.StartsWith("farm_module") || identifier.StartsWith("node_"))
 					{
 						continue;
 					}

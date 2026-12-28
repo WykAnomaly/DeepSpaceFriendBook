@@ -29,8 +29,6 @@ internal static class Settings
 
 	private static ConfigEntry<int> _replacementDailyLimit;
 
-	private static ConfigEntry<bool> _thiefModules;
-
 	private static ConfigEntry<bool> _modNamePool;
 
 	private static ConfigEntry<bool> _customNamePool;
@@ -124,19 +122,6 @@ internal static class Settings
 		{
 			float num = ((_graceConversionRate != null) ? _graceConversionRate.Value : 0.8f);
 			return Math.Max(0f, Math.Min(1f, num));
-		}
-	}
-
-	/// <summary>好感 ≥30 后，每天额外跑来买日用品的基础概率。</summary>
-	internal static bool ThiefIncludeModules
-	{
-		get
-		{
-			if (_thiefModules != null)
-			{
-				return _thiefModules.Value;
-			}
-			return false;
 		}
 	}
 
@@ -404,7 +389,6 @@ internal static class Settings
 			_replacementDailyLimit = modConfig.Define("replacement_daily_limit", 10, L10n.T("settings.section.trait"), () => L10n.T("settings.replacement_daily_limit.label"), 0, 99, () => L10n.T("settings.replacement_daily_limit.desc"));
 			_breederComplexityBonus = modConfig.Define("breeder_complexity_bonus", 5, L10n.T("settings.section.trait"), () => L10n.T("settings.breeder_complexity_bonus.label"), 0, 20, () => L10n.T("settings.breeder_complexity_bonus.desc"));
 			_celebrityBonus = modConfig.Define("celebrity_bonus", 1, L10n.T("settings.section.trait"), () => L10n.T("settings.celebrity_bonus.label"), 0, 5, () => L10n.T("settings.celebrity_bonus.desc"));
-			_thiefModules = modConfig.Define("thief_include_modules", defaultValue: false, L10n.T("settings.section.trait"), () => L10n.T("settings.thief_include_modules.label"), () => L10n.T("settings.thief_include_modules.desc"));
 			_luxuryCount = modConfig.Define("luxury_goods_count", 4, L10n.T("settings.section.trait"), () => L10n.T("settings.luxury_goods_count.label"), 1, 5, () => L10n.T("settings.luxury_goods_count.desc"));
 				_modNamePool = modConfig.Define("mod_name_pool", defaultValue: true, L10n.T("settings.section.name"), () => L10n.T("settings.mod_name_pool.label"), () => L10n.T("settings.mod_name_pool.desc"));
 			_customNamePool = modConfig.Define("custom_name_pool", defaultValue: false, L10n.T("settings.section.name"), () => L10n.T("settings.custom_name_pool.label"), () => L10n.T("settings.custom_name_pool.desc"));

@@ -356,7 +356,7 @@ internal static class Gifts
 				}
 				for (int i = 0; i < alcoholCount; i++)
 				{
-					GameItem emptyBottle = DirectoryMaster.Item("wine_bottle");
+					GameItem emptyBottle = ItemSpawner.Spawn("wine_bottle", owned: true);
 					if (emptyBottle != null)
 					{
 						PlayerStore.Instance.AddDirectSellingItemToTable(emptyBottle, isOwend: true);
@@ -382,7 +382,7 @@ internal static class Gifts
 				for (int i = 0; i < count; i++)
 				{
 					string id = pool[RNG.GetRandomInt(0, pool.Length - 1)];
-					GameItem item = DirectoryMaster.Item(id, isOwned: false);
+					GameItem item = ItemSpawner.Spawn(id, owned: false);
 					if (item != null)
 					{
 						brought.Add(item);

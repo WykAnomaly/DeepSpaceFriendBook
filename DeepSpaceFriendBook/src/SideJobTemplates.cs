@@ -14,13 +14,11 @@ internal static class SideJobTemplates
 	{
 		internal string Id;
 		internal string Label;
-		internal Func<GameItem> Factory;
 
-		internal PoolItem(string id, string label, Func<GameItem> factory = null)
+		internal PoolItem(string id, string label)
 		{
 			Id = id;
 			Label = label;
-			Factory = factory;
 		}
 	}
 
@@ -30,7 +28,6 @@ internal static class SideJobTemplates
 		internal string Title;
 		internal bool IsMainJob;
 		internal List<PoolItem> Items = new List<PoolItem>();
-		internal int OrderMin = 5;
 		internal int OrderMax = 10;
 		internal int VisitPickCount = 2;
 		internal Func<int, int> VisitTotalCount = DefaultVisitTotal;
@@ -128,15 +125,7 @@ internal static class SideJobTemplates
 
 	internal static GameItem Create(PoolItem item)
 	{
-		try
-		{
-			return (item.Factory != null) ? item.Factory() : DirectoryMaster.Item(item.Id, isOwned: false);
-		}
-		catch (Exception ex)
-		{
-			Log.Warn("订货货物生成失败：" + item.Id + " " + ex.Message);
-			return null;
-		}
+		return ItemSpawner.Spawn(item.Id, owned: false);
 	}
 
 	internal static int DefaultVisitTotal(int day)
@@ -170,11 +159,11 @@ internal static class SideJobTemplates
 			{
 				SideJobId = template.SideJobId,
 				Title = !string.IsNullOrEmpty(template.Title) ? template.Title : Traits.NameOf(template.SideJobId),
-				Note = L10n.F("side.templates.order_note", template.OrderMin, template.OrderMax)
+				Note = L10n.F("side.templates.order_note", template.OrderMax)
 			};
 			for (int i = 0; i < template.Items.Count; i++)
 			{
-				section.Lines.Add(new CatalogLine("4-" + (i + 1).ToString("D2"), template.Items[i].Label));
+				section.Lines.Add(new CatalogLine(PhoneDtmfBridge.OrderRootKey + "-" + (i + 1).ToString("D2"), template.Items[i].Label));
 			}
 			list.Add(section);
 		}
@@ -187,33 +176,37 @@ internal static class SideJobTemplates
 		Template hospital = new Template
 		{
 			SideJobId = "side.hospital_exec",
-			OrderMin = 1,
 			OrderMax = 10
 		};
 		Add(hospital, "zyanide_pill", LocHelper.GetLocalizedItem("item_zyanide_pill_name"));
-		Add(hospital, "birth_control_pill", LocHelper.GetLocalizedItem("item_birth_control_pill_name"));
 		Add(hospital, "phagimycin_pill", LocHelper.GetLocalizedItem("item_phagimycin_pill_name"));
 		Add(hospital, "box_tampon", LocHelper.GetLocalizedItem("item_box_tampon_name"));
-		Add(hospital, "pack_condom", LocHelper.GetLocalizedItem("item_pack_condom_name"));
 		Add(hospital, "blue_blood_bag", LocHelper.GetLocalizedItem("item_blue_blood_bag_name"));
+		Add(hospital, "pink_injector", LocHelper.GetLocalizedItem("item_pink_injector_name"));
+		Add(hospital, "large_purple_injector", LocHelper.GetLocalizedItem("item_large_purple_injector_name"));
+		Add(hospital, "pure_white_injector", LocHelper.GetLocalizedItem("item_pure_white_injector_name"));
 		dictionary[hospital.SideJobId] = hospital;
 
 		Template hydra = new Template
 		{
 			SideJobId = "side.hydra_exec",
-			OrderMin = 1,
 			OrderMax = 3
 		};
-		Add(hydra, "portable_water_purifier", LocHelper.GetLocalizedItem("item_portable_water_purifier_name"), () => FullDurabilityItem("portable_water_purifier"));
-		Add(hydra, "water_filter_adv", LocHelper.GetLocalizedItem("item_water_filter_adv_name"), () => FullDurabilityItem("water_filter_adv"));
+		Add(hydra, "portable_water_purifier", LocHelper.GetLocalizedItem("item_portable_water_purifier_name"));
+		Add(hydra, "water_filter_adv", LocHelper.GetLocalizedItem("item_water_filter_adv_name"));
 		dictionary[hydra.SideJobId] = hydra;
 
-		Template scrap = new Template { SideJobId = "side.scrap_master" };
+		Template scrap = new Template { SideJobId = "side.scrap_master", WholesaleDiscount = -15 };
 		Add(scrap, "common_electronic", LocHelper.GetLocalizedItem("item_common_electronic_name"));
-		Add(scrap, "scrap_metal", LocHelper.GetLocalizedItem("item_scrap_metal_name"));
 		Add(scrap, "energy_drink", LocHelper.GetLocalizedItem("item_energy_drink_name"));
 		Add(scrap, "soda_red", LocHelper.GetLocalizedItem("item_soda_red_name"));
 		Add(scrap, "common_chemical", LocHelper.GetLocalizedItem("item_common_chemical_name"));
+		Add(scrap, "processed_meat", LocHelper.GetLocalizedItem("item_processed_meat_name"));
+		Add(scrap, "red_beer", LocHelper.GetLocalizedItem("item_red_beer_name"));
+		Add(scrap, "birth_control_pill", LocHelper.GetLocalizedItem("item_birth_control_pill_name"));
+		Add(scrap, "pack_condom", LocHelper.GetLocalizedItem("item_pack_condom_name"));
+		Add(scrap, "zerochew", LocHelper.GetLocalizedItem("item_zerochew_name"));
+		Add(scrap, "wine_bottle", LocHelper.GetLocalizedItem("item_wine_bottle_name"));
 		dictionary[scrap.SideJobId] = scrap;
 
 		Template thief = new Template
@@ -226,12 +219,11 @@ internal static class SideJobTemplates
 		Add(thief, "neuroactive_perfume", LocHelper.GetLocalizedItem("item_neuroactive_perfume_name"));
 		Add(thief, "pheromone_perfume", LocHelper.GetLocalizedItem("item_pheromone_perfume_name"));
 		Add(thief, "raw_meat", LocHelper.GetLocalizedItem("item_raw_meat_name"));
-		Add(thief, "beis_icecream", LocHelper.GetLocalizedItem("item_beis_icecream_name"));
 		Add(thief, "small_raw_meat", LocHelper.GetLocalizedItem("item_small_raw_meat_name"));
 		Add(thief, "bottled_water_premium", LocHelper.GetLocalizedItem("item_bottled_water_premium_name"));
 		Add(thief, "black_injector", LocHelper.GetLocalizedItem("item_black_injector_name"));
 		Add(thief, "pure_white_injector", LocHelper.GetLocalizedItem("item_pure_white_injector_name"));
-		Add(thief, "large_purple_injector", LocHelper.GetLocalizedItem("item_large_purple_injector_name"), PreBuiltItemHelper.CreateRealGenuineInjector);
+		Add(thief, "large_purple_injector", LocHelper.GetLocalizedItem("item_large_purple_injector_name"));
 		Add(thief, "turbo_booster", LocHelper.GetLocalizedItem("item_turbo_booster_name"));
 		Add(thief, "scratcher", LocHelper.GetLocalizedItem("item_scratcher_name"));
 		Add(thief, "restricted_chemical", LocHelper.GetLocalizedItem("item_restricted_chemical_name"));
@@ -242,7 +234,6 @@ internal static class SideJobTemplates
 			SideJobId = "artisan_scrapper",
 			Title = Jobs.Name("artisan_scrapper"),
 			IsMainJob = true,
-			OrderMin = 1,
 			OrderMax = 30,
 			MarkupPercent = 10
 		};
@@ -256,24 +247,8 @@ internal static class SideJobTemplates
 		return dictionary;
 	}
 
-	private static GameItem FullDurabilityItem(string id)
+	private static void Add(Template template, string id, string label)
 	{
-		GameItem item = DirectoryMaster.Item(id, isOwned: false);
-		if (item == null)
-		{
-			return null;
-		}
-		int maxDurability = DurabilityHelper.GetMaxDurability(item);
-		if (maxDurability <= 0)
-		{
-			maxDurability = 100;
-		}
-		DurabilityHelper.SetCurrentDurability(item, maxDurability);
-		return item;
-	}
-
-	private static void Add(Template template, string id, string label, Func<GameItem> factory = null)
-	{
-		template.Items.Add(new PoolItem(id, label, factory));
+		template.Items.Add(new PoolItem(id, label));
 	}
 }

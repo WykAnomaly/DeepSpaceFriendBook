@@ -22,10 +22,19 @@ internal static class ProfileDossier
 		internal string Key;
 	}
 
+	private sealed class FramePortraitCacheEntry
+	{
+		internal Sprite Source;
+
+		internal Sprite Sprite;
+	}
+
 	private static readonly Dictionary<string, PaperUI> OpenWindows = new Dictionary<string, PaperUI>(StringComparer.Ordinal);
 	private static readonly Dictionary<string, PortraitCacheEntry> PortraitKeys = new Dictionary<string, PortraitCacheEntry>(StringComparer.Ordinal);
+	private static readonly Dictionary<string, FramePortraitCacheEntry> FramePortraitCache = new Dictionary<string, FramePortraitCacheEntry>(StringComparer.Ordinal);
 	private static string _watermarkKey;
 	private static bool _watermarkTried;
+	private static Sprite _frameSprite;
 	private static string _stampKey;
 	private static bool _stampTried;
 
@@ -782,6 +791,34 @@ internal static class ProfileDossier
 		return FindFrameSprite(StartOfDayUIManager.Instance?.UIPanel);
 	}
 
+	internal static Sprite GetFrameSprite()
+	{
+		if (_frameSprite != null)
+		{
+			return _frameSprite;
+		}
+		Sprite frame = FindCalendarFrame();
+		if (frame == null)
+		{
+			try
+			{
+				foreach (Sprite sprite in Resources.FindObjectsOfTypeAll<Sprite>())
+				{
+					if (sprite != null && sprite.name == "calendar_stripped")
+					{
+						frame = sprite;
+						break;
+					}
+				}
+			}
+			catch
+			{
+			}
+		}
+		_frameSprite = frame;
+		return _frameSprite;
+	}
+
 	private static Sprite FindFrameSprite(GameObject panel)
 	{
 		if (panel == null)
@@ -829,7 +866,7 @@ internal static class ProfileDossier
 			{
 				return cached.Key;
 			}
-			Sprite cropped = CropPortrait(source);
+			Sprite cropped = CropPortrait(source, useBlueBackground: true);
 			Sprite display = cropped ?? source;
 			string key = "dsfb_dossier_portrait_" + Sanitize(sourceKey) + "_" + source.GetInstanceID();
 			LoadedMod mod = ModLoader.Mods.Find((LoadedMod m) => m != null && m.Manifest != null && m.Manifest.ID == Const.ModId);
@@ -863,7 +900,43 @@ internal static class ProfileDossier
 		}
 	}
 
-	private static Sprite CropPortrait(Sprite source)
+	internal static Sprite GetPortraitForFrame(Profile profile)
+	{
+		if (profile == null)
+		{
+			return null;
+		}
+		string sourceKey = Sprites.Concrete(profile.spriteName, profile.faction, profile.female);
+		if (string.IsNullOrEmpty(sourceKey))
+		{
+			return null;
+		}
+		try
+		{
+			Sprite source = PortraitStudioCompat.Resolve(sourceKey, showClient: false);
+			if (source == null)
+			{
+				return null;
+			}
+			if (FramePortraitCache.TryGetValue(sourceKey, out FramePortraitCacheEntry cached) && cached != null && cached.Source == source && cached.Sprite != null)
+			{
+				return cached.Sprite;
+			}
+			Sprite cropped = CropPortrait(source, useBlueBackground: false);
+			if (cropped != null)
+			{
+				FramePortraitCache[sourceKey] = new FramePortraitCacheEntry { Source = source, Sprite = cropped };
+			}
+			return cropped;
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("裁切终端头像失败：" + ex.Message);
+			return null;
+		}
+	}
+
+	private static Sprite CropPortrait(Sprite source, bool useBlueBackground = true)
 	{
 		if (source == null || source.texture == null)
 		{
@@ -920,9 +993,12 @@ internal static class ProfileDossier
 		}
 		Color backgroundColor = new Color32(67, 142, 219, 255);
 		Color[] croppedPixels = new Color[targetWidth * height];
-		for (int i = 0; i < croppedPixels.Length; i++)
+		if (useBlueBackground)
 		{
-			croppedPixels[i] = backgroundColor;
+			for (int i = 0; i < croppedPixels.Length; i++)
+			{
+				croppedPixels[i] = backgroundColor;
+			}
 		}
 		int destX = (targetWidth - sourceWidth) / 2;
 		for (int y = 0; y < height; y++)
@@ -930,16 +1006,23 @@ internal static class ProfileDossier
 			for (int x = 0; x < sourceWidth; x++)
 			{
 				Color c = pixels[(sy + minY + y) * texture.width + sx + sourceX + x];
-				float a = Mathf.Clamp01(c.a);
-				croppedPixels[y * targetWidth + destX + x] = new Color(c.r * a + backgroundColor.r * (1f - a), c.g * a + backgroundColor.g * (1f - a), c.b * a + backgroundColor.b * (1f - a), 1f);
+				if (useBlueBackground)
+				{
+					float a = Mathf.Clamp01(c.a);
+					croppedPixels[y * targetWidth + destX + x] = new Color(c.r * a + backgroundColor.r * (1f - a), c.g * a + backgroundColor.g * (1f - a), c.b * a + backgroundColor.b * (1f - a), 1f);
+				}
+				else
+				{
+					croppedPixels[y * targetWidth + destX + x] = c;
+				}
 			}
 		}
 		Texture2D croppedTexture = new Texture2D(targetWidth, height, TextureFormat.RGBA32, false);
 		croppedTexture.SetPixels(croppedPixels);
 		croppedTexture.Apply(false, false);
 		Sprite result = Sprite.Create(croppedTexture, new Rect(0f, 0f, targetWidth, height), new Vector2(0.5f, 0.5f), source.pixelsPerUnit, 0u, SpriteMeshType.FullRect);
-		result.name = "DSFB_IDPhoto_" + source.GetInstanceID();
-		Log.Msg("立绘证件照：source=" + source.name + " target=" + targetWidth + "x" + height);
+		result.name = (useBlueBackground ? "DSFB_IDPhoto_" : "DSFB_FramePhoto_") + source.GetInstanceID();
+		Log.Msg((useBlueBackground ? "立绘证件照：" : "终端头像：") + "source=" + source.name + " target=" + targetWidth + "x" + height);
 		return result;
 	}
 

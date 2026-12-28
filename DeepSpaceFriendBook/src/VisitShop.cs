@@ -609,7 +609,11 @@ internal static class VisitShop
 			{
 				for (int i = 0; i < copies; i++)
 				{
-					PlayerStore.Instance.AddDirectSellingItemToTable(id);
+					GameItem item = ItemSpawner.Spawn(id, owned: false);
+					if (item != null)
+					{
+						PlayerStore.Instance.AddDirectSellingItemToTable(item);
+					}
 				}
 			}
 		}

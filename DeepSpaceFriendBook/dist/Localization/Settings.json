@@ -107,16 +107,6 @@
       "en": "Extra normal customers the next day after a celebrity visits."
     },
     {
-      "id": "settings.thief_include_modules.label",
-      "zh": "神偷池包含模组",
-      "en": "Master thief pool includes modules"
-    },
-    {
-      "id": "settings.thief_include_modules.desc",
-      "zh": "打开后神偷的奢侈品池会包含带 MODULE 标签的模组物品；默认排除。",
-      "en": "Include items with the MODULE tag in the master thief's luxury pool."
-    },
-    {
       "id": "settings.luxury_goods_count.label",
       "zh": "烟酒商每种带几件",
       "en": "Luxury goods per type"

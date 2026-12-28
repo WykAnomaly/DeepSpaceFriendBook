@@ -1730,6 +1730,221 @@
       "id": "ui.commission.test_trustee",
       "zh": "测试目标熟客",
       "en": "Test contact"
+    },
+    {
+      "id": "commission.scav.name",
+      "zh": "熙熙攘攘、我们的下层区",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.desc",
+      "zh": "{principal_name}想要找人组一辈子拾荒小团体。",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.initiate.1",
+      "zh": "",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.initiate.2#0",
+      "zh": "店长店长！我受够像条区一样活着啦！|我想要找几个拾荒者，组一辈子小团体！|你能帮我引荐吗？",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.initiate.2#1",
+      "zh": "被流放到下层区这鬼地方这么久，我也多少看清楚现实了。|富贵光景人人有，别拿一刻当永久。|以前是以前，现在是现在。|有一件事想麻烦你……|我听说拾荒很危险，最好能组个靠谱的队伍……|你能帮我介绍几个人品靠得住的拾荒者吗？|我会尽力不拖后腿的。",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.handover.1#0",
+      "zh": "这是什么？入群申请？|既然是你引荐的，我相信他的人品。|叫他今晚来垃圾场报到。",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.handover.1#1",
+      "zh": "这是……情书？“想和达令组一辈子小团体”“欧内该！我什么都会做的！”“好不好嘛好不好嘛好不好嘛”|谢谢店长，帮我省下今天的午饭了。|什么？你说这是委托单？|想加入就直说嘛。|没问题，垃圾场里报我名字就行。",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.meet.1",
+      "zh": "你好，朋友。|我想和你一起拾荒。|听店长介绍，你有一个很好的拾荒团。",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.meet.2",
+      "zh": "是啊。|最近有一位团员，之前从上层区避风头来的。|前几天居然说“从来没觉得和我们拾荒开心过”，然后回上层区继承家产去了！|别的不说了，欢迎你加入小团体！",
+      "en": ""
+    },
+    {
+      "id": "commission.scav.meet.3",
+      "zh": "真的吗！太感谢您了！",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ.name",
+      "zh": "偷吗怪盗团",
+      "en": "Demo Commission"
+    },
+    {
+      "id": "commission.thief_employ.desc",
+      "zh": "{principal_name}想找几个靠谱的队友一起零元购。",
+      "en": "A demo commission."
+    },
+    {
+      "id": "commission.thief_employ_commission.initiate.1",
+      "zh": "店长好呀。|今天我不是来销赃或者买东西的。|我是来邀请你加入我的“偷吗怪盗团”的！|你说……不方便加入？|那你能帮我宣传宣传吗？不限年龄，包教包会！|有合适人选直接联系我来面试，谢绝治安官加入哦~拜托你啦！",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.1",
+      "zh": "宝塔镇河妖！",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.2",
+      "zh": "天王盖地虎！",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.3",
+      "zh": "{trustee_name}，你真的有兴趣加入我们“偷吗怪盗团”吗？",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.4",
+      "zh": "那还用说！",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.5",
+      "zh": "能说说你有什么特长吗？",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.6#0",
+      "zh": "视力听力都还不错。体力也还行。会点格斗技术。",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.6#1",
+      "zh": "也没什么啦，就是稍微会点黑客技术，能无限印识别卡。",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.6#2",
+      "zh": "我没什么特别擅长的……不过特别听话，这个行吗？",
+      "en": ""
+    },
+    {
+      "id": "commission.thief_employ_commission.meet.7",
+      "zh": "没问题！正是我需要的！{trustee_name}，欢迎加入偷吗怪盗团！",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.name",
+      "zh": "B-612上的玫瑰",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.desc",
+      "zh": "{principal_name}照看一盆“月面泪”，眼看花要枯了，想找位真懂花的人救场。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.initiate.1#0",
+      "zh": "店长！救命！|家母出门疗养前，把这盆“月面泪”托给我照看。|她说回来要是少一片叶子，就把我扫地出门！|我每天给它浇三次水、喷两遍营养液，灯也一直开着……|结果叶子黄了，根还发黑！|你认识会养花的人吗？只要能救活它，让我干什么都行！",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.initiate.1#1",
+      "zh": "店长，你这里有没有……那种真正会养花的人？|别笑，我连仙人掌都能养死，这事我知道。|但这盆“月面泪”不一样，是家母的心头肉。|拍卖行的人说，整个空间站也没几株能养到开花的。|我按说明书伺候着，它却越养越蔫。|我怕花还没死，我先被家母送走了……|你帮我找个懂行的吧，算我欠你个人情。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.handover.2",
+      "zh": "这盆就是“月面泪”？|……我是种菜的，不是养花的。|不过这花再不救，确实要给你省事了。|省得你继续浇。|这花养的，不知道的以为在腌咸菜。|成天浇高浓度矿物质水，矿物质可不是越多越好。|你说主人怕它晚上冻死，给它装玻璃罩里了？|把人放进玻璃罩子会憋死，他以为花就不会吗？|我给他配个合适的营养液浓度，再按日照时长调一调，你替我告诉他照着做。|另外，赶紧把那个玻璃罩撤了，没冻死也憋死了。|不过话说回来，这“蓝星花”……|不，“月面泪”，每次看到都能让人想起母星的景色啊。|那片如海面般湛蓝的……风拂过的花海……",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.1",
+      "zh": "您就是店长说的师傅？这盆“月面泪”就拜托您了。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.2",
+      "zh": "……月面泪？我们以前叫它蓝星花。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.3",
+      "zh": "您认识它？",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.4",
+      "zh": "原本是母星上的杂草，移植到空间站上以后，底舱农场一排一排种，开花的时候蓝汪汪一片。|后来上层区嫌它不上档次，收价压得太低，就不种了。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.5",
+      "zh": "……可拍卖行说，整个空间站只有三株。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.6",
+      "zh": "他们没骗你。他们只是没告诉你，以前有三万株。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.7",
+      "zh": "……",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.8",
+      "zh": "别摆那副脸。花又不知道自己值多少钱。|它只想喝水、见光、好好活着。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.9",
+      "zh": "那它还有救吗？",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.10",
+      "zh": "死不了。根泡烂了，叶子也灼了。|停肥，剪烂根，换透气基质，光减一半。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.11",
+      "zh": "那它还能开花吗？",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.12",
+      "zh": "能。水别太勤，营养液稀一点。|等它缓过来，会开的。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.13",
+      "zh": "等它开花了，您能来看看吗？",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.meet.14",
+      "zh": "花开了记得叫我。我看看它还跟底下那会儿一样蓝不蓝。",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.initiate.3#0",
+      "zh": "店长！救命！|我家老太太出门疗养前，把这盆“月面泪”托给我照看。|她说回来要是少一片叶子，就把我调去下层区数库存！|我每天给它浇三次水、喷两遍营养液，灯也一直开着……|结果叶子黄了，根还发黑！|你认识会养花的人吗？只要能救活它，让我干什么都行！",
+      "en": ""
+    },
+    {
+      "id": "commission.flower_care.initiate.3#1",
+      "zh": "店长，你这里有没有……那种真正会养花的人？|别笑，我连仙人掌都能养死，这事我知道。|但这盆“月面泪”不一样，是老太太的心头肉。|拍卖行的人说，整个空间站也没几株能养到开花的。|我按说明书伺候着，它却越养越蔫。|我怕花还没死，我先被老太太送走了……|你帮我找个懂行的吧，算我欠你个人情。",
+      "en": ""
     }
   ]
 }

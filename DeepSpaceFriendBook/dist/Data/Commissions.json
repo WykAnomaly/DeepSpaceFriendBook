@@ -2480,6 +2480,337 @@
           }
         ]
       }
+    },
+    {
+      "id": "scav",
+      "nameKey": "commission.scav.name",
+      "descKey": "commission.scav.desc",
+      "forms": [
+        "meet",
+        "handover"
+      ],
+      "principal": {
+        "all": [
+          {
+            "job": "poor"
+          },
+          {
+            "favor": {
+              ">=": 25
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "job": "scavenger"
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.scav.initiate.2"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.scav.handover.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.scav.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.scav.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.scav.meet.3"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          },
+          {
+            "effect": "job",
+            "target": "principal",
+            "jobs": [
+              "scavenger"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "thief_employ_commission",
+      "nameKey": "commission.thief_employ.name",
+      "descKey": "commission.thief_employ.desc",
+      "forms": [
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_BLACK_MARKET"
+          },
+          {
+            "favor": {
+              ">=": 50
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "favor": {
+              ">=": 40
+            }
+          },
+          {
+            "any": [
+              {
+                "job": "scavenger"
+              },
+              {
+                "job": "poor"
+              }
+            ]
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.thief_employ_commission.initiate.1"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.thief_employ_commission.meet.2"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.thief_employ_commission.meet.1"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.thief_employ_commission.meet.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.thief_employ_commission.meet.6"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.thief_employ_commission.meet.7"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ],
+        "one": [
+          {
+            "effect": "job",
+            "target": "trustee",
+            "jobs": [
+              "thief",
+              "pickpocket"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "flower_care",
+      "nameKey": "commission.flower_care.name",
+      "descKey": "commission.flower_care.desc",
+      "forms": [
+        "handover",
+        "meet"
+      ],
+      "principal": {
+        "all": [
+          {
+            "faction": "FACTION_UPPER_LEVEL"
+          },
+          {
+            "favor": {
+              ">=": 30
+            }
+          }
+        ]
+      },
+      "trustee": {
+        "all": [
+          {
+            "job": "retired_aquafarmer"
+          },
+          {
+            "favor": {
+              ">=": 30
+            }
+          }
+        ]
+      },
+      "dialogue": {
+        "initiate": [
+          {
+            "when": {
+              "subject": "principal",
+              "field": "job",
+              "is": "corporate_stockpiler"
+            },
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.initiate.3"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.initiate.1"
+              }
+            ]
+          }
+        ],
+        "handover": [
+          {
+            "lines": [
+              {
+                "speaker": "trustee",
+                "key": "commission.flower_care.handover.2"
+              }
+            ]
+          }
+        ],
+        "meet": [
+          {
+            "lines": [
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.meet.1"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.flower_care.meet.2"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.meet.3"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.flower_care.meet.4"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.meet.5"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.flower_care.meet.6"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.meet.7"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.flower_care.meet.8"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.meet.9"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.flower_care.meet.10"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.meet.11"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.flower_care.meet.12"
+              },
+              {
+                "speaker": "principal",
+                "key": "commission.flower_care.meet.13"
+              },
+              {
+                "speaker": "trustee",
+                "key": "commission.flower_care.meet.14"
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "all": [
+          {
+            "effect": "trait_choice",
+            "amount": 1
+          },
+          {
+            "effect": "favor",
+            "target": "principal",
+            "amount": 5
+          }
+        ]
+      }
     }
   ]
 }

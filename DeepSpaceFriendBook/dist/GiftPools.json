@@ -30,7 +30,12 @@
         "toilet_paper",
         "soda_red",
         "energy_drink",
-        "cup_noodle"
+        "cup_noodle",
+        "water_tablet_container",
+        "water_test_container",
+        "water_filter",
+        "kotton_fabric",
+        "wine_yeast"
       ]
     },
     "food_bank_supplier": {
@@ -64,7 +69,12 @@
         "portable_water_purifier",
         "box_tampon",
         "beis_icecream",
-        "neuroactive_perfume"
+        "neuroactive_perfume",
+        "bottled_water_premium",
+        "caviar",
+        "common_medical",
+        "packet_red_cigarette",
+        "wine_superyeast"
       ]
     },
     "retired_common": {
@@ -93,8 +103,12 @@
     "corporate_hospital": {},
     "corporate_pharma": {},
     "corporate_chef": {},
-    "thief": {},
-    "pickpocket": {},
+    "thief": {
+      "inherits": "lower_common"
+    },
+    "pickpocket": {
+      "inherits": "lower_common"
+    },
     "security": {
       "inherits": "upper_common"
     },
@@ -131,13 +145,12 @@
   "sideJobs": {
     "side.mod_enthusiast": {
       "gifts": [
-        "system_module_performance",
-        "system_module_efficiancy",
-        "system_module_quality",
-        "system_module_overclock",
-        "system_module_eco",
-        "system_module_fineness",
-        "system_module_streamlining",
+        { "id": "random_performance_module", "value": 70 },
+        { "id": "random_efficiency_module", "value": 70 },
+        { "id": "random_quality_module", "value": 70 },
+        { "id": "random_overclock_module", "value": 100 },
+        { "id": "random_eco_module", "value": 100 },
+        { "id": "random_fineness_module", "value": 100 },
         "module_extractor",
         "module_extractor_advanced",
         "node_medium"

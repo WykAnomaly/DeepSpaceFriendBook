@@ -1294,7 +1294,7 @@ internal static class Arrival
 				{
 					continue;
 				}
-				GameItem gameItem = SupplyCrates.Create(text) ?? DirectoryMaster.Item(text, isOwned: false);
+				GameItem gameItem = ItemSpawner.Spawn(text, owned: false);
 				if (gameItem != null)
 				{
 					if (flag)

@@ -12,6 +12,12 @@ internal static class Courier
 
 	private static int _seq;
 
+	internal sealed class OrderEntry
+	{
+		internal string ItemId;
+		internal int Quantity;
+	}
+
 	internal static List<SideJobTemplates.CatalogSection> Catalog()
 	{
 		return SideJobTemplates.Catalog();
@@ -69,7 +75,12 @@ internal static class Courier
 
 	internal static bool Place(Profile p, string sideJobId, string itemId, int quantity)
 	{
-		if (p == null || string.IsNullOrEmpty(sideJobId) || string.IsNullOrEmpty(itemId) || quantity <= 0)
+		return PlaceOrder(p, sideJobId, new List<OrderEntry> { new OrderEntry { ItemId = itemId, Quantity = quantity } });
+	}
+
+	internal static bool PlaceOrder(Profile p, string sideJobId, List<OrderEntry> entries)
+	{
+		if (p == null || string.IsNullOrEmpty(sideJobId) || entries == null || entries.Count == 0)
 		{
 			return false;
 		}
@@ -77,12 +88,23 @@ internal static class Courier
 		{
 			return false;
 		}
-		string id = Prefix + p.id + "|" + sideJobId + "|" + itemId + "|" + quantity + "|" + (++_seq);
+		List<string> parts = new List<string>();
+		int total = 0;
+		foreach (OrderEntry entry in entries)
+		{
+			if (entry == null || string.IsNullOrEmpty(entry.ItemId) || entry.Quantity <= 0)
+			{
+				return false;
+			}
+			parts.Add(entry.ItemId + ":" + entry.Quantity);
+			total += entry.Quantity;
+		}
+		string id = Prefix + p.id + "|" + sideJobId + "|m|" + (++_seq) + "|" + string.Join(",", parts.ToArray());
 		Register(id);
 		PlayerStore.Instance.QueueFuturClient(id, 1);
 		p.lastOrderDay = Registry.Day();
 		Registry.SaveMain();
-		Log.Msg("电话订货（次日送达）：" + p.displayName + " / " + sideJobId + " / " + itemId + " ×" + quantity);
+		Log.Msg("电话订货（次日送达）：" + p.displayName + " / " + sideJobId + " / " + entries.Count + " 种 / 共 " + total + " 件");
 		return true;
 	}
 
@@ -140,13 +162,31 @@ internal static class Courier
 		}
 		Profile profile = Registry.Get(array[0]);
 		string sideJobId = array[1];
-		string itemId = array[2];
-		int quantity = 0;
-		int.TryParse(array[3], out quantity);
-		SideJobTemplates.Template template = SideJobTemplates.Get(sideJobId);
-		if (profile == null || template == null || quantity <= 0)
+		List<OrderEntry> entries = new List<OrderEntry>();
+		if (array.Length >= 5 && array[2] == "m")
 		{
-			Log.Warn("订货找不到档案或模板：" + id);
+			foreach (string pair in array[4].Split(','))
+			{
+				string[] fields = pair.Split(':');
+				int qty = 0;
+				if (fields.Length == 2 && !string.IsNullOrEmpty(fields[0]) && int.TryParse(fields[1], out qty) && qty > 0)
+				{
+					entries.Add(new OrderEntry { ItemId = fields[0], Quantity = qty });
+				}
+			}
+		}
+		else
+		{
+			int qty = 0;
+			if (int.TryParse(array[3], out qty) && qty > 0)
+			{
+				entries.Add(new OrderEntry { ItemId = array[2], Quantity = qty });
+			}
+		}
+		SideJobTemplates.Template template = SideJobTemplates.Get(sideJobId);
+		if (profile == null || template == null || entries.Count == 0)
+		{
+			Log.Warn("订货找不到档案、模板或货物：" + id);
 			return null;
 		}
 		StoreClient c = new StoreClient();
@@ -164,7 +204,7 @@ internal static class Courier
 		c.mainDialogue = Dlg.Chain(profile.displayName, new string[1] { Lines.Get("courier.greeting") }, out courierLast);
 		courierLast.SetEndAction(delegate
 			{
-				Deliver(profile, template, itemId, quantity);
+				Deliver(profile, template, entries);
 			});
 		Dialogue courierDoneLast;
 		c.allDoneDialogue = Dlg.Chain(profile.displayName, new string[1] { Lines.Get("courier.done") }, out courierDoneLast);
@@ -186,34 +226,44 @@ internal static class Courier
 		return c;
 	}
 
-	private static void Deliver(Profile p, SideJobTemplates.Template template, string itemId, int quantity)
+	private static void Deliver(Profile p, SideJobTemplates.Template template, List<OrderEntry> entries)
 	{
 		try
 		{
-			SideJobTemplates.PoolItem item = template.Items.Find(i => i.Id == itemId);
-			if (item == null)
+			int delivered = 0;
+			foreach (OrderEntry entry in entries)
 			{
-				Log.Warn("订货货物不在模板里：" + itemId);
-				return;
-			}
-			for (int i = 0; i < quantity; i++)
-			{
-				GameItem gameItem = SideJobTemplates.Create(item);
-				if (gameItem == null)
+				if (entry == null)
 				{
 					continue;
 				}
-				if (template.MarkupPercent != 0)
+				SideJobTemplates.PoolItem item = template.Items.Find(i => i.Id == entry.ItemId);
+				if (item == null)
 				{
-					gameItem.unitValue = gameItem.unitValue * (100 + template.MarkupPercent) / 100;
+					Log.Warn("订货货物不在模板里：" + entry.ItemId);
+					continue;
 				}
-				if (template.StolenHeat > 0)
+				for (int i = 0; i < entry.Quantity; i++)
 				{
-					StolenHelper.InitStolenItem(gameItem, template.StolenHeat);
+					GameItem gameItem = SideJobTemplates.Create(item);
+					if (gameItem == null)
+					{
+						continue;
+					}
+					if (template.MarkupPercent != 0)
+					{
+						gameItem.unitValue = gameItem.unitValue * (100 + template.MarkupPercent) / 100;
+					}
+					if (template.StolenHeat > 0)
+					{
+						StolenHelper.InitStolenItem(gameItem, template.StolenHeat);
+					}
+					PlayerStore.Instance.AddDirectSellingItemToTable(gameItem);
+					delivered++;
 				}
-				PlayerStore.Instance.AddDirectSellingItemToTable(gameItem);
+				Log.Msg("订货送达：" + p.displayName + " / " + entry.ItemId + " ×" + entry.Quantity);
 			}
-			Log.Msg("订货送达：" + p.displayName + " / " + itemId + " ×" + quantity);
+			Log.Msg("订货送达完成：" + p.displayName + " / 共 " + delivered + " 件");
 		}
 		catch (Exception ex)
 		{

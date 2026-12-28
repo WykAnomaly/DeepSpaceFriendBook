@@ -488,8 +488,8 @@
     },
     {
       "id": "ui.170faf24511c",
-      "zh": "<i>按 4，再按两位货物码，最后按两位数量（{0}–{1}）。</i>",
-      "en": "<i>Press 4, then a two-digit item code, then a two-digit quantity ({0}–{1}).</i>"
+      "zh": "<i>按 3 进入订货：先输入货物码，再输入数量；最多 3 种，总量上限 {0}。</i>",
+      "en": "<i>Press 3 to order: enter an item code, then its quantity; up to 3 kinds, total limit {0}.</i>"
     },
     {
       "id": "ui.a1f90fa3eb64",
@@ -688,8 +688,8 @@
     },
     {
       "id": "side.templates.order_note",
-      "zh": "<i>按 4，再按两位货物码，最后按两位数量（{0}–{1}）。</i>",
-      "en": "<i>Press 4, then a two-digit item code, then a two-digit quantity ({0}–{1}).</i>"
+      "zh": "<i>按 3 进入订货：先输入货物码，再输入数量；最多 3 种，总量上限 {0}。</i>",
+      "en": "<i>Press 3 to order: enter an item code, then its quantity; up to 3 kinds, total limit {0}.</i>"
     },
     {
       "id": "phone.menu.hangup_suffix",

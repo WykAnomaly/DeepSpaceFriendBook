@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace DeepSpaceFriendBook;
 
@@ -29,6 +30,7 @@ public sealed class ProfileView
 	public bool SideRevealed;
 	public bool ExperienceRevealed;
 	public bool Friend;
+	public bool Female;
 	public int PhoneNumber;
 	public List<NightTraitView> NightTraits = new List<NightTraitView>();
 
@@ -123,6 +125,18 @@ public static class DSFBApi
 	/// <summary>本次外出香水状态发生变化时触发；可用 GetActiveOutingPerfume 读取最新值。</summary>
 	public static event Action OutingPerfumeChanged;
 
+	/// <summary>统一物品生成桥接入口：按 id 使用模组预设并映射到原版工厂。owned 默认与原版 ItemSpawner 一致。</summary>
+	public static GameItem SpawnItem(string id, bool owned = true, ItemSpawnOptions options = null)
+	{
+		return ItemSpawner.Spawn(id, owned, options);
+	}
+
+	/// <summary>从原版物品表抽取一个物品 id 后，经统一桥接生成物品。</summary>
+	public static GameItem SpawnItemFromTable(string tableId, bool owned = true, ItemSpawnOptions options = null)
+	{
+		return ItemSpawner.SpawnFromTable(tableId, owned, options);
+	}
+
 	public static ProfileView GetProfile(string profileId)
 	{
 		Registry.EnsureLoaded();
@@ -205,6 +219,73 @@ public static class DSFBApi
 		return NightTraits.SetTrait(profile, source, traitId, level);
 	}
 
+	/// <summary>档案卡使用的原版日历边框 Sprite；不可用时返回 null。</summary>
+	public static Sprite GetDossierFrameSprite()
+	{
+		return ProfileDossier.GetFrameSprite();
+	}
+
+	/// <summary>顾客透明背景立绘（不裁切）；Portrait Studio 启用时走其替换结果。</summary>
+	public static Sprite GetProfilePortraitSprite(string profileId)
+	{
+		Profile profile = Registry.Get(profileId);
+		if (profile == null)
+		{
+			return null;
+		}
+		string sourceKey = Sprites.Concrete(profile.spriteName, profile.faction, profile.female);
+		if (string.IsNullOrEmpty(sourceKey))
+		{
+			return null;
+		}
+		return PortraitStudioCompat.Resolve(sourceKey, showClient: false);
+	}
+
+	/// <summary>按档案卡证件照方式裁切、保持 5:7 比例的透明背景立绘，用于头像框。</summary>
+	public static Sprite GetProfilePortraitForFrame(string profileId)
+	{
+		Profile profile = Registry.Get(profileId);
+		return profile == null ? null : ProfileDossier.GetPortraitForFrame(profile);
+	}
+
+	/// <summary>替换单个熟客文本占位符：{name}/{companion_name}、{pronoun}/{companion_pronoun}、{pronoun_cap}/{companion_pronoun_cap}。</summary>
+	public static string FormatCompanionPlaceholders(string text, string profileId)
+	{
+		return FormatCompanionPlaceholders(text, profileId, null);
+	}
+
+	/// <summary>替换熟客文本占位符；额外传入特质触发者时，支持 {triggerer_name}、{triggerer_pronoun}、{triggerer_pronoun_cap}。</summary>
+	public static string FormatCompanionPlaceholders(string text, string profileId, string triggererProfileId)
+	{
+		if (string.IsNullOrEmpty(text))
+		{
+			return text ?? "";
+		}
+		Profile profile = Registry.Get(profileId);
+		if (profile == null)
+		{
+			return text;
+		}
+		string name = profile.displayName ?? "";
+		string pronoun = Pron.He(profile);
+		string pronounCap = Pron.HeCap(profile);
+		string result = text.Replace("{name}", name).Replace("{companion_name}", name)
+			.Replace("{pronoun}", pronoun).Replace("{companion_pronoun}", pronoun)
+			.Replace("{pronoun_cap}", pronounCap).Replace("{companion_pronoun_cap}", pronounCap);
+		if (!string.IsNullOrEmpty(triggererProfileId))
+		{
+			Profile triggerer = Registry.Get(triggererProfileId);
+			if (triggerer != null)
+			{
+				string triggererName = triggerer.displayName ?? "";
+				result = result.Replace("{triggerer_name}", triggererName)
+					.Replace("{triggerer_pronoun}", Pron.He(triggerer))
+					.Replace("{triggerer_pronoun_cap}", Pron.HeCap(triggerer));
+			}
+		}
+		return result;
+	}
+
 	/// <summary>返回本次外出已生效的香水；没有则返回 null。待生效标记不属于“本次外出”。</summary>
 	public static OutingPerfumeView GetActiveOutingPerfume()
 	{
@@ -218,6 +299,11 @@ public static class DSFBApi
 			Influence = influence,
 			FavorGainMultiplier = OutingPerfume.FavorGainMultiplier
 		};
+	}
+
+	public static int GetDay()
+	{
+		return Registry.Day();
 	}
 
 	public static List<NightLocationView> GetNightLocations()
@@ -318,6 +404,7 @@ public static class DSFBApi
 			SideRevealed = profile.sideRevealed,
 			ExperienceRevealed = profile.expRevealed,
 			Friend = profile.friend,
+			Female = profile.female,
 			PhoneNumber = profile.phoneNumber,
 			NightTraits = TraitsOf(profile)
 		};

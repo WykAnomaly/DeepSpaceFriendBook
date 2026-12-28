@@ -102,8 +102,11 @@ internal static class CustomVisit
 			{
 				for (int i = 0; i < 2; i++)
 				{
-					GameItem wine = WineHelper.CreateFinishedWineForDebug(RNG.GetRandomInt(4, 5));
-					PlayerStore.Instance.AddDirectSellingItemToTable(wine, isOwend: true);
+					GameItem wine = ItemSpawner.Spawn("wine_bottle", owned: true, new ItemSpawnOptions { Variant = "finished" });
+					if (wine != null)
+					{
+						PlayerStore.Instance.AddDirectSellingItemToTable(wine, isOwend: true);
+					}
 				}
 				DialogUIManager.Instance.CurrentClientLeave();
 			}
@@ -157,7 +160,7 @@ internal static class CustomVisit
 				{
 					for (int i = 0; i < count; i++)
 					{
-						GameItem gameItem = SupplyCrates.Create(text) ?? DirectoryMaster.Item(text, isOwned: false);
+						GameItem gameItem = ItemSpawner.Spawn(text, owned: false);
 						if (gameItem == null)
 						{
 							continue;
@@ -201,7 +204,7 @@ internal static class CustomVisit
 				{
 					for (int i = 0; i < count; i++)
 					{
-						GameItem gameItem = DirectoryMaster.Item(text, isOwned: false);
+						GameItem gameItem = ItemSpawner.Spawn(text, owned: false);
 						if (gameItem != null)
 						{
 							int maxDurability = DurabilityHelper.GetMaxDurability(gameItem);
@@ -335,7 +338,7 @@ internal static class CustomVisit
 		{
 			for (int i = 0; i < count; i++)
 			{
-				GameItem gameItem = DirectoryMaster.Item(pool[RNG.GetRandomInt(0, pool.Length - 1)], isOwned: true);
+				GameItem gameItem = ItemSpawner.Spawn(pool[RNG.GetRandomInt(0, pool.Length - 1)], owned: true);
 				if (gameItem != null)
 				{
 					if (donation)
@@ -359,7 +362,7 @@ internal static class CustomVisit
 			int[] array = new int[3] { 43, 26, 43 };
 			for (int i = 0; i < count; i++)
 			{
-				GameItem gameItem = PreBuiltItemHelper.EnergyCredit(array[i % array.Length]);
+				GameItem gameItem = ItemSpawner.Spawn("energy_credit", owned: true, new ItemSpawnOptions { Charge = array[i % array.Length] });
 				if (gameItem == null)
 				{
 					continue;
@@ -368,7 +371,6 @@ internal static class CustomVisit
 				{
 					gameItem.AddItemFeature(ItemFeatureList.FreeFeature());
 				}
-				GeneralHelper.SetItemOwned(gameItem);
 				PlayerStore.Instance.AddDirectSellingItemToTable(gameItem, isOwend: true);
 			}
 			if (fee)
@@ -409,11 +411,10 @@ internal static class CustomVisit
 		c.SetBudget(300);
 		AddTag(c, "MODULE");
 		AddTag(c, "NODE");
-		string[] array = new string[9]
+		string[] array = new string[6]
 		{
-			"system_module_performance", "system_module_efficiancy", "system_module_quality", "system_module_overclock",
-			"system_module_eco", "system_module_fineness", "system_module_streamlining",
-			"farm_module_nutrifruit", "farm_module_kotton_loom"
+			"random_performance_module", "random_efficiency_module", "random_quality_module",
+			"random_overclock_module", "random_eco_module", "random_fineness_module"
 		};
 		Dialogue last;
 		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
@@ -421,7 +422,7 @@ internal static class CustomVisit
 		{
 			try
 			{
-				GameItem kit = DirectoryMaster.Item("module_bay_expansion_kit", isOwned: false);
+				GameItem kit = ItemSpawner.Spawn("module_bay_expansion_kit", owned: false);
 				if (kit != null)
 				{
 					PlayerStore.Instance.AddDirectSellingItemToTable(kit);
@@ -429,7 +430,7 @@ internal static class CustomVisit
 				int num = TraitStock.Count(1, 2);
 				for (int i = 0; i < num; i++)
 				{
-					GameItem gameItem = DirectoryMaster.Item(array[RNG.GetRandomInt(0, array.Length - 1)], isOwned: false);
+					GameItem gameItem = ItemSpawner.Spawn(array[RNG.GetRandomInt(0, array.Length - 1)], owned: false);
 					if (gameItem != null)
 					{
 						PlayerStore.Instance.AddDirectSellingItemToTable(gameItem);
@@ -563,13 +564,9 @@ internal static class CustomVisit
 			{
 				try
 				{
-					GameItem gameItem = DirectoryMaster.Item(rewardId, isOwned: false);
+					GameItem gameItem = ItemSpawner.Spawn(rewardId, owned: false);
 					if (gameItem != null)
 					{
-						if (gameItem.identifier == "portable_water_purifier")
-						{
-							DurabilityHelper.SetCurrentDurability(gameItem, DurabilityHelper.GetMaxDurability(gameItem));
-						}
 						PlayerStore.Instance.AddDirectSellingItemToTable(gameItem);
 					}
 				}
@@ -789,6 +786,7 @@ internal static class CustomVisit
 		{
 			c.clientBuyingIdList.Add("fish_scrap");
 			c.clientBuyingIdList.Add("fillerweed");
+			c.clientBuyingIdList.Add("processed_meat");
 		}
 		Dialogue last;
 		c.mainDialogue = Dlg.Chain(p.displayName, Greeting(p, def), out last);
@@ -828,7 +826,7 @@ internal static class CustomVisit
 				{
 					for (int i = 0; i < 2; i++)
 					{
-						GameItem stock = DirectoryMaster.Item(identifier, isOwned: false);
+						GameItem stock = ItemSpawner.Spawn(identifier, owned: false);
 						if (stock != null)
 						{
 							PlayerStore.Instance.AddDirectSellingItemToTable(stock);
@@ -908,11 +906,16 @@ internal static class CustomVisit
 		try
 		{
 			int count = Settings.LuxuryGoodsCount;
-			for (int i = 0; i < count; i++)
+			foreach (string id in new string[3] { "packet_red_cigarette", "nudka", "red_beer" })
 			{
-				PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.GenuineCigarette());
-				PlayerStore.Instance.AddDirectSellingItemToTable("nudka");
-				PlayerStore.Instance.AddDirectSellingItemToTable("red_beer");
+				for (int i = 0; i < count; i++)
+				{
+					GameItem item = ItemSpawner.Spawn(id, owned: false);
+					if (item != null)
+					{
+						PlayerStore.Instance.AddDirectSellingItemToTable(item);
+					}
+				}
 			}
 			Log.Msg("烟酒买家选择买：已上货 " + count + " 组");
 		}
@@ -959,7 +962,7 @@ internal static class CustomVisit
 			{
 				for (int i = 0; i < count; i++)
 				{
-					GameItem gameItem = DirectoryMaster.Item(itemId, isOwned: false);
+					GameItem gameItem = ItemSpawner.Spawn(itemId, owned: false);
 					if (gameItem == null)
 					{
 						continue;
